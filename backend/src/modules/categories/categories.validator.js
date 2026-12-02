@@ -1,7 +1,8 @@
 const Joi = require('joi');
 
 const idParamSchema = Joi.object({
-  id: Joi.string().uuid().required(),
+  // uuid or slug (public subcategories often called with slug)
+  id: Joi.string().min(1).max(140).required(),
 });
 
 const createCategorySchema = Joi.object({

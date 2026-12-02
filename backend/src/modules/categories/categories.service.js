@@ -1,6 +1,6 @@
 const env = require('../../config/env');
 const { AppError } = require('../../utils/errors');
-const { slugify } = require('../../utils/slugify');
+const { slugify, isUuid } = require('../../utils/slugify');
 const categoriesRepository = require('./categories.repository');
 
 const requireStoreId = () => {
@@ -38,13 +38,20 @@ const listTopLevel = async () => {
   return categories.map(formatCategory);
 };
 
-const listSubcategories = async (parentId) => {
+const resolveCategory = async (idOrSlug, storeId) => {
+  if (isUuid(idOrSlug)) {
+    return categoriesRepository.findById(idOrSlug, storeId);
+  }
+  return categoriesRepository.findBySlug(storeId, idOrSlug);
+};
+
+const listSubcategories = async (idOrSlug) => {
   const storeId = requireStoreId();
-  const parent = await categoriesRepository.findById(parentId, storeId);
+  const parent = await resolveCategory(idOrSlug, storeId);
   if (!parent) {
     throw new AppError('Category not found', 404);
   }
-  const children = await categoriesRepository.findSubcategories(parentId, storeId);
+  const children = await categoriesRepository.findSubcategories(parent.id, storeId);
   return children.map(formatCategory);
 };
 

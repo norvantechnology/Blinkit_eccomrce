@@ -130,6 +130,7 @@ async function main() {
     { key: 'platform_fee', value: '5' },
     { key: 'handling_fee', value: '2' },
     { key: 'tax_percent', value: '5' },
+    { key: 'free_delivery_above', value: '199' },
     { key: 'store_open_time', value: '06:00' },
     { key: 'store_close_time', value: '23:00' },
   ];
@@ -322,6 +323,14 @@ async function main() {
     console.log('  ✓ PostGIS GIST indexes ensured');
   } catch (err) {
     console.warn('  ⚠ GIST index apply skipped:', err.message);
+  }
+
+  // Milestone 2 catalog (categories, brands, products, inventory, banners)
+  try {
+    const { seedCatalog } = require('./seedCatalog');
+    await seedCatalog(prisma, storeId);
+  } catch (err) {
+    console.warn('  ⚠ Catalog seed skipped:', err.message);
   }
 
   console.log('');

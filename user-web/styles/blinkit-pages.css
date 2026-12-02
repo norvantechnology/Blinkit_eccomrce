@@ -149,6 +149,24 @@
   border-radius: 16px;
 }
 
+.bk-home__promo-link {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+
+.bk-home__promo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 @media (min-width: 1021px) {
   .bk-home__promo {
     width: auto;
@@ -189,6 +207,9 @@
   padding: 0;
   cursor: pointer;
   font-family: inherit;
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
 }
 
 .bk-home__cat-tile {

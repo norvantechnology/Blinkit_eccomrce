@@ -12,6 +12,16 @@ const nextConfig: NextConfig = {
         hostname: 'tapi-grocery-assets-711266489084.s3.ap-south-1.amazonaws.com',
         pathname: '/uploads/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'cdn.grofers.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+        pathname: '/**',
+      },
     ],
   },
   async rewrites() {

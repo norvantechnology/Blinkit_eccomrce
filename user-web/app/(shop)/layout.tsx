@@ -8,7 +8,7 @@ import { LocationPickerSheet } from '@/components/location/LocationPickerSheet';
 /** Blinkit account/orders pages do not show the site footer. */
 export default function ShopLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const hideFooter = pathname.startsWith('/account');
+  const hideFooter = pathname.startsWith('/account') || pathname.startsWith('/checkout');
 
   return (
     <div className="flex min-h-dvh flex-col bg-white">

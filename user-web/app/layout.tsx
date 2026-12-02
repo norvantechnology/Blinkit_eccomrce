@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { AuthHydration } from '@/components/layout/AuthHydration';
+import { CartHydration } from '@/components/layout/CartHydration';
+import { LoginGate } from '@/components/layout/LoginGate';
 import { LocaleHtmlLang } from '@/components/layout/LocaleHtmlLang';
 import { SessionKeepAlive } from '@/components/layout/SessionKeepAlive';
 import { BRAND_ASSETS } from '@/lib/brand-assets';
@@ -30,6 +32,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className="h-full">
       <body className="min-h-full bg-[var(--background)] antialiased">
         <AuthHydration>
+          <CartHydration />
+          <LoginGate />
           <LocaleHtmlLang />
           <SessionKeepAlive />
           {children}
