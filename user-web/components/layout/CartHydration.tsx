@@ -9,16 +9,16 @@ export function CartHydration() {
   const user = useAuthStore((s) => s.user);
   const hydrated = useAuthStore((s) => s.hydrated);
   const fetchCart = useCartStore((s) => s.fetchCart);
-  const reset = useCartStore((s) => s.reset);
+  const syncGuestCart = useCartStore((s) => s.syncGuestCart);
 
   useEffect(() => {
     if (!hydrated) return;
     if (!user) {
-      reset();
+      void fetchCart();
       return;
     }
-    void fetchCart();
-  }, [hydrated, user, fetchCart, reset]);
+    void syncGuestCart();
+  }, [hydrated, user, fetchCart, syncGuestCart]);
 
   return null;
 }

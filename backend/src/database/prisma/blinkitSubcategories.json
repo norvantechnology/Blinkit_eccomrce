@@ -1,0 +1,1770 @@
+[
+  {
+    "parentSlug": "paan-corner",
+    "parentTitle": "Paan Corner",
+    "name": "Lighters",
+    "slug": "lighters",
+    "sortOrder": 0,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/36dda29f-7a99-4689-b800-2d22add3e08d."
+  },
+  {
+    "parentSlug": "paan-corner",
+    "parentTitle": "Paan Corner",
+    "name": "Paan Masala",
+    "slug": "paan-masala",
+    "sortOrder": 1,
+    "imageUrl": "/catalog/subcategories/paan-masala.png"
+  },
+  {
+    "parentSlug": "paan-corner",
+    "parentTitle": "Paan Corner",
+    "name": "Ashtrays",
+    "slug": "ashtrays",
+    "sortOrder": 2,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/9837ad12-b8ac-405e-9deb-c31b41b4f337."
+  },
+  {
+    "parentSlug": "paan-corner",
+    "parentTitle": "Paan Corner",
+    "name": "Mouth Fresheners & Gums",
+    "slug": "mouth-fresheners",
+    "sortOrder": 3,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Mouth_Fresheners_1696942535588"
+  },
+  {
+    "parentSlug": "paan-corner",
+    "parentTitle": "Paan Corner",
+    "name": "Non-Tobacco Blends",
+    "slug": "non-tobacco-blends",
+    "sortOrder": 4,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/fb128d52-1609-4502-86e0-db18876e78ce."
+  },
+  {
+    "parentSlug": "paan-corner",
+    "parentTitle": "Paan Corner",
+    "name": "Smoking Cessation",
+    "slug": "smoking-cessation",
+    "sortOrder": 5,
+    "imageUrl": "/catalog/subcategories/smoking-cessation.png"
+  },
+  {
+    "parentSlug": "dairy-bread-eggs",
+    "parentTitle": "Dairy, Bread & Eggs",
+    "name": "Milk",
+    "slug": "milk",
+    "sortOrder": 0,
+    "imageUrl": "/catalog/subcategories/milk.png"
+  },
+  {
+    "parentSlug": "dairy-bread-eggs",
+    "parentTitle": "Dairy, Bread & Eggs",
+    "name": "Bread & Pav",
+    "slug": "bread-pav",
+    "sortOrder": 1,
+    "imageUrl": "/catalog/subcategories/bread-pav.png"
+  },
+  {
+    "parentSlug": "dairy-bread-eggs",
+    "parentTitle": "Dairy, Bread & Eggs",
+    "name": "Eggs",
+    "slug": "eggs",
+    "sortOrder": 2,
+    "imageUrl": "/catalog/subcategories/eggs.png"
+  },
+  {
+    "parentSlug": "dairy-bread-eggs",
+    "parentTitle": "Dairy, Bread & Eggs",
+    "name": "Curd & Yogurt",
+    "slug": "curd-yogurt",
+    "sortOrder": 3,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Curd_&_yogurt_1696937206304"
+  },
+  {
+    "parentSlug": "dairy-bread-eggs",
+    "parentTitle": "Dairy, Bread & Eggs",
+    "name": "Cheese & Butter",
+    "slug": "cheese-butter",
+    "sortOrder": 4,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Cheese_&_Butter_1699866190842"
+  },
+  {
+    "parentSlug": "dairy-bread-eggs",
+    "parentTitle": "Dairy, Bread & Eggs",
+    "name": "Batter",
+    "slug": "batter",
+    "sortOrder": 5,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_V1_batter_1727368376781"
+  },
+  {
+    "parentSlug": "dairy-bread-eggs",
+    "parentTitle": "Dairy, Bread & Eggs",
+    "name": "Paneer & Tofu",
+    "slug": "paneer-tofu",
+    "sortOrder": 6,
+    "imageUrl": "/catalog/subcategories/paneer-tofu.png"
+  },
+  {
+    "parentSlug": "dairy-bread-eggs",
+    "parentTitle": "Dairy, Bread & Eggs",
+    "name": "Soy Milk & More",
+    "slug": "soy-milk-more",
+    "sortOrder": 7,
+    "imageUrl": "/catalog/subcategories/soy-milk-more.png"
+  },
+  {
+    "parentSlug": "dairy-bread-eggs",
+    "parentTitle": "Dairy, Bread & Eggs",
+    "name": "Lassi & Milkshakes",
+    "slug": "lassi-milkshakes",
+    "sortOrder": 8,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Lassi_&_Milkshakes_1696937359893"
+  },
+  {
+    "parentSlug": "dairy-bread-eggs",
+    "parentTitle": "Dairy, Bread & Eggs",
+    "name": "Cream & Whitener",
+    "slug": "cream-whitener",
+    "sortOrder": 9,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Cream_&_Whitener_1696937385335"
+  },
+  {
+    "parentSlug": "fruits-vegetables",
+    "parentTitle": "Vegetables & Fruits",
+    "name": "All",
+    "slug": "all",
+    "sortOrder": 0,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_All_(1)_1724518371469"
+  },
+  {
+    "parentSlug": "fruits-vegetables",
+    "parentTitle": "Vegetables & Fruits",
+    "name": "Fresh Vegetables",
+    "slug": "fresh-vegetables",
+    "sortOrder": 1,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Fresh_Vegetables_1776063637547"
+  },
+  {
+    "parentSlug": "fruits-vegetables",
+    "parentTitle": "Vegetables & Fruits",
+    "name": "Fresh Fruits",
+    "slug": "fresh-fruits",
+    "sortOrder": 2,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Fresh_fruits_1776063294518"
+  },
+  {
+    "parentSlug": "fruits-vegetables",
+    "parentTitle": "Vegetables & Fruits",
+    "name": "Exotics",
+    "slug": "exotics",
+    "sortOrder": 3,
+    "imageUrl": "/catalog/subcategories/exotics.png"
+  },
+  {
+    "parentSlug": "fruits-vegetables",
+    "parentTitle": "Vegetables & Fruits",
+    "name": "Coriander & Others",
+    "slug": "coriander-others",
+    "sortOrder": 4,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_dhaniya,_pudina_&_others_2_1712341207258"
+  },
+  {
+    "parentSlug": "fruits-vegetables",
+    "parentTitle": "Vegetables & Fruits",
+    "name": "Freshly Cut & Sprouts",
+    "slug": "freshly-cut-sprouts",
+    "sortOrder": 5,
+    "imageUrl": "/catalog/subcategories/freshly-cut-sprouts.png"
+  },
+  {
+    "parentSlug": "fruits-vegetables",
+    "parentTitle": "Vegetables & Fruits",
+    "name": "Trusted Organics",
+    "slug": "trusted-organics",
+    "sortOrder": 6,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_650457_1757655653009"
+  },
+  {
+    "parentSlug": "fruits-vegetables",
+    "parentTitle": "Vegetables & Fruits",
+    "name": "Flowers & Leaves",
+    "slug": "flowers-leaves",
+    "sortOrder": 7,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_flowers_(1)_1707128262553"
+  },
+  {
+    "parentSlug": "fruits-vegetables",
+    "parentTitle": "Vegetables & Fruits",
+    "name": "Seasonal",
+    "slug": "seasonal",
+    "sortOrder": 8,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Seasonal_1776063750734"
+  },
+  {
+    "parentSlug": "fruits-vegetables",
+    "parentTitle": "Vegetables & Fruits",
+    "name": "Frozen Veg",
+    "slug": "frozen-veg",
+    "sortOrder": 9,
+    "imageUrl": "/catalog/subcategories/frozen-veg.png"
+  },
+  {
+    "parentSlug": "fruits-vegetables",
+    "parentTitle": "Vegetables & Fruits",
+    "name": "Hydroponic",
+    "slug": "hydroponic",
+    "sortOrder": 10,
+    "imageUrl": "/catalog/subcategories/hydroponic.png"
+  },
+  {
+    "parentSlug": "cold-drinks-juices",
+    "parentTitle": "Drinks & Juices",
+    "name": "Soft Drinks",
+    "slug": "soft-drinks",
+    "sortOrder": 0,
+    "imageUrl": "/catalog/subcategories/soft-drinks.png"
+  },
+  {
+    "parentSlug": "cold-drinks-juices",
+    "parentTitle": "Drinks & Juices",
+    "name": "Fruit Juices",
+    "slug": "fruit-juices",
+    "sortOrder": 1,
+    "imageUrl": "/catalog/subcategories/fruit-juices.png"
+  },
+  {
+    "parentSlug": "cold-drinks-juices",
+    "parentTitle": "Drinks & Juices",
+    "name": "Zero Sugar Drinks",
+    "slug": "zero-sugar-drinks",
+    "sortOrder": 2,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/5ba0137b-06b3-419a-8955-3b390b44054b."
+  },
+  {
+    "parentSlug": "cold-drinks-juices",
+    "parentTitle": "Drinks & Juices",
+    "name": "Caffeinated Drinks",
+    "slug": "caffeinated-drinks",
+    "sortOrder": 3,
+    "imageUrl": "/catalog/subcategories/caffeinated-drinks.png"
+  },
+  {
+    "parentSlug": "cold-drinks-juices",
+    "parentTitle": "Drinks & Juices",
+    "name": "Hydration Drinks",
+    "slug": "hydration-drinks",
+    "sortOrder": 4,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Hydration_Drinks_1748454632614"
+  },
+  {
+    "parentSlug": "cold-drinks-juices",
+    "parentTitle": "Drinks & Juices",
+    "name": "Soda & Mixers",
+    "slug": "soda-mixers",
+    "sortOrder": 5,
+    "imageUrl": "/catalog/subcategories/soda-mixers.png"
+  },
+  {
+    "parentSlug": "cold-drinks-juices",
+    "parentTitle": "Drinks & Juices",
+    "name": "Water & Ice Cubes",
+    "slug": "water-ice-cubes",
+    "sortOrder": 6,
+    "imageUrl": "/catalog/subcategories/water-ice-cubes.png"
+  },
+  {
+    "parentSlug": "cold-drinks-juices",
+    "parentTitle": "Drinks & Juices",
+    "name": "Mango Drinks",
+    "slug": "mango-drinks",
+    "sortOrder": 7,
+    "imageUrl": "/catalog/subcategories/mango-drinks.png"
+  },
+  {
+    "parentSlug": "cold-drinks-juices",
+    "parentTitle": "Drinks & Juices",
+    "name": "Soy Milk & More",
+    "slug": "cold-drinks-juices--soy-milk-more",
+    "sortOrder": 8,
+    "imageUrl": "/catalog/subcategories/cold-drinks-juices--soy-milk-more.png"
+  },
+  {
+    "parentSlug": "cold-drinks-juices",
+    "parentTitle": "Drinks & Juices",
+    "name": "Cold Coffee & Ice Tea",
+    "slug": "cold-coffee-ice-tea",
+    "sortOrder": 9,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_594918_L2_1742579861749"
+  },
+  {
+    "parentSlug": "cold-drinks-juices",
+    "parentTitle": "Drinks & Juices",
+    "name": "Coconut Water",
+    "slug": "coconut-water",
+    "sortOrder": 10,
+    "imageUrl": "/catalog/subcategories/coconut-water.png"
+  },
+  {
+    "parentSlug": "cold-drinks-juices",
+    "parentTitle": "Drinks & Juices",
+    "name": "Concentrates & Syrups",
+    "slug": "concentrates-syrups",
+    "sortOrder": 11,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Concentrates_&_Syrup_1706522593440"
+  },
+  {
+    "parentSlug": "cold-drinks-juices",
+    "parentTitle": "Drinks & Juices",
+    "name": "Premium",
+    "slug": "premium",
+    "sortOrder": 12,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Premium_Drinks_&_Juices_(1)_1697440839805"
+  },
+  {
+    "parentSlug": "cold-drinks-juices",
+    "parentTitle": "Drinks & Juices",
+    "name": "Beverages Gift Packs",
+    "slug": "beverages-gift-packs",
+    "sortOrder": 13,
+    "imageUrl": "/catalog/subcategories/beverages-gift-packs.png"
+  },
+  {
+    "parentSlug": "snacks-munchies",
+    "parentTitle": "Chips & Namkeen",
+    "name": "Chips & Wafers",
+    "slug": "chips-crisps",
+    "sortOrder": 0,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Chips_&_Namkeen_1783073044584"
+  },
+  {
+    "parentSlug": "snacks-munchies",
+    "parentTitle": "Chips & Namkeen",
+    "name": "Bhujia & Mixtures",
+    "slug": "bhujia-mixtures",
+    "sortOrder": 1,
+    "imageUrl": "/catalog/subcategories/bhujia-mixtures.png"
+  },
+  {
+    "parentSlug": "snacks-munchies",
+    "parentTitle": "Chips & Namkeen",
+    "name": "Namkeen Snacks",
+    "slug": "namkeen-snacks",
+    "sortOrder": 2,
+    "imageUrl": "/catalog/subcategories/namkeen-snacks.png"
+  },
+  {
+    "parentSlug": "snacks-munchies",
+    "parentTitle": "Chips & Namkeen",
+    "name": "Nachos",
+    "slug": "nachos",
+    "sortOrder": 3,
+    "imageUrl": "/catalog/subcategories/nachos.png"
+  },
+  {
+    "parentSlug": "snacks-munchies",
+    "parentTitle": "Chips & Namkeen",
+    "name": "Healthy Snacks",
+    "slug": "healthy-snacks",
+    "sortOrder": 4,
+    "imageUrl": "/catalog/subcategories/healthy-snacks.png"
+  },
+  {
+    "parentSlug": "snacks-munchies",
+    "parentTitle": "Chips & Namkeen",
+    "name": "Popcorn",
+    "slug": "popcorn",
+    "sortOrder": 5,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Popcorn_1768375825741"
+  },
+  {
+    "parentSlug": "snacks-munchies",
+    "parentTitle": "Chips & Namkeen",
+    "name": "Papad & Fryums",
+    "slug": "papad-fryums",
+    "sortOrder": 6,
+    "imageUrl": "/catalog/subcategories/papad-fryums.png"
+  },
+  {
+    "parentSlug": "snacks-munchies",
+    "parentTitle": "Chips & Namkeen",
+    "name": "Premium",
+    "slug": "snacks-munchies--premium",
+    "sortOrder": 7,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Premium_1696941426019"
+  },
+  {
+    "parentSlug": "snacks-munchies",
+    "parentTitle": "Chips & Namkeen",
+    "name": "Gift Packs",
+    "slug": "gift-packs",
+    "sortOrder": 8,
+    "imageUrl": "/catalog/subcategories/gift-packs.png"
+  },
+  {
+    "parentSlug": "breakfast-instant-food",
+    "parentTitle": "Instant Food",
+    "name": "Noodles",
+    "slug": "noodles",
+    "sortOrder": 0,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Noodles_288x480_1746901601315"
+  },
+  {
+    "parentSlug": "breakfast-instant-food",
+    "parentTitle": "Instant Food",
+    "name": "Frozen Veg Snacks",
+    "slug": "frozen-veg-snacks",
+    "sortOrder": 1,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_10781_Default_(1)_1771218388046"
+  },
+  {
+    "parentSlug": "breakfast-instant-food",
+    "parentTitle": "Instant Food",
+    "name": "Pasta",
+    "slug": "pasta",
+    "sortOrder": 2,
+    "imageUrl": "/catalog/subcategories/pasta.png"
+  },
+  {
+    "parentSlug": "breakfast-instant-food",
+    "parentTitle": "Instant Food",
+    "name": "Frozen Non-Veg Snacks",
+    "slug": "frozen-non-veg-snacks",
+    "sortOrder": 3,
+    "imageUrl": "/catalog/subcategories/frozen-non-veg-snacks.png"
+  },
+  {
+    "parentSlug": "breakfast-instant-food",
+    "parentTitle": "Instant Food",
+    "name": "Soup",
+    "slug": "soup",
+    "sortOrder": 4,
+    "imageUrl": "/catalog/subcategories/soup.png"
+  },
+  {
+    "parentSlug": "breakfast-instant-food",
+    "parentTitle": "Instant Food",
+    "name": "Ready to Eat",
+    "slug": "ready-to-eat",
+    "sortOrder": 5,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Ready_to_Eat_1696941548677"
+  },
+  {
+    "parentSlug": "breakfast-instant-food",
+    "parentTitle": "Instant Food",
+    "name": "Idli & Dosa Batter",
+    "slug": "idli-dosa-batter",
+    "sortOrder": 6,
+    "imageUrl": "/catalog/subcategories/idli-dosa-batter.png"
+  },
+  {
+    "parentSlug": "breakfast-instant-food",
+    "parentTitle": "Instant Food",
+    "name": "Dessert & Cake Mixes",
+    "slug": "dessert-cake-mixes",
+    "sortOrder": 7,
+    "imageUrl": "/catalog/subcategories/dessert-cake-mixes.png"
+  },
+  {
+    "parentSlug": "breakfast-instant-food",
+    "parentTitle": "Instant Food",
+    "name": "Organic & Premium",
+    "slug": "organic-premium",
+    "sortOrder": 8,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Organic_&_Premium_1696941779568"
+  },
+  {
+    "parentSlug": "breakfast-instant-food",
+    "parentTitle": "Instant Food",
+    "name": "Energy Bars",
+    "slug": "energy-bars",
+    "sortOrder": 9,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_484374_1701236058544"
+  },
+  {
+    "parentSlug": "sweet-tooth",
+    "parentTitle": "Sweets & Chocolates",
+    "name": "Chocolates",
+    "slug": "chocolates",
+    "sortOrder": 0,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_chocolates_(1)_1783429094531"
+  },
+  {
+    "parentSlug": "sweet-tooth",
+    "parentTitle": "Sweets & Chocolates",
+    "name": "Chocolate Packs",
+    "slug": "chocolate-packs",
+    "sortOrder": 1,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Chocolate_packs_1701351635532"
+  },
+  {
+    "parentSlug": "sweet-tooth",
+    "parentTitle": "Sweets & Chocolates",
+    "name": "Chocolate Gift Pack",
+    "slug": "chocolate-gift-pack",
+    "sortOrder": 2,
+    "imageUrl": "/catalog/subcategories/chocolate-gift-pack.png"
+  },
+  {
+    "parentSlug": "sweet-tooth",
+    "parentTitle": "Sweets & Chocolates",
+    "name": "Indian Sweets",
+    "slug": "indian-sweets",
+    "sortOrder": 3,
+    "imageUrl": "/catalog/subcategories/indian-sweets.png"
+  },
+  {
+    "parentSlug": "sweet-tooth",
+    "parentTitle": "Sweets & Chocolates",
+    "name": "Candies & Gum",
+    "slug": "candies-gums",
+    "sortOrder": 4,
+    "imageUrl": "/catalog/subcategories/candies-gums.png"
+  },
+  {
+    "parentSlug": "sweet-tooth",
+    "parentTitle": "Sweets & Chocolates",
+    "name": "Premium",
+    "slug": "sweet-tooth--premium",
+    "sortOrder": 5,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Premium_1697801129136"
+  },
+  {
+    "parentSlug": "sweet-tooth",
+    "parentTitle": "Sweets & Chocolates",
+    "name": "Energy Bars",
+    "slug": "sweet-tooth--energy-bars",
+    "sortOrder": 6,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_484374_1701234825917"
+  },
+  {
+    "parentSlug": "sweet-tooth",
+    "parentTitle": "Sweets & Chocolates",
+    "name": "Syrups",
+    "slug": "syrups",
+    "sortOrder": 7,
+    "imageUrl": "/catalog/subcategories/syrups.png"
+  },
+  {
+    "parentSlug": "bakery-biscuits",
+    "parentTitle": "Bakery & Biscuits",
+    "name": "Cookies",
+    "slug": "cookies",
+    "sortOrder": 0,
+    "imageUrl": "/catalog/subcategories/cookies.png"
+  },
+  {
+    "parentSlug": "bakery-biscuits",
+    "parentTitle": "Bakery & Biscuits",
+    "name": "Cream Biscuits",
+    "slug": "cream-biscuits",
+    "sortOrder": 1,
+    "imageUrl": "/catalog/subcategories/cream-biscuits.png"
+  },
+  {
+    "parentSlug": "bakery-biscuits",
+    "parentTitle": "Bakery & Biscuits",
+    "name": "Healthy & Digestive",
+    "slug": "healthy-digestive",
+    "sortOrder": 2,
+    "imageUrl": "/catalog/subcategories/healthy-digestive.png"
+  },
+  {
+    "parentSlug": "bakery-biscuits",
+    "parentTitle": "Bakery & Biscuits",
+    "name": "Sweet & Salty",
+    "slug": "sweet-salty",
+    "sortOrder": 3,
+    "imageUrl": "/catalog/subcategories/sweet-salty.png"
+  },
+  {
+    "parentSlug": "bakery-biscuits",
+    "parentTitle": "Bakery & Biscuits",
+    "name": "Glucose & Marie",
+    "slug": "glucose-marie",
+    "sortOrder": 4,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Glucose_&_Marie_1697439354537"
+  },
+  {
+    "parentSlug": "bakery-biscuits",
+    "parentTitle": "Bakery & Biscuits",
+    "name": "Rusks & Wafers",
+    "slug": "rusks-wafers",
+    "sortOrder": 5,
+    "imageUrl": "/catalog/subcategories/rusks-wafers.png"
+  },
+  {
+    "parentSlug": "bakery-biscuits",
+    "parentTitle": "Bakery & Biscuits",
+    "name": "Cakes & Rolls",
+    "slug": "cakes-rolls",
+    "sortOrder": 6,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Cakes_&_Rolls_1697439415185"
+  },
+  {
+    "parentSlug": "bakery-biscuits",
+    "parentTitle": "Bakery & Biscuits",
+    "name": "Baking Ingredients",
+    "slug": "baking-ingredients",
+    "sortOrder": 7,
+    "imageUrl": "/catalog/subcategories/baking-ingredients.png"
+  },
+  {
+    "parentSlug": "bakery-biscuits",
+    "parentTitle": "Bakery & Biscuits",
+    "name": "Gourmet Bakery",
+    "slug": "gourmet-bakery",
+    "sortOrder": 8,
+    "imageUrl": "/catalog/subcategories/gourmet-bakery.png"
+  },
+  {
+    "parentSlug": "bakery-biscuits",
+    "parentTitle": "Bakery & Biscuits",
+    "name": "Biscuit Gift Pack",
+    "slug": "biscuit-gift-pack",
+    "sortOrder": 9,
+    "imageUrl": "/catalog/subcategories/biscuit-gift-pack.png"
+  },
+  {
+    "parentSlug": "tea-coffee-milk-drinks",
+    "parentTitle": "Tea, Coffee & Milk Drinks",
+    "name": "Tea",
+    "slug": "tea",
+    "sortOrder": 0,
+    "imageUrl": "/catalog/subcategories/tea.png"
+  },
+  {
+    "parentSlug": "tea-coffee-milk-drinks",
+    "parentTitle": "Tea, Coffee & Milk Drinks",
+    "name": "Coffee",
+    "slug": "coffee",
+    "sortOrder": 1,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_v1_1746556724665"
+  },
+  {
+    "parentSlug": "tea-coffee-milk-drinks",
+    "parentTitle": "Tea, Coffee & Milk Drinks",
+    "name": "Hot Chocolate",
+    "slug": "hot-chocolate",
+    "sortOrder": 2,
+    "imageUrl": "/catalog/subcategories/hot-chocolate.png"
+  },
+  {
+    "parentSlug": "tea-coffee-milk-drinks",
+    "parentTitle": "Tea, Coffee & Milk Drinks",
+    "name": "Green Tea",
+    "slug": "green-tea",
+    "sortOrder": 3,
+    "imageUrl": "/catalog/subcategories/green-tea.png"
+  },
+  {
+    "parentSlug": "tea-coffee-milk-drinks",
+    "parentTitle": "Tea, Coffee & Milk Drinks",
+    "name": "Milk Drinks",
+    "slug": "milk-drinks",
+    "sortOrder": 4,
+    "imageUrl": "/catalog/subcategories/milk-drinks.png"
+  },
+  {
+    "parentSlug": "tea-coffee-milk-drinks",
+    "parentTitle": "Tea, Coffee & Milk Drinks",
+    "name": "Cold Coffee & Ice Tea",
+    "slug": "tea-coffee-milk-drinks--cold-coffee-ice-tea",
+    "sortOrder": 5,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_594918_L2_1742580071152"
+  },
+  {
+    "parentSlug": "tea-coffee-milk-drinks",
+    "parentTitle": "Tea, Coffee & Milk Drinks",
+    "name": "Bags & Premixes",
+    "slug": "bags-premixes",
+    "sortOrder": 6,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Bags_and_premixes_1696941106187"
+  },
+  {
+    "parentSlug": "tea-coffee-milk-drinks",
+    "parentTitle": "Tea, Coffee & Milk Drinks",
+    "name": "Premium",
+    "slug": "tea-coffee-milk-drinks--premium",
+    "sortOrder": 7,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Premium_Tea,_Coffee_&_Health_Drinks_1697006568867"
+  },
+  {
+    "parentSlug": "tea-coffee-milk-drinks",
+    "parentTitle": "Tea, Coffee & Milk Drinks",
+    "name": "Herbal Infusion",
+    "slug": "herbal-infusion",
+    "sortOrder": 8,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/e237b78d-fbc0-4988-a4fe-226c7e589db1."
+  },
+  {
+    "parentSlug": "atta-rice-dal",
+    "parentTitle": "Atta, Rice & Dal",
+    "name": "Atta",
+    "slug": "atta",
+    "sortOrder": 0,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Atta_1706506675815"
+  },
+  {
+    "parentSlug": "atta-rice-dal",
+    "parentTitle": "Atta, Rice & Dal",
+    "name": "Rice",
+    "slug": "rice",
+    "sortOrder": 1,
+    "imageUrl": "/catalog/subcategories/rice.png"
+  },
+  {
+    "parentSlug": "atta-rice-dal",
+    "parentTitle": "Atta, Rice & Dal",
+    "name": "Dal",
+    "slug": "dal",
+    "sortOrder": 2,
+    "imageUrl": "/catalog/subcategories/dal.png"
+  },
+  {
+    "parentSlug": "atta-rice-dal",
+    "parentTitle": "Atta, Rice & Dal",
+    "name": "Besan, Sooji & Maida",
+    "slug": "besan-sooji-maida",
+    "sortOrder": 3,
+    "imageUrl": "/catalog/subcategories/besan-sooji-maida.png"
+  },
+  {
+    "parentSlug": "atta-rice-dal",
+    "parentTitle": "Atta, Rice & Dal",
+    "name": "Rajma, Chhole & Others",
+    "slug": "rajma-chhole-others",
+    "sortOrder": 4,
+    "imageUrl": "/catalog/subcategories/rajma-chhole-others.png"
+  },
+  {
+    "parentSlug": "atta-rice-dal",
+    "parentTitle": "Atta, Rice & Dal",
+    "name": "Millet & Other Flours",
+    "slug": "millet-other-flours",
+    "sortOrder": 5,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Millets_1775730829911"
+  },
+  {
+    "parentSlug": "atta-rice-dal",
+    "parentTitle": "Atta, Rice & Dal",
+    "name": "Organic",
+    "slug": "organic",
+    "sortOrder": 6,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Organic_1696919852742"
+  },
+  {
+    "parentSlug": "atta-rice-dal",
+    "parentTitle": "Atta, Rice & Dal",
+    "name": "Poha, Daliya & Other Grains",
+    "slug": "poha-daliya-other-grains",
+    "sortOrder": 7,
+    "imageUrl": "/catalog/subcategories/poha-daliya-other-grains.png"
+  },
+  {
+    "parentSlug": "atta-rice-dal",
+    "parentTitle": "Atta, Rice & Dal",
+    "name": "Summer Specials",
+    "slug": "summer-specials",
+    "sortOrder": 8,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_82218_(1)_1777964833109"
+  },
+  {
+    "parentSlug": "masala-oil-more",
+    "parentTitle": "Oil, Ghee & Masala",
+    "name": "Oil",
+    "slug": "oil",
+    "sortOrder": 0,
+    "imageUrl": "/catalog/subcategories/oil.png"
+  },
+  {
+    "parentSlug": "masala-oil-more",
+    "parentTitle": "Oil, Ghee & Masala",
+    "name": "Desi Ghee",
+    "slug": "desi-ghee",
+    "sortOrder": 1,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Desi_ghee_1696936622545"
+  },
+  {
+    "parentSlug": "masala-oil-more",
+    "parentTitle": "Oil, Ghee & Masala",
+    "name": "Cow Ghee",
+    "slug": "cow-ghee",
+    "sortOrder": 2,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_11196_(1)_1721383752203"
+  },
+  {
+    "parentSlug": "masala-oil-more",
+    "parentTitle": "Oil, Ghee & Masala",
+    "name": "Powdered Spices",
+    "slug": "powdered-spices",
+    "sortOrder": 3,
+    "imageUrl": "/catalog/subcategories/powdered-spices.png"
+  },
+  {
+    "parentSlug": "masala-oil-more",
+    "parentTitle": "Oil, Ghee & Masala",
+    "name": "Non Veg Spices",
+    "slug": "non-veg-spices",
+    "sortOrder": 4,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/eaa71d04-4d8c-4ff0-aa79-7a5bde1b0ee5."
+  },
+  {
+    "parentSlug": "masala-oil-more",
+    "parentTitle": "Oil, Ghee & Masala",
+    "name": "Salt, Sugar & Jaggery",
+    "slug": "salt-sugar-jaggery",
+    "sortOrder": 5,
+    "imageUrl": "/catalog/subcategories/salt-sugar-jaggery.png"
+  },
+  {
+    "parentSlug": "masala-oil-more",
+    "parentTitle": "Oil, Ghee & Masala",
+    "name": "Whole Spices",
+    "slug": "whole-spices",
+    "sortOrder": 6,
+    "imageUrl": "/catalog/subcategories/whole-spices.png"
+  },
+  {
+    "parentSlug": "masala-oil-more",
+    "parentTitle": "Oil, Ghee & Masala",
+    "name": "Gravy Mixes & Pastes",
+    "slug": "gravy-mixes-pastes",
+    "sortOrder": 7,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/a5d236c4-d687-4dc8-bcf5-99b36cb8053c."
+  },
+  {
+    "parentSlug": "masala-oil-more",
+    "parentTitle": "Oil, Ghee & Masala",
+    "name": "Herbs & Seasoning",
+    "slug": "herbs-seasoning",
+    "sortOrder": 8,
+    "imageUrl": "/catalog/subcategories/herbs-seasoning.png"
+  },
+  {
+    "parentSlug": "masala-oil-more",
+    "parentTitle": "Oil, Ghee & Masala",
+    "name": "Organic",
+    "slug": "masala-oil-more--organic",
+    "sortOrder": 9,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Organic_1696937033726"
+  },
+  {
+    "parentSlug": "sauces-spreads",
+    "parentTitle": "Sauces & Spreads",
+    "name": "Tomato Ketchup",
+    "slug": "tomato-ketchup",
+    "sortOrder": 0,
+    "imageUrl": "/catalog/subcategories/tomato-ketchup.png"
+  },
+  {
+    "parentSlug": "sauces-spreads",
+    "parentTitle": "Sauces & Spreads",
+    "name": "Jam & Spreads",
+    "slug": "jam-spreads",
+    "sortOrder": 1,
+    "imageUrl": "/catalog/subcategories/jam-spreads.png"
+  },
+  {
+    "parentSlug": "sauces-spreads",
+    "parentTitle": "Sauces & Spreads",
+    "name": "Mayonnaise",
+    "slug": "mayonnaise",
+    "sortOrder": 2,
+    "imageUrl": "/catalog/subcategories/mayonnaise.png"
+  },
+  {
+    "parentSlug": "sauces-spreads",
+    "parentTitle": "Sauces & Spreads",
+    "name": "Chutney & Pickle",
+    "slug": "chutney-pickle",
+    "sortOrder": 3,
+    "imageUrl": "/catalog/subcategories/chutney-pickle.png"
+  },
+  {
+    "parentSlug": "sauces-spreads",
+    "parentTitle": "Sauces & Spreads",
+    "name": "Peanut Butter",
+    "slug": "peanut-butter",
+    "sortOrder": 4,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_image_(41)_1783497146692"
+  },
+  {
+    "parentSlug": "sauces-spreads",
+    "parentTitle": "Sauces & Spreads",
+    "name": "Asian Sauces",
+    "slug": "asian-sauces",
+    "sortOrder": 5,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Asian_sauces_&_vinegar_1696941917603"
+  },
+  {
+    "parentSlug": "sauces-spreads",
+    "parentTitle": "Sauces & Spreads",
+    "name": "Chyawanprash & Honey",
+    "slug": "chyawanprash-honey",
+    "sortOrder": 6,
+    "imageUrl": "/catalog/subcategories/chyawanprash-honey.png"
+  },
+  {
+    "parentSlug": "sauces-spreads",
+    "parentTitle": "Sauces & Spreads",
+    "name": "Syrups",
+    "slug": "sauces-spreads--syrups",
+    "sortOrder": 7,
+    "imageUrl": "/catalog/subcategories/sauces-spreads--syrups.png"
+  },
+  {
+    "parentSlug": "sauces-spreads",
+    "parentTitle": "Sauces & Spreads",
+    "name": "Dips & Salad Dressings",
+    "slug": "dips-salad-dressings",
+    "sortOrder": 8,
+    "imageUrl": "/catalog/subcategories/dips-salad-dressings.png"
+  },
+  {
+    "parentSlug": "sauces-spreads",
+    "parentTitle": "Sauces & Spreads",
+    "name": "Cooking Sauces",
+    "slug": "cooking-sauces",
+    "sortOrder": 9,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Cooking_sauces_1696942024449"
+  },
+  {
+    "parentSlug": "sauces-spreads",
+    "parentTitle": "Sauces & Spreads",
+    "name": "Premium",
+    "slug": "sauces-spreads--premium",
+    "sortOrder": 10,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Premium_1696942045356"
+  },
+  {
+    "parentSlug": "chicken-meat-fish",
+    "parentTitle": "Chicken, Meat & Fish",
+    "name": "Chicken",
+    "slug": "chicken",
+    "sortOrder": 0,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_chicken-2_(1)_1697446371850"
+  },
+  {
+    "parentSlug": "chicken-meat-fish",
+    "parentTitle": "Chicken, Meat & Fish",
+    "name": "Fresh Meat",
+    "slug": "fresh-meat",
+    "sortOrder": 1,
+    "imageUrl": "/catalog/subcategories/fresh-meat.png"
+  },
+  {
+    "parentSlug": "chicken-meat-fish",
+    "parentTitle": "Chicken, Meat & Fish",
+    "name": "Fish & Seafood",
+    "slug": "fish-seafood",
+    "sortOrder": 2,
+    "imageUrl": "/catalog/subcategories/fish-seafood.png"
+  },
+  {
+    "parentSlug": "chicken-meat-fish",
+    "parentTitle": "Chicken, Meat & Fish",
+    "name": "Mutton",
+    "slug": "mutton",
+    "sortOrder": 3,
+    "imageUrl": "/catalog/subcategories/mutton.png"
+  },
+  {
+    "parentSlug": "chicken-meat-fish",
+    "parentTitle": "Chicken, Meat & Fish",
+    "name": "Frozen Non-Veg Snacks",
+    "slug": "chicken-meat-fish--frozen-non-veg-snacks",
+    "sortOrder": 4,
+    "imageUrl": "/catalog/subcategories/chicken-meat-fish--frozen-non-veg-snacks.png"
+  },
+  {
+    "parentSlug": "chicken-meat-fish",
+    "parentTitle": "Chicken, Meat & Fish",
+    "name": "Non Veg Spices",
+    "slug": "chicken-meat-fish--non-veg-spices",
+    "sortOrder": 5,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/eaa71d04-4d8c-4ff0-aa79-7a5bde1b0ee5."
+  },
+  {
+    "parentSlug": "chicken-meat-fish",
+    "parentTitle": "Chicken, Meat & Fish",
+    "name": "Sausage, Salami & Ham",
+    "slug": "sausage-salami-ham",
+    "sortOrder": 6,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_sausage,_salami_&_ham_1697439973185"
+  },
+  {
+    "parentSlug": "chicken-meat-fish",
+    "parentTitle": "Chicken, Meat & Fish",
+    "name": "Eggs",
+    "slug": "chicken-meat-fish--eggs",
+    "sortOrder": 7,
+    "imageUrl": "/catalog/subcategories/chicken-meat-fish--eggs.png"
+  },
+  {
+    "parentSlug": "organic-healthy-living",
+    "parentTitle": "Organic & Premium",
+    "name": "Oil & Ghee",
+    "slug": "oil-ghee",
+    "sortOrder": 0,
+    "imageUrl": "/catalog/subcategories/oil-ghee.png"
+  },
+  {
+    "parentSlug": "organic-healthy-living",
+    "parentTitle": "Organic & Premium",
+    "name": "Flour",
+    "slug": "flour",
+    "sortOrder": 1,
+    "imageUrl": "/catalog/subcategories/flour.png"
+  },
+  {
+    "parentSlug": "organic-healthy-living",
+    "parentTitle": "Organic & Premium",
+    "name": "Dry Fruits, Nuts & Seeds",
+    "slug": "dry-fruits-nuts-seeds",
+    "sortOrder": 2,
+    "imageUrl": "/catalog/subcategories/dry-fruits-nuts-seeds.png"
+  },
+  {
+    "parentSlug": "organic-healthy-living",
+    "parentTitle": "Organic & Premium",
+    "name": "Pulses & Millets",
+    "slug": "pulses-millets",
+    "sortOrder": 3,
+    "imageUrl": "/catalog/subcategories/pulses-millets.png"
+  },
+  {
+    "parentSlug": "organic-healthy-living",
+    "parentTitle": "Organic & Premium",
+    "name": "Premium Sauces & Spreads",
+    "slug": "premium-sauces-spreads",
+    "sortOrder": 4,
+    "imageUrl": "/catalog/subcategories/premium-sauces-spreads.png"
+  },
+  {
+    "parentSlug": "organic-healthy-living",
+    "parentTitle": "Organic & Premium",
+    "name": "Spices & Vinegar",
+    "slug": "spices-vinegar",
+    "sortOrder": 5,
+    "imageUrl": "/catalog/subcategories/spices-vinegar.png"
+  },
+  {
+    "parentSlug": "organic-healthy-living",
+    "parentTitle": "Organic & Premium",
+    "name": "Organic Salt, Sugar & Honey",
+    "slug": "organic-salt-sugar-honey",
+    "sortOrder": 6,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/rc-upload-1704171754865-3"
+  },
+  {
+    "parentSlug": "organic-healthy-living",
+    "parentTitle": "Organic & Premium",
+    "name": "Chocolates & Candies",
+    "slug": "chocolates-candies",
+    "sortOrder": 7,
+    "imageUrl": "/catalog/subcategories/chocolates-candies.png"
+  },
+  {
+    "parentSlug": "organic-healthy-living",
+    "parentTitle": "Organic & Premium",
+    "name": "Rice & Rice Products",
+    "slug": "rice-rice-products",
+    "sortOrder": 8,
+    "imageUrl": "/catalog/subcategories/rice-rice-products.png"
+  },
+  {
+    "parentSlug": "organic-healthy-living",
+    "parentTitle": "Organic & Premium",
+    "name": "Cookies & Wafers",
+    "slug": "cookies-wafers",
+    "sortOrder": 9,
+    "imageUrl": "/catalog/subcategories/cookies-wafers.png"
+  },
+  {
+    "parentSlug": "organic-healthy-living",
+    "parentTitle": "Organic & Premium",
+    "name": "Tea & Coffee",
+    "slug": "tea-coffee",
+    "sortOrder": 10,
+    "imageUrl": "/catalog/subcategories/tea-coffee.png"
+  },
+  {
+    "parentSlug": "organic-healthy-living",
+    "parentTitle": "Organic & Premium",
+    "name": "Breakfast Essentials",
+    "slug": "breakfast-essentials",
+    "sortOrder": 11,
+    "imageUrl": "/catalog/subcategories/breakfast-essentials.png"
+  },
+  {
+    "parentSlug": "organic-healthy-living",
+    "parentTitle": "Organic & Premium",
+    "name": "Beverages",
+    "slug": "beverages",
+    "sortOrder": 12,
+    "imageUrl": "/catalog/subcategories/beverages.png"
+  },
+  {
+    "parentSlug": "organic-healthy-living",
+    "parentTitle": "Organic & Premium",
+    "name": "Snacks & Munchies",
+    "slug": "organic-healthy-living--snacks-munchies",
+    "sortOrder": 13,
+    "imageUrl": "/catalog/subcategories/snacks-munchies.png"
+  },
+  {
+    "parentSlug": "organic-healthy-living",
+    "parentTitle": "Organic & Premium",
+    "name": "Baking Essentials",
+    "slug": "baking-essentials",
+    "sortOrder": 14,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/rc-upload-1718369809866-3"
+  },
+  {
+    "parentSlug": "organic-healthy-living",
+    "parentTitle": "Organic & Premium",
+    "name": "Instant Foods",
+    "slug": "instant-foods",
+    "sortOrder": 15,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/4dc4539e-bee6-4e9e-b765-e6a92f6890bb."
+  },
+  {
+    "parentSlug": "baby-care",
+    "parentTitle": "Baby Care",
+    "name": "Diaper & Wipes",
+    "slug": "diaper-wipes",
+    "sortOrder": 0,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/rc-upload-1714375275408-3"
+  },
+  {
+    "parentSlug": "baby-care",
+    "parentTitle": "Baby Care",
+    "name": "Baby Food",
+    "slug": "baby-food",
+    "sortOrder": 1,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Baby_food_v1_1746901969499"
+  },
+  {
+    "parentSlug": "baby-care",
+    "parentTitle": "Baby Care",
+    "name": "Baby Shampoo & Soaps",
+    "slug": "baby-shampoo-soaps",
+    "sortOrder": 2,
+    "imageUrl": "/catalog/subcategories/baby-shampoo-soaps.png"
+  },
+  {
+    "parentSlug": "baby-care",
+    "parentTitle": "Baby Care",
+    "name": "Skin & Hair Care",
+    "slug": "skin-hair-care",
+    "sortOrder": 3,
+    "imageUrl": "/catalog/subcategories/skin-hair-care.png"
+  },
+  {
+    "parentSlug": "baby-care",
+    "parentTitle": "Baby Care",
+    "name": "Feeding Essentials",
+    "slug": "feeding-essentials",
+    "sortOrder": 4,
+    "imageUrl": "/catalog/subcategories/feeding-essentials.png"
+  },
+  {
+    "parentSlug": "baby-care",
+    "parentTitle": "Baby Care",
+    "name": "Clothes & Accessories",
+    "slug": "clothes-accessories",
+    "sortOrder": 5,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/rc-upload-1707980337522-11"
+  },
+  {
+    "parentSlug": "baby-care",
+    "parentTitle": "Baby Care",
+    "name": "Health & Hygiene",
+    "slug": "health-hygiene",
+    "sortOrder": 6,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Health_&_hygiene_1696945071170"
+  },
+  {
+    "parentSlug": "baby-care",
+    "parentTitle": "Baby Care",
+    "name": "Baby Oral Care",
+    "slug": "baby-oral-care",
+    "sortOrder": 7,
+    "imageUrl": "/catalog/subcategories/baby-oral-care.png"
+  },
+  {
+    "parentSlug": "baby-care",
+    "parentTitle": "Baby Care",
+    "name": "Baby Toys & Gifts",
+    "slug": "baby-toys-gifts",
+    "sortOrder": 8,
+    "imageUrl": "/catalog/subcategories/baby-toys-gifts.png"
+  },
+  {
+    "parentSlug": "baby-care",
+    "parentTitle": "Baby Care",
+    "name": "Baby Gear",
+    "slug": "baby-gear",
+    "sortOrder": 9,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/504de542-2433-426b-8c5b-ae71fc830534."
+  },
+  {
+    "parentSlug": "baby-care",
+    "parentTitle": "Baby Care",
+    "name": "Mom Care Needs",
+    "slug": "mom-care-needs",
+    "sortOrder": 10,
+    "imageUrl": "/catalog/subcategories/mom-care-needs.png"
+  },
+  {
+    "parentSlug": "pharma-wellness",
+    "parentTitle": "Health & Pharma",
+    "name": "Fever & Pain Relief",
+    "slug": "fever-pain-relief",
+    "sortOrder": 0,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_grouping_asset_Pain_Relief_1696945247429_1755520770793"
+  },
+  {
+    "parentSlug": "pharma-wellness",
+    "parentTitle": "Health & Pharma",
+    "name": "Cough, Cold & Flu",
+    "slug": "cough-cold-flu",
+    "sortOrder": 1,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Coldcough_&_flu_(Including_anti_allergy_&_antibiotics)_1756495200021"
+  },
+  {
+    "parentSlug": "pharma-wellness",
+    "parentTitle": "Health & Pharma",
+    "name": "Masks & Sanitizers",
+    "slug": "masks-sanitizers",
+    "sortOrder": 2,
+    "imageUrl": "/catalog/subcategories/masks-sanitizers.png"
+  },
+  {
+    "parentSlug": "pharma-wellness",
+    "parentTitle": "Health & Pharma",
+    "name": "Stomach & Digestive Care",
+    "slug": "stomach-digestive-care",
+    "sortOrder": 3,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_298_1643447495948_1755520448195"
+  },
+  {
+    "parentSlug": "pharma-wellness",
+    "parentTitle": "Health & Pharma",
+    "name": "Protein Supplements",
+    "slug": "protein-supplements",
+    "sortOrder": 4,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Protein_supplements_1696945333485"
+  },
+  {
+    "parentSlug": "pharma-wellness",
+    "parentTitle": "Health & Pharma",
+    "name": "Vitamins & Supplements",
+    "slug": "vitamins-supplements",
+    "sortOrder": 5,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Vitamins_and_Supplements_1756495253043"
+  },
+  {
+    "parentSlug": "pharma-wellness",
+    "parentTitle": "Health & Pharma",
+    "name": "Derma Medicines",
+    "slug": "derma-medicines",
+    "sortOrder": 6,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Derma_Medicines_1756495314554"
+  },
+  {
+    "parentSlug": "pharma-wellness",
+    "parentTitle": "Health & Pharma",
+    "name": "Bandaid & Wound Care",
+    "slug": "bandaid-wound-care",
+    "sortOrder": 7,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Wound_Care_1756495442554"
+  },
+  {
+    "parentSlug": "pharma-wellness",
+    "parentTitle": "Health & Pharma",
+    "name": "Eye & Ear Care",
+    "slug": "eye-ear-care",
+    "sortOrder": 8,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Eye_&_Ear_Care_1756495501427"
+  },
+  {
+    "parentSlug": "pharma-wellness",
+    "parentTitle": "Health & Pharma",
+    "name": "Adult Diapers",
+    "slug": "adult-diapers",
+    "sortOrder": 9,
+    "imageUrl": "/catalog/subcategories/adult-diapers.png"
+  },
+  {
+    "parentSlug": "pharma-wellness",
+    "parentTitle": "Health & Pharma",
+    "name": "Health & Ortho Supports",
+    "slug": "health-ortho-supports",
+    "sortOrder": 10,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/9854af59-ffea-4134-9fb5-c4af6131827d."
+  },
+  {
+    "parentSlug": "pharma-wellness",
+    "parentTitle": "Health & Pharma",
+    "name": "Gynaecology Medicines",
+    "slug": "gynaecology-medicines",
+    "sortOrder": 11,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Gynaecology_Medicines_1756495555471"
+  },
+  {
+    "parentSlug": "pharma-wellness",
+    "parentTitle": "Health & Pharma",
+    "name": "Oral Care",
+    "slug": "oral-care",
+    "sortOrder": 12,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Oral_Care_1756495666927"
+  },
+  {
+    "parentSlug": "pharma-wellness",
+    "parentTitle": "Health & Pharma",
+    "name": "Diabetes Medicines",
+    "slug": "diabetes-medicines",
+    "sortOrder": 13,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Diabetes_Medicines_1756495678125"
+  },
+  {
+    "parentSlug": "pharma-wellness",
+    "parentTitle": "Health & Pharma",
+    "name": "Heart Medicines",
+    "slug": "heart-medicines",
+    "sortOrder": 14,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Heart_Medicines_1756495691935"
+  },
+  {
+    "parentSlug": "pharma-wellness",
+    "parentTitle": "Health & Pharma",
+    "name": "Neuro Medicines",
+    "slug": "neuro-medicines",
+    "sortOrder": 15,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Neuro_Medicines_1756495705132"
+  },
+  {
+    "parentSlug": "pharma-wellness",
+    "parentTitle": "Health & Pharma",
+    "name": "Hangover Cure",
+    "slug": "hangover-cure",
+    "sortOrder": 16,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/rc-upload-1710432257090-3"
+  },
+  {
+    "parentSlug": "pharma-wellness",
+    "parentTitle": "Health & Pharma",
+    "name": "Health & Wellness E-Cards",
+    "slug": "health-wellness-e-cards",
+    "sortOrder": 17,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/202eb3e5-b51c-4f0b-a092-5e6c50f07280."
+  },
+  {
+    "parentSlug": "cleaning-essentials",
+    "parentTitle": "Cleaners & Repellents",
+    "name": "Repellents & Disinfectants",
+    "slug": "repellents-disinfectants",
+    "sortOrder": 0,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Repellants_&_disinfectants_1701243707670"
+  },
+  {
+    "parentSlug": "cleaning-essentials",
+    "parentTitle": "Cleaners & Repellents",
+    "name": "Detergent Powder & Bars",
+    "slug": "detergent-powder-bars",
+    "sortOrder": 1,
+    "imageUrl": "/catalog/subcategories/detergent-powder-bars.png"
+  },
+  {
+    "parentSlug": "cleaning-essentials",
+    "parentTitle": "Cleaners & Repellents",
+    "name": "Liquid Detergents",
+    "slug": "liquid-detergents",
+    "sortOrder": 2,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/rc-upload-1718363303715-3"
+  },
+  {
+    "parentSlug": "cleaning-essentials",
+    "parentTitle": "Cleaners & Repellents",
+    "name": "Laundry Additives",
+    "slug": "laundry-additives",
+    "sortOrder": 3,
+    "imageUrl": "/catalog/subcategories/laundry-additives.png"
+  },
+  {
+    "parentSlug": "cleaning-essentials",
+    "parentTitle": "Cleaners & Repellents",
+    "name": "Dishwashing Gels & Bars",
+    "slug": "dishwashing-gels-bars",
+    "sortOrder": 4,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Dishwashing_gels_&_bars_1697448851261"
+  },
+  {
+    "parentSlug": "cleaning-essentials",
+    "parentTitle": "Cleaners & Repellents",
+    "name": "Dishwashing Accessories",
+    "slug": "dishwashing-accessories",
+    "sortOrder": 5,
+    "imageUrl": "/catalog/subcategories/dishwashing-accessories.png"
+  },
+  {
+    "parentSlug": "cleaning-essentials",
+    "parentTitle": "Cleaners & Repellents",
+    "name": "Toilet Cleaners",
+    "slug": "toilet-cleaners",
+    "sortOrder": 6,
+    "imageUrl": "/catalog/subcategories/toilet-cleaners.png"
+  },
+  {
+    "parentSlug": "cleaning-essentials",
+    "parentTitle": "Cleaners & Repellents",
+    "name": "Floor Cleaners",
+    "slug": "floor-cleaners",
+    "sortOrder": 7,
+    "imageUrl": "/catalog/subcategories/floor-cleaners.png"
+  },
+  {
+    "parentSlug": "cleaning-essentials",
+    "parentTitle": "Cleaners & Repellents",
+    "name": "Cleaning Tools",
+    "slug": "cleaning-tools",
+    "sortOrder": 8,
+    "imageUrl": "/catalog/subcategories/cleaning-tools.png"
+  },
+  {
+    "parentSlug": "cleaning-essentials",
+    "parentTitle": "Cleaners & Repellents",
+    "name": "Garbage Bags",
+    "slug": "garbage-bags",
+    "sortOrder": 9,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Garbage_Bags_1701243792284"
+  },
+  {
+    "parentSlug": "cleaning-essentials",
+    "parentTitle": "Cleaners & Repellents",
+    "name": "Glass, Metal Cleaners & Others",
+    "slug": "glass-metal-cleaners-others",
+    "sortOrder": 10,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Glass,_metal_cleaners_&_others_1696947718012"
+  },
+  {
+    "parentSlug": "cleaning-essentials",
+    "parentTitle": "Cleaners & Repellents",
+    "name": "Shoe Care",
+    "slug": "shoe-care",
+    "sortOrder": 11,
+    "imageUrl": "/catalog/subcategories/shoe-care.png"
+  },
+  {
+    "parentSlug": "cleaning-essentials",
+    "parentTitle": "Cleaners & Repellents",
+    "name": "Machine & Car Care",
+    "slug": "machine-car-care",
+    "sortOrder": 12,
+    "imageUrl": "/catalog/subcategories/machine-car-care.png"
+  },
+  {
+    "parentSlug": "cleaning-essentials",
+    "parentTitle": "Cleaners & Repellents",
+    "name": "Household Appliance Cleaners",
+    "slug": "household-appliance-cleaners",
+    "sortOrder": 13,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/254e7744-758d-4a7e-8959-d158a355cea7."
+  },
+  {
+    "parentSlug": "home-office",
+    "parentTitle": "Home & Lifestyle",
+    "name": "Home Decor",
+    "slug": "home-decor",
+    "sortOrder": 0,
+    "imageUrl": "/catalog/subcategories/home-decor.png"
+  },
+  {
+    "parentSlug": "home-office",
+    "parentTitle": "Home & Lifestyle",
+    "name": "Plants & Bouquets",
+    "slug": "plants-bouquets",
+    "sortOrder": 1,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Plants_&_Flowers_1747680248409"
+  },
+  {
+    "parentSlug": "home-office",
+    "parentTitle": "Home & Lifestyle",
+    "name": "Bedsheets & Towels",
+    "slug": "bedsheets-towels",
+    "sortOrder": 2,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Bedsheets_&_Towels_1696946444405"
+  },
+  {
+    "parentSlug": "home-office",
+    "parentTitle": "Home & Lifestyle",
+    "name": "Gardening",
+    "slug": "gardening",
+    "sortOrder": 3,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_IMG_8936_1752670306982"
+  },
+  {
+    "parentSlug": "home-office",
+    "parentTitle": "Home & Lifestyle",
+    "name": "Decorative Lights",
+    "slug": "decorative-lights",
+    "sortOrder": 4,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Decorative_Lights_(1)_1716544362342"
+  },
+  {
+    "parentSlug": "home-office",
+    "parentTitle": "Home & Lifestyle",
+    "name": "Home Needs",
+    "slug": "home-needs",
+    "sortOrder": 5,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Electrical_Accessories_1706595850923"
+  },
+  {
+    "parentSlug": "home-office",
+    "parentTitle": "Home & Lifestyle",
+    "name": "Tissues & Disposables",
+    "slug": "tissues-disposables",
+    "sortOrder": 6,
+    "imageUrl": "/catalog/subcategories/tissues-disposables.png"
+  },
+  {
+    "parentSlug": "home-office",
+    "parentTitle": "Home & Lifestyle",
+    "name": "Jewellery",
+    "slug": "jewellery",
+    "sortOrder": 7,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/257ad454-b148-44df-bea1-a03a27d5224e."
+  },
+  {
+    "parentSlug": "home-office",
+    "parentTitle": "Home & Lifestyle",
+    "name": "Innerwear",
+    "slug": "innerwear",
+    "sortOrder": 8,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Innerwear_1698328095370"
+  },
+  {
+    "parentSlug": "home-office",
+    "parentTitle": "Home & Lifestyle",
+    "name": "Lifestyle Accessories",
+    "slug": "lifestyle-accessories",
+    "sortOrder": 9,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_Lifestyle_accessories_(1)_1699866524047"
+  },
+  {
+    "parentSlug": "home-office",
+    "parentTitle": "Home & Lifestyle",
+    "name": "Party & Festive Needs",
+    "slug": "party-festive-needs",
+    "sortOrder": 10,
+    "imageUrl": "https://cdn.grofers.com/app/images/collections/groupings/grouping_asset_1674_1694425010896_(1)_1759841303325"
+  },
+  {
+    "parentSlug": "home-office",
+    "parentTitle": "Home & Lifestyle",
+    "name": "Socks & Handkerchiefs",
+    "slug": "socks-handkerchiefs",
+    "sortOrder": 11,
+    "imageUrl": "/catalog/subcategories/socks-handkerchiefs.png"
+  },
+  {
+    "parentSlug": "home-office",
+    "parentTitle": "Home & Lifestyle",
+    "name": "Fresheners",
+    "slug": "fresheners",
+    "sortOrder": 12,
+    "imageUrl": "/catalog/subcategories/fresheners.png"
+  },
+  {
+    "parentSlug": "home-office",
+    "parentTitle": "Home & Lifestyle",
+    "name": "Pooja Needs",
+    "slug": "pooja-needs",
+    "sortOrder": 13,
+    "imageUrl": "/catalog/subcategories/pooja-needs.png"
+  },
+  {
+    "parentSlug": "home-office",
+    "parentTitle": "Home & Lifestyle",
+    "name": "Bathroom Essentials",
+    "slug": "bathroom-essentials",
+    "sortOrder": 14,
+    "imageUrl": "/catalog/subcategories/bathroom-essentials.png"
+  },
+  {
+    "parentSlug": "home-office",
+    "parentTitle": "Home & Lifestyle",
+    "name": "E-Gift Cards",
+    "slug": "e-gift-cards",
+    "sortOrder": 15,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/rc-upload-1725452595421-3"
+  },
+  {
+    "parentSlug": "personal-care",
+    "parentTitle": "Personal Care",
+    "name": "Face & Body Moisturizers",
+    "slug": "face-body-moisturizers",
+    "sortOrder": 0,
+    "imageUrl": "/catalog/subcategories/face-body-moisturizers.png"
+  },
+  {
+    "parentSlug": "personal-care",
+    "parentTitle": "Personal Care",
+    "name": "Bath & Beauty Gifts",
+    "slug": "bath-beauty-gifts",
+    "sortOrder": 1,
+    "imageUrl": "/catalog/subcategories/bath-beauty-gifts.png"
+  },
+  {
+    "parentSlug": "personal-care",
+    "parentTitle": "Personal Care",
+    "name": "Feminine Care",
+    "slug": "feminine-care",
+    "sortOrder": 2,
+    "imageUrl": "/catalog/subcategories/feminine-care.png"
+  },
+  {
+    "parentSlug": "personal-care",
+    "parentTitle": "Personal Care",
+    "name": "Oral Care",
+    "slug": "personal-care--oral-care",
+    "sortOrder": 3,
+    "imageUrl": "/catalog/subcategories/personal-care--oral-care.png"
+  },
+  {
+    "parentSlug": "personal-care",
+    "parentTitle": "Personal Care",
+    "name": "Handwash",
+    "slug": "handwash",
+    "sortOrder": 4,
+    "imageUrl": "/catalog/subcategories/handwash.png"
+  },
+  {
+    "parentSlug": "personal-care",
+    "parentTitle": "Personal Care",
+    "name": "Face Cleaning",
+    "slug": "face-cleaning",
+    "sortOrder": 5,
+    "imageUrl": "/catalog/subcategories/face-cleaning.png"
+  },
+  {
+    "parentSlug": "personal-care",
+    "parentTitle": "Personal Care",
+    "name": "Men's Grooming",
+    "slug": "men-s-grooming",
+    "sortOrder": 6,
+    "imageUrl": "/catalog/subcategories/men-s-grooming.png"
+  },
+  {
+    "parentSlug": "personal-care",
+    "parentTitle": "Personal Care",
+    "name": "Sunscreen",
+    "slug": "sunscreen",
+    "sortOrder": 7,
+    "imageUrl": "/catalog/subcategories/sunscreen.png"
+  },
+  {
+    "parentSlug": "personal-care",
+    "parentTitle": "Personal Care",
+    "name": "Hair Care",
+    "slug": "hair-care",
+    "sortOrder": 8,
+    "imageUrl": "/catalog/subcategories/hair-care.png"
+  },
+  {
+    "parentSlug": "personal-care",
+    "parentTitle": "Personal Care",
+    "name": "Deodorant & Talc",
+    "slug": "deodorant-talc",
+    "sortOrder": 9,
+    "imageUrl": "/catalog/subcategories/deodorant-talc.png"
+  },
+  {
+    "parentSlug": "personal-care",
+    "parentTitle": "Personal Care",
+    "name": "Women's Grooming",
+    "slug": "women-s-grooming",
+    "sortOrder": 10,
+    "imageUrl": "/catalog/subcategories/women-s-grooming.png"
+  },
+  {
+    "parentSlug": "personal-care",
+    "parentTitle": "Personal Care",
+    "name": "Skin & Hair Care",
+    "slug": "personal-care--skin-hair-care",
+    "sortOrder": 11,
+    "imageUrl": "/catalog/subcategories/personal-care--skin-hair-care.png"
+  },
+  {
+    "parentSlug": "personal-care",
+    "parentTitle": "Personal Care",
+    "name": "Face Wash & Scrub",
+    "slug": "face-wash-scrub",
+    "sortOrder": 12,
+    "imageUrl": "/catalog/subcategories/face-wash-scrub.png"
+  },
+  {
+    "parentSlug": "personal-care",
+    "parentTitle": "Personal Care",
+    "name": "Bathing Soaps - Virtual",
+    "slug": "bathing-soaps-virtual",
+    "sortOrder": 13,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/rc-upload-1710493128352-7"
+  },
+  {
+    "parentSlug": "personal-care",
+    "parentTitle": "Personal Care",
+    "name": "Shower Gels & Scrubs",
+    "slug": "shower-gels-scrubs",
+    "sortOrder": 14,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/rc-upload-1710499616480-3"
+  },
+  {
+    "parentSlug": "personal-care",
+    "parentTitle": "Personal Care",
+    "name": "Bathing",
+    "slug": "bathing",
+    "sortOrder": 15,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/fa987078-2a0c-45d5-819a-16f8f290f8b9."
+  },
+  {
+    "parentSlug": "pet-care",
+    "parentTitle": "Pet Care",
+    "name": "Accessories & Other Supplies",
+    "slug": "accessories-other-supplies",
+    "sortOrder": 0,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/rc-upload-1716287986266-3"
+  },
+  {
+    "parentSlug": "pet-care",
+    "parentTitle": "Pet Care",
+    "name": "Cat Needs",
+    "slug": "cat-needs",
+    "sortOrder": 1,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/rc-upload-1717067945707-3"
+  },
+  {
+    "parentSlug": "pet-care",
+    "parentTitle": "Pet Care",
+    "name": "Diverse Pet Food",
+    "slug": "diverse-pet-food",
+    "sortOrder": 2,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/rc-upload-1717072632680-3"
+  },
+  {
+    "parentSlug": "pet-care",
+    "parentTitle": "Pet Care",
+    "name": "Dog Needs",
+    "slug": "dog-needs",
+    "sortOrder": 3,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/rc-upload-1717137798882-3"
+  },
+  {
+    "parentSlug": "pet-care",
+    "parentTitle": "Pet Care",
+    "name": "Pet Grooming",
+    "slug": "pet-grooming",
+    "sortOrder": 4,
+    "imageUrl": "https://cdn.grofers.com/app/images/category/cms_images/rc-upload-1717146479043-3"
+  }
+]

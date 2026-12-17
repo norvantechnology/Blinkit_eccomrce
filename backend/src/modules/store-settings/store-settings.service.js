@@ -40,13 +40,72 @@ const updatePrivacyPolicy = async ({ locale = 'en', markdown }) => {
   return getPrivacyPolicy(locale);
 };
 
+const redis = require('../../config/redis');
+const { feesFromSettings } = require('../cart/cart.service');
+
 const getAdminPrivacyPolicy = async () => ({
   en: await getPrivacyPolicy('en'),
   hi: await getPrivacyPolicy('hi'),
 });
 
+const FEE_SETTING_KEYS = {
+  deliveryFee: 'delivery_fee',
+  freeDeliveryAbove: 'free_delivery_above',
+  handlingFee: 'handling_fee',
+  smallCartFee: 'small_cart_fee',
+  smallCartAbove: 'small_cart_above',
+  surgeMode: 'high_demand_surge_mode',
+  surgeFee: 'high_demand_surge_fee',
+  surgeAbove: 'high_demand_surge_above',
+  orderThreshold: 'high_demand_order_threshold',
+};
+
+const getFeeSettings = async () => {
+  const sid = await repo.resolveStoreId();
+  if (!sid) return null;
+  const fees = await feesFromSettings(sid);
+  const mode = (await repo.getSetting(FEE_SETTING_KEYS.surgeMode)) || 'auto';
+  const orderThreshold = Number((await repo.getSetting(FEE_SETTING_KEYS.orderThreshold)) || 5);
+  return {
+    deliveryFee: fees.deliveryFee,
+    freeDeliveryAbove: fees.freeDeliveryAbove,
+    handlingFee: fees.handlingFee,
+    smallCartFee: fees.smallCartFee,
+    smallCartAbove: fees.smallCartAbove,
+    surgeMode: ['off', 'auto', 'on'].includes(mode) ? mode : 'auto',
+    surgeActiveNow: fees.surgeActive,
+    surgeFee: fees.surgeFee,
+    surgeAbove: fees.surgeAbove,
+    orderThreshold,
+  };
+};
+
+const updateFeeSettings = async (patch) => {
+  const pairs = [
+    [FEE_SETTING_KEYS.deliveryFee, patch.deliveryFee],
+    [FEE_SETTING_KEYS.freeDeliveryAbove, patch.freeDeliveryAbove],
+    [FEE_SETTING_KEYS.handlingFee, patch.handlingFee],
+    [FEE_SETTING_KEYS.smallCartFee, patch.smallCartFee],
+    [FEE_SETTING_KEYS.smallCartAbove, patch.smallCartAbove],
+    [FEE_SETTING_KEYS.surgeMode, patch.surgeMode],
+    [FEE_SETTING_KEYS.surgeFee, patch.surgeFee],
+    [FEE_SETTING_KEYS.surgeAbove, patch.surgeAbove],
+    [FEE_SETTING_KEYS.orderThreshold, patch.orderThreshold],
+  ];
+  for (const [key, val] of pairs) {
+    if (val !== undefined) await repo.setSetting(key, String(val));
+  }
+  try {
+    const keys = await redis.keys('cart:*');
+    if (keys.length) await redis.del(...keys);
+  } catch (_) { /* ignore */ }
+  return getFeeSettings();
+};
+
 module.exports = {
   getPrivacyPolicy,
   updatePrivacyPolicy,
   getAdminPrivacyPolicy,
+  getFeeSettings,
+  updateFeeSettings,
 };

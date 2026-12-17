@@ -1,4 +1,5 @@
 const env = require('../../config/env');
+const storeContext = require('../../config/store-context');
 const redis = require('../../config/redis');
 const prisma = require('../../config/database');
 const { AppError } = require('../../utils/errors');
@@ -6,8 +7,9 @@ const { toNumber, stockFromInventory } = require('../../utils/productCard');
 const cartRepository = require('./cart.repository');
 
 const requireStoreId = () => {
-  if (!env.defaultStoreId) throw new AppError('DEFAULT_STORE_ID is not configured', 500);
-  return env.defaultStoreId;
+  const id = storeContext.getStoreId() || env.defaultStoreId;
+  if (!id) throw new AppError('DEFAULT_STORE_ID is not configured', 500);
+  return id;
 };
 
 const cacheKey = (userId) => `cart:${userId}`;
@@ -23,24 +25,117 @@ const getOrCreate = async (userId) => {
   return cart;
 };
 
+const isPeakDemandWindow = () => {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(new Date());
+  const hour = Number(parts.find((p) => p.type === 'hour')?.value || 0);
+  const minute = Number(parts.find((p) => p.type === 'minute')?.value || 0);
+  const mins = hour * 60 + minute;
+  // Lunch (12:00-14:30) and evening (19:00-22:00) quick-commerce peak windows
+  return (mins >= 12 * 60 && mins < 14 * 60 + 30) || (mins >= 19 * 60 && mins < 22 * 60);
+};
+
 const feesFromSettings = async (storeId) => {
   const keys = [
     'delivery_fee',
     'platform_fee',
     'handling_fee',
+    'small_cart_fee',
+    'small_cart_above',
+    'high_demand_surge_mode',
+    'high_demand_surge_fee',
+    'high_demand_surge_above',
+    'high_demand_order_threshold',
     'tax_percent',
     'free_delivery_above',
+    'min_order_value',
   ];
   const rows = await prisma.storeSetting.findMany({
     where: { storeId, key: { in: keys } },
   });
-  const map = Object.fromEntries(rows.map((r) => [r.key, Number(r.value) || 0]));
+  const rawMap = Object.fromEntries(rows.map((r) => [r.key, r.value]));
+  const num = (key, fallback) => {
+    if (rawMap[key] === undefined) return fallback;
+    const n = Number(rawMap[key]);
+    return Number.isFinite(n) ? n : fallback;
+  };
+
+  const surgeMode = String(rawMap.high_demand_surge_mode || 'auto').toLowerCase();
+  const orderThreshold = num('high_demand_order_threshold', 5);
+  let surgeActive = false;
+  if (surgeMode === 'on' || surgeMode === 'true' || surgeMode === '1') {
+    surgeActive = true;
+  } else if (surgeMode === 'auto') {
+    if (isPeakDemandWindow()) {
+      surgeActive = true;
+    } else {
+      const activeOrders = await prisma.order.count({
+        where: {
+          storeId,
+          status: { in: ['placed', 'accepted', 'picking', 'packing', 'rider_assigned', 'out_for_delivery'] },
+        },
+      });
+      surgeActive = activeOrders >= orderThreshold;
+    }
+  }
+
   return {
-    deliveryFee: map.delivery_fee || 0,
-    platformFee: map.platform_fee || 0,
-    handlingFee: map.handling_fee || 0,
-    taxPercent: map.tax_percent || 0,
-    freeDeliveryAbove: map.free_delivery_above || 199,
+    deliveryFee: num('delivery_fee', 35),
+    platformFee: num('platform_fee', 0),
+    handlingFee: num('handling_fee', 14),
+    smallCartFee: num('small_cart_fee', 25),
+    smallCartAbove: num('small_cart_above', 99),
+    surgeActive,
+    surgeFee: num('high_demand_surge_fee', 30),
+    surgeAbove: num('high_demand_surge_above', 499),
+    taxPercent: num('tax_percent', 0),
+    freeDeliveryAbove: num('free_delivery_above', 149),
+    minOrderValue: num('min_order_value', 0),
+  };
+};
+
+const computeBillBreakdown = (fees, { subtotal, discountAmount = 0, hasItems = true }) => {
+  if (!hasItems) {
+    return {
+      deliveryFee: 0,
+      platformFee: 0,
+      handlingFee: 0,
+      smallOrderFee: 0,
+      surgeCharge: 0,
+      taxAmount: 0,
+      total: 0,
+    };
+  }
+  const netSubtotal = Math.max(0, subtotal - discountAmount);
+  const deliveryFee = netSubtotal >= fees.freeDeliveryAbove ? 0 : fees.deliveryFee;
+  const platformFee = fees.platformFee;
+  const handlingFee = fees.handlingFee;
+  const applySurge = fees.surgeActive && fees.surgeFee > 0 && subtotal < fees.surgeAbove;
+  const surgeCharge = applySurge ? fees.surgeFee : 0;
+  // Blinkit applies small cart charge when normal demand; surge replaces small cart fee when active
+  const smallOrderFee =
+    !applySurge && fees.smallCartAbove > 0 && subtotal < fees.smallCartAbove
+      ? fees.smallCartFee
+      : 0;
+  const taxAmount = Math.round(netSubtotal * (fees.taxPercent / 100) * 100) / 100;
+  const total =
+    Math.round(
+      (netSubtotal + deliveryFee + platformFee + handlingFee + smallOrderFee + surgeCharge + taxAmount) *
+        100,
+    ) / 100;
+
+  return {
+    deliveryFee,
+    platformFee,
+    handlingFee,
+    smallOrderFee,
+    surgeCharge,
+    taxAmount,
+    total,
   };
 };
 
@@ -82,42 +177,79 @@ const formatCart = async (cart) => {
     }
   }
 
-  // Empty cart: no fees (Blinkit-like). With items: waive delivery above threshold.
   const hasItems = activeItems.length > 0;
-  const deliveryFee = !hasItems
-    ? 0
-    : subtotal >= fees.freeDeliveryAbove
-      ? 0
-      : fees.deliveryFee;
-  const platformFee = hasItems ? fees.platformFee : 0;
-  const handlingFee = hasItems ? fees.handlingFee : 0;
-  const taxAmount = hasItems
-    ? Math.round(subtotal * (fees.taxPercent / 100) * 100) / 100
-    : 0;
-  const discountAmount = 0;
-  const total = hasItems
-    ? Math.round(
-        (subtotal + deliveryFee + platformFee + handlingFee + taxAmount - discountAmount) * 100,
-      ) / 100
-    : 0;
+  let discountAmount = 0;
+  let couponInvalidReason = null;
+  if (hasItems && cart.couponCode) {
+    try {
+      const coupon = await findActiveCoupon(cart.storeId, cart.couponCode);
+      if (!coupon) {
+        couponInvalidReason = 'Coupon is no longer valid';
+      } else if (subtotal < toNumber(coupon.minOrderValue)) {
+        couponInvalidReason = `Add items worth ₹${toNumber(coupon.minOrderValue)} to use ${coupon.code}`;
+        discountAmount = 0;
+      } else {
+        discountAmount = computeCouponDiscount(coupon, subtotal);
+      }
+    } catch (_) {
+      couponInvalidReason = 'Coupon could not be applied';
+    }
+  }
+
+  const computed = computeBillBreakdown(fees, { subtotal, discountAmount, hasItems });
 
   return {
     id: cart.id,
     couponCode: cart.couponCode,
+    couponInvalidReason,
     items: activeItems,
     savedForLater,
     summary: {
       itemCount: activeItems.reduce((n, i) => n + i.quantity, 0),
       subtotal: Math.round(subtotal * 100) / 100,
-      deliveryFee,
-      platformFee,
-      handlingFee,
-      taxAmount,
+      deliveryFee: computed.deliveryFee,
+      deliveryFeeBase: fees.deliveryFee,
+      platformFee: computed.platformFee,
+      handlingFee: computed.handlingFee,
+      smallOrderFee: computed.smallOrderFee,
+      smallCartAbove: fees.smallCartAbove,
+      surgeCharge: computed.surgeCharge,
+      surgeFreeAbove: fees.surgeAbove,
+      isHighDemandSurge: fees.surgeActive,
+      taxAmount: computed.taxAmount,
       discountAmount,
       freeDeliveryAbove: fees.freeDeliveryAbove,
-      total,
+      total: computed.total,
     },
   };
+};
+
+const findActiveCoupon = async (storeId, code) => {
+  if (!code) return null;
+  const now = new Date();
+  return prisma.coupon.findFirst({
+    where: {
+      storeId,
+      code: String(code).trim().toUpperCase(),
+      isActive: true,
+      validFrom: { lte: now },
+      validTo: { gte: now },
+    },
+  });
+};
+
+const computeCouponDiscount = (coupon, subtotal) => {
+  if (!coupon) return 0;
+  let discount = 0;
+  if (coupon.discountType === 'percent') {
+    discount = (subtotal * toNumber(coupon.discountValue)) / 100;
+    if (coupon.maxDiscount != null) {
+      discount = Math.min(discount, toNumber(coupon.maxDiscount));
+    }
+  } else {
+    discount = toNumber(coupon.discountValue);
+  }
+  return Math.round(Math.min(discount, subtotal) * 100) / 100;
 };
 
 const getCart = async (userId) => {
@@ -193,17 +325,17 @@ const saveForLater = async (userId, itemId) => {
 
 const applyCoupon = async (userId, code) => {
   const storeId = requireStoreId();
-  const now = new Date();
-  const coupon = await prisma.coupon.findFirst({
-    where: {
-      storeId,
-      code: String(code || '').trim().toUpperCase(),
-      isActive: true,
-      validFrom: { lte: now },
-      validTo: { gte: now },
-    },
-  });
+  const coupon = await findActiveCoupon(storeId, code);
   if (!coupon) throw new AppError('Invalid or expired coupon', 400);
+
+  // Compute live cart subtotal before attaching (Blinkit rejects below min)
+  const current = await getCart(userId);
+  const subtotal = current.summary?.subtotal || 0;
+  const minOrder = toNumber(coupon.minOrderValue);
+  if (minOrder > 0 && subtotal < minOrder) {
+    throw new AppError(`Add items worth ₹${minOrder} to use ${coupon.code}`, 400);
+  }
+
   const cart = await getOrCreate(userId);
   await cartRepository.setCoupon(cart.id, coupon.code);
   await invalidate(userId);
@@ -227,4 +359,6 @@ module.exports = {
   applyCoupon,
   removeCoupon,
   invalidate,
+  feesFromSettings,
+  computeBillBreakdown,
 };

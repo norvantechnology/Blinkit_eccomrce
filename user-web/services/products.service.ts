@@ -23,6 +23,12 @@ export type ProductCard = {
   variant: ProductVariant | null;
 };
 
+export type ProductAttribute = {
+  label: string;
+  value: string;
+  collapsed?: boolean;
+};
+
 export type ProductDetail = ProductCard & {
   description?: string | null;
   nutritionalInfo?: string | null;
@@ -30,6 +36,8 @@ export type ProductDetail = ProductCard & {
   shelfLife?: string | null;
   storageInstructions?: string | null;
   manufacturerDetails?: string | null;
+  dietType?: 'veg' | 'non_veg' | 'egg' | string | null;
+  attributes?: ProductAttribute[] | null;
   images?: { id: string; cdnUrl: string; sortOrder: number }[];
   variants?: ProductVariant[];
 };
@@ -39,7 +47,15 @@ export type Category = {
   name: string;
   slug: string;
   imageUrl: string | null;
+  parentId?: string | null;
   sortOrder?: number;
+  children?: Category[];
+};
+
+export type Brand = {
+  id: string;
+  name: string;
+  logoUrl?: string | null;
 };
 
 export type HomeFeed = {
@@ -92,11 +108,25 @@ export const productsService = {
     const { data } = await apiClient.get('/categories');
     return (data.data.categories || []) as Category[];
   },
+
+  async subcategories(idOrSlug: string): Promise<Category[]> {
+    const { data } = await apiClient.get(
+      `/categories/${encodeURIComponent(idOrSlug)}/subcategories`,
+    );
+    return (data.data.categories || data.data.subcategories || []) as Category[];
+  },
+
+  async brands(): Promise<Brand[]> {
+    const { data } = await apiClient.get('/brands');
+    return (data.data.brands || []) as Brand[];
+  },
 };
 
 export const searchService = {
-  async search(q: string, page = 1, limit = 24) {
-    const { data } = await apiClient.get('/search', { params: { q, page, limit } });
+  async search(q: string, page = 1, limit = 24, sort?: string) {
+    const { data } = await apiClient.get('/search', {
+      params: { q, page, limit, ...(sort && sort !== 'relevance' ? { sort } : {}) },
+    });
     return data.data as { products: ProductCard[]; pagination: Pagination };
   },
   async suggestions(q: string) {
@@ -106,5 +136,16 @@ export const searchService = {
   async popular() {
     const { data } = await apiClient.get('/search/popular');
     return (data.data.popular || []) as { query: string; count: number }[];
+  },
+  async recent(): Promise<string[]> {
+    const { data } = await apiClient.get('/search/recent');
+    const rows = data.data.recent || [];
+    // Backend may return string[] or { query }[]
+    return (rows as Array<string | { query: string }>)
+      .map((r) => (typeof r === 'string' ? r : r.query))
+      .filter(Boolean);
+  },
+  async clearRecent(): Promise<void> {
+    await apiClient.delete('/search/recent');
   },
 };

@@ -114,9 +114,11 @@ function billFromOrder(raw: Record<string, unknown>): CartBill {
   return {
     itemTotal: toNum(raw.subtotal ?? raw.itemTotal),
     deliveryFee: toNum(raw.deliveryFee),
-    packagingFee: toNum(raw.platformFee ?? raw.packagingFee),
+    packagingFee: toNum(raw.packagingFee),
+    platformFee: toNum(raw.platformFee),
     handlingFee: toNum(raw.handlingFee),
     smallOrderFee: toNum(raw.smallOrderFee),
+    surgeCharge: toNum(raw.surgeCharge),
     taxAmount: toNum(raw.taxAmount ?? raw.tax),
     discount: toNum(raw.discountAmount ?? raw.discount),
     grandTotal: walletUsed > 0 ? payable + walletUsed : payable,

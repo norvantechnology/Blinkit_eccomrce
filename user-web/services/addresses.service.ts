@@ -34,6 +34,13 @@ export interface PlaceSuggestion {
   lng: number | null;
 }
 
+export interface ServiceabilityResult {
+  serviceable: boolean;
+  distanceKm: number;
+  deliveryRadiusKm: number;
+  etaMinutes: number;
+}
+
 export const addressesService = {
   list: async () => {
     const { data } = await apiClient.get('/addresses');
@@ -62,5 +69,10 @@ export const addressesService = {
   search: async (q: string) => {
     const { data } = await apiClient.get('/addresses/search', { params: { q } });
     return (data.data.results || []) as PlaceSuggestion[];
+  },
+
+  serviceability: async (lat: number, lng: number) => {
+    const { data } = await apiClient.get('/places/serviceability', { params: { lat, lng } });
+    return data.data as ServiceabilityResult;
   },
 };

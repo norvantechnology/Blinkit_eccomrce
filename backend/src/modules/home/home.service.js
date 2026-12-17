@@ -12,21 +12,34 @@ const requireStoreId = () => {
 
 const feed = async () => {
   const storeId = requireStoreId();
-  const [categories, hero, promos, newest, dairy, snacks, drinks] = await Promise.all([
+  // Blinkit home: no "New arrivals" — crystal promos + category product rails only.
+  const [categories, hero, promos, snacks, mouthFresheners, drinks, candies, bathBody, printStore] = await Promise.all([
     categoriesService.listTopLevel(),
     bannersService.list('home_hero'),
     bannersService.list('home_promo'),
-    productsRepository.findRecent(storeId, 12),
-    productsRepository.findByCategorySlug(storeId, 'dairy-bread-eggs', 10),
-    productsRepository.findByCategorySlug(storeId, 'snacks-munchies', 10),
-    productsRepository.findByCategorySlug(storeId, 'cold-drinks-juices', 10),
+    productsRepository.findByCategorySlug(storeId, 'snacks-munchies', 16),
+    productsRepository.findByCategorySlug(storeId, 'mouth-fresheners', 15),
+    productsRepository.findByCategorySlug(storeId, 'cold-drinks-juices', 15),
+    productsRepository.findByCategorySlug(storeId, 'candies-gums', 15),
+    productsRepository.findByCategorySlug(storeId, 'bath-body', 15),
+    productsRepository.findByCategorySlug(storeId, 'print-store', 15),
   ]);
 
+  const nameBySlug = new Map();
+  for (const c of categories) {
+    nameBySlug.set(c.slug, c.name);
+    for (const sub of c.children || []) {
+      nameBySlug.set(sub.slug, sub.name);
+    }
+  }
+
   const shelves = [
-    { id: 'new-arrivals', title: 'New arrivals', products: newest.map(formatProductCard) },
-    { id: 'dairy-bread-eggs', title: 'Dairy, Bread & Eggs', products: dairy.map(formatProductCard) },
-    { id: 'snacks-munchies', title: 'Snacks & Munchies', products: snacks.map(formatProductCard) },
-    { id: 'cold-drinks-juices', title: 'Cold Drinks & Juices', products: drinks.map(formatProductCard) },
+    { id: 'snacks-munchies', title: nameBySlug.get('snacks-munchies') || 'Snacks & Munchies', products: snacks.map(formatProductCard) },
+    { id: 'mouth-fresheners', title: 'Mouth fresheners', products: mouthFresheners.map(formatProductCard) },
+    { id: 'cold-drinks-juices', title: nameBySlug.get('cold-drinks-juices') || 'Cold Drinks & Juices', products: drinks.map(formatProductCard) },
+    { id: 'candies-gums', title: 'Candies & Gums', products: candies.map(formatProductCard) },
+    { id: 'bath-body', title: nameBySlug.get('bath-body') || 'Bath & Body', products: bathBody.map(formatProductCard) },
+    { id: 'print-store', title: nameBySlug.get('print-store') || 'Print Store', products: printStore.map(formatProductCard) },
   ].filter((s) => s.products.length > 0);
 
   return {

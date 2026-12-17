@@ -8,7 +8,11 @@ node_modules/
 **/.turbo/
 
 # Env & secrets
+.env
+.env.*
 !.env.example
+**/.env
+**/.env.*
 !**/.env.example
 
 # Logs & debug
@@ -21,6 +25,7 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 .idea/
+.vscode/
 *.swp
 *.swo
 
@@ -42,6 +47,9 @@ build/
 # Docker local volumes (if ever mounted here)
 pgdata/
 redisdata/
+
+# User-space local Postgres/Redis (when Docker is unavailable)
+.local-runtime/
 
 # Cursor / local agent
 .cursor/
