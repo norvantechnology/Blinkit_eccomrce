@@ -31,6 +31,8 @@ const MOBILE_CATEGORY_GROUPS: ReadonlyArray<{ title: string; slugs: string[] }> 
       'bakery-biscuits',
       'tea-coffee-milk-drinks',
       'paan-corner',
+      'breakfast-instant-food',
+      'sauces-spreads',
     ],
   },
   {
@@ -39,6 +41,7 @@ const MOBILE_CATEGORY_GROUPS: ReadonlyArray<{ title: string; slugs: string[] }> 
       'personal-care',
       'baby-care',
       'pharma-wellness',
+      'organic-healthy-living',
     ],
   },
   {
@@ -47,6 +50,7 @@ const MOBILE_CATEGORY_GROUPS: ReadonlyArray<{ title: string; slugs: string[] }> 
       'cleaning-essentials',
       'home-office',
       'pet-care',
+      'dairy-bread-eggs',
     ],
   },
 ];
@@ -54,9 +58,12 @@ const MOBILE_CATEGORY_GROUPS: ReadonlyArray<{ title: string; slugs: string[] }> 
 const S3_CATALOG_BASE = 'https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog';
 
 const MOBILE_STORES: ReadonlyArray<{ title: string; href: string; img: string; bg: string }> = [
-  { title: 'Print Store', href: '/c/print-store', img: `${S3_CATALOG_BASE}/c-print-store.jpg`, bg: '#eef5ff' },
-  { title: 'Pharma Store', href: '/c/pharma-wellness', img: `${S3_CATALOG_BASE}/c-pharma-wellness.png`, bg: '#ecfdf5' },
-  { title: 'Pet Store', href: '/c/pet-care', img: `${S3_CATALOG_BASE}/c-pet-care.png`, bg: '#fffbeb' },
+  { title: 'Pet Store', href: '/c/pet-care', img: `${S3_CATALOG_BASE}/c-pet-care.png`, bg: '#fff3d6' },
+  { title: 'Beauty Store', href: '/c/personal-care', img: `${S3_CATALOG_BASE}/c-personal-care.png`, bg: '#fce8f3' },
+  { title: 'Print Store', href: '/c/print-store', img: `${S3_CATALOG_BASE}/c-print-store.jpg`, bg: '#e8f1ff' },
+  { title: 'Pharma Store', href: '/c/pharma-wellness', img: `${S3_CATALOG_BASE}/c-pharma-wellness.png`, bg: '#e6f9ef' },
+  { title: 'Baby Store', href: '/c/baby-care', img: `${S3_CATALOG_BASE}/c-baby-care.png`, bg: '#eaf6ff' },
+  { title: 'Home Store', href: '/c/home-office', img: `${S3_CATALOG_BASE}/c-home-office.png`, bg: '#f3efff' },
 ];
 
 const COOKING_IDEAS = RECIPES.map((r) => ({
@@ -250,10 +257,11 @@ export function HomeContent() {
                   key={st.title}
                   href={st.href}
                   className="bk-home__mstore-card"
-                  style={{ backgroundColor: st.bg }}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={st.img} alt="" className="bk-home__mstore-img" />
+                  <span className="bk-home__mstore-box" style={{ backgroundColor: st.bg }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={st.img} alt="" className="bk-home__mstore-img" />
+                  </span>
                   <span className="bk-home__mstore-title">{st.title}</span>
                 </Link>
               ))}

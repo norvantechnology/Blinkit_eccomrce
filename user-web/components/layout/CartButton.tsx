@@ -68,7 +68,7 @@ export function MobileCartBar() {
   const isPdp = pathname.startsWith('/pr/');
   const isAccountSubpage = pathname.startsWith('/account/');
   const showMobileBar =
-    !cartDrawerOpen && pathname !== '/checkout' && pathname !== '/cart' && !isAccountSubpage;
+    enabled && !cartDrawerOpen && pathname !== '/checkout' && pathname !== '/cart' && !isAccountSubpage;
 
   if (!showMobileBar) return null;
 
