@@ -106,14 +106,14 @@ async function main() {
     ON CONFLICT (slug) DO UPDATE SET
       name = EXCLUDED.name,
       contact_email = EXCLUDED.contact_email,
-      logo_url = 'https://tapi-grocery-assets-711266489084.s3.ap-south-1.amazonaws.com/uploads/brand/tapi-grocery.png',
+      logo_url = 'https://tapi-grocery.s3.ap-south-1.amazonaws.com/uploads/brand/tapi-grocery.png',
       updated_at = NOW()
   `;
 
   // Ensure logo on first insert path too (raw insert omitted logo_url)
   await prisma.$executeRaw`
     UPDATE stores
-    SET logo_url = 'https://tapi-grocery-assets-711266489084.s3.ap-south-1.amazonaws.com/uploads/brand/tapi-grocery.png',
+    SET logo_url = 'https://tapi-grocery.s3.ap-south-1.amazonaws.com/uploads/brand/tapi-grocery.png',
         updated_at = NOW()
     WHERE slug = 'blinkit-store'
       AND (logo_url IS NULL OR logo_url = '')
@@ -124,13 +124,19 @@ async function main() {
 
   console.log(`  ✓ Store ready - Tapi Grocery (id: ${storeId})`);
 
-  // Default store settings
+  // Default store settings (Blinkit bill parity)
   const defaultSettings = [
-    { key: 'delivery_fee', value: '25' },
-    { key: 'platform_fee', value: '5' },
-    { key: 'handling_fee', value: '2' },
-    { key: 'tax_percent', value: '5' },
-    { key: 'free_delivery_above', value: '199' },
+    { key: 'delivery_fee', value: '35' },
+    { key: 'platform_fee', value: '0' },
+    { key: 'handling_fee', value: '14' },
+    { key: 'small_cart_fee', value: '25' },
+    { key: 'small_cart_above', value: '99' },
+    { key: 'high_demand_surge_mode', value: 'off' },
+    { key: 'high_demand_surge_fee', value: '30' },
+    { key: 'high_demand_surge_above', value: '499' },
+    { key: 'high_demand_order_threshold', value: '5' },
+    { key: 'tax_percent', value: '0' },
+    { key: 'free_delivery_above', value: '149' },
     { key: 'store_open_time', value: '06:00' },
     { key: 'store_close_time', value: '23:00' },
   ];
@@ -310,6 +316,29 @@ async function main() {
     }
   }
   console.log(`  ✓ ${sampleCustomers.length} sample customers seeded (email login: Customer@123)`);
+
+  // Seed default Ahmedabad addresses for customers with 0 saved addresses
+  const allCustomers = await prisma.user.findMany({
+    where: { isActive: true, deletedAt: null },
+    select: { id: true, name: true, phone: true },
+  });
+  let seededAddrUsers = 0;
+  for (const u of allCustomers) {
+    const count = await prisma.address.count({ where: { userId: u.id } });
+    if (count > 0) continue;
+    await prisma.$executeRaw`
+      INSERT INTO addresses (id, user_id, label, full_address, landmark, location, is_default, created_at, updated_at)
+      VALUES
+        (gen_random_uuid(), ${u.id}::uuid, 'home'::"AddressLabel", '204, Shivalik Shilp, Iskcon Cross Rd, Satellite, Ahmedabad, Gujarat 380015', 'Near Iskcon Temple', ST_SetSRID(ST_MakePoint(72.5078, 23.0279), 4326), true, NOW(), NOW()),
+        (gen_random_uuid(), ${u.id}::uuid, 'work'::"AddressLabel", '601, Mondeal Heights, SG Highway, Ramdev Nagar, Ahmedabad, Gujarat 380015', 'Opposite Wide Angle Cinema', ST_SetSRID(ST_MakePoint(72.5065, 23.0262), 4326), false, NOW(), NOW()),
+        (gen_random_uuid(), ${u.id}::uuid, 'home'::"AddressLabel", 'B-17, Simandhar Residency, Near Utopia School, Thaltej, Ahmedabad, Gujarat 380054', 'Near Utopia School', ST_SetSRID(ST_MakePoint(72.5112, 23.0498), 4326), false, NOW(), NOW()),
+        (gen_random_uuid(), ${u.id}::uuid, 'home'::"AddressLabel", '202, Roma House, Bhaikakanagar, Thaltej, Ahmedabad, Gujarat 380059', 'Bhaikakanagar Cross Road', ST_SetSRID(ST_MakePoint(72.5154, 23.0516), 4326), false, NOW(), NOW()),
+        (gen_random_uuid(), ${u.id}::uuid, 'other'::"AddressLabel", '305, Titanium City Center, 100 Feet Anand Nagar Rd, Prahlad Nagar, Ahmedabad, Gujarat 380015', 'Near Sachin Tower', ST_SetSRID(ST_MakePoint(72.5218, 23.0124), 4326), false, NOW(), NOW()),
+        (gen_random_uuid(), ${u.id}::uuid, 'home'::"AddressLabel", '402, Ratnakar Nine Square, Keshavbaug, Vastrapur, Ahmedabad, Gujarat 380015', 'Opposite ITC Narmada', ST_SetSRID(ST_MakePoint(72.5304, 23.0308), 4326), false, NOW(), NOW())
+    `;
+    seededAddrUsers++;
+  }
+  console.log(`  ✓ Seeded saved addresses for ${seededAddrUsers} user(s)`);
 
   // Apply PostGIS GIST indexes (idempotent)
   try {

@@ -5,7 +5,8 @@
 
 /* -- Page / feed shell -- */
 .bk-page {
-  max-width: 1300px;
+  --bk-home-pad-x: 0px;
+  max-width: 1280px;
   margin-left: auto;
   margin-right: auto;
   width: 100%;
@@ -13,12 +14,27 @@
 }
 
 .bk-page--home {
-  padding: 12px 16px 40px;
+  padding: 0 var(--bk-home-pad-x) 24px;
 }
 
 @media (min-width: 1021px) {
+  html:has(.bk-page--home),
+  body:has(.bk-page--home) {
+    overflow-x: clip;
+  }
+
+  .bk-page {
+    --bk-home-pad-x: 0px;
+  }
+
   .bk-page--home {
-    padding: 15px 20px 48px;
+    max-width: 1277.42px;
+    padding: 0;
+    overflow-x: clip;
+  }
+
+  .bk-page--home .bk-shelf {
+    padding: 0 12px;
   }
 }
 
@@ -58,103 +74,450 @@
 }
 
 /* -- Home hero / promos / categories -- */
+/* Shared left/right edges: hero, promos, cats all 100% of .bk-page--home */
+.bk-home__hero,
+.bk-home__promos,
+.bk-home__cats {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/*
+ * Blinkit home hero — official creative (copy + produce + single Shop Now).
+ * Whole banner is the clickable control; no HTML CTA overlay (avoids double text).
+ */
 .bk-home__hero {
-  overflow: hidden;
-  border-radius: 16px;
-  background: #0c831f;
-}
-
-.bk-home__hero-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 20px;
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 @media (min-width: 1021px) {
-  .bk-home__hero-inner {
-    flex-direction: row;
+  .bk-home__hero {
+    padding: 15px 13.58px 16px 13.83px;
+  }
+}
+
+@media (max-width: 1020px) {
+  .bk-home__hero {
+    display: none !important;
+  }
+
+  .bk-home__hero::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bk-home__hero .bk-home__hero-banner {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+    height: calc(260px * 627 / 1080);
+    width: auto;
+    aspect-ratio: 2636 / 509;
+    min-height: 0;
+    border-radius: 14px;
+  }
+
+  .bk-home__hero .bk-home__hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left center;
+  }
+
+  .bk-home__promos {
+    display: none !important;
+  }
+
+  .bk-home__promos .bk-home__promo {
+    flex: 0 0 260px;
+    width: 260px;
+    min-width: 260px;
+    border-radius: 14px;
+  }
+
+  .bk-home__cats {
+    display: none !important;
+  }
+
+  .bk-home__mobile-shelves {
+    display: block;
+  }
+
+  .bk-home__cats-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 12px;
+  }
+
+  .bk-home__mgroup-title {
+    margin: 0;
+    padding: 16px 0 12px;
+    font-family: 'Okra', Helvetica, sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 19.55px;
+    color: #1f1f1f;
+  }
+
+  .bk-home__mgroup-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .bk-home__mgroup-grid .bk-home__cat {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 32px;
-    padding: 32px 40px;
+    gap: 6px;
+  }
+
+  .bk-home__mgroup-grid .bk-home__cat-tile {
+    width: 100%;
+    height: 90px;
+    aspect-ratio: auto;
+    border-radius: 12px;
+    background: rgb(229, 243, 243);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .bk-home__mgroup-grid .bk-home__cat-tile img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain;
+    transform: none;
+    display: block;
+  }
+
+  .bk-home__mgroup-grid .bk-home__cat-label {
+    margin-top: 0;
+    padding: 0 4px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 14.95px;
+    color: rgb(31, 31, 31);
+    text-align: center;
+  }
+
+  .bk-home__mstore-row {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+  }
+
+  .bk-home__mstore-card {
+    flex: 0 0 108px;
+    width: 108px;
+    border-radius: 12px;
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    box-sizing: border-box;
+  }
+
+  .bk-home__mstore-img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  .bk-home__mstore-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #1f1f1f;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  /* Cooking ideas strip */
+  .bk-home__cooking {
+    margin-top: 0;
+  }
+
+  .bk-home__cooking-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 12px 12px;
+    margin: 0;
+  }
+
+  .bk-home__cooking-title {
+    margin: 0;
+    font-family: 'Okra', Helvetica, sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 19.55px;
+    color: #1f1f1f;
+  }
+
+  .bk-home__cooking-seeall {
+    font-family: 'Okra', Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    color: rgb(12, 131, 31);
+    text-decoration: none;
+  }
+
+  .bk-home__cooking-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 12px 12px;
+    scroll-padding-left: 12px;
+  }
+
+  .bk-home__cooking-card {
+    flex: 0 0 clamp(96px, 23.6vw, 124px);
+    width: clamp(96px, 23.6vw, 124px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #1c1c1c;
+  }
+
+  .bk-home__cooking-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 97 / 108;
+    border-radius: 12px;
+    object-fit: cover;
+    display: block;
+    background: #f5f5f5;
+  }
+
+  .bk-home__cooking-name {
+    margin-top: 6px;
+    font-family: 'Okra', Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 15px;
+    color: #1c1c1c;
+    text-align: center;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* "A clean and germ-free home" featured slice + #DAF2FF 4-card strip */
+  .bk-home__clean-home {
+    margin: 18px 12px 4px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .bk-home__clean-top-link {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+  }
+
+  .bk-home__clean-top {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  .bk-home__clean-grid {
+    background: #daf2ff;
+    padding: 8px 12px 14px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .bk-home__clean-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #1f1f1f;
+  }
+
+  .bk-home__clean-img {
+    width: 100%;
+    aspect-ratio: 86 / 78;
+    border-radius: 16px;
+    object-fit: cover;
+    display: block;
+    background: #ffffff;
+  }
+
+  .bk-home__clean-label {
+    margin-top: 5px;
+    font-family: 'Okra', Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 14px;
+    color: #1f1f1f;
+    text-align: center;
   }
 }
 
-.bk-home__hero-title {
-  margin: 0;
-  font-family: Okra, var(--bk-font, sans-serif);
-  font-weight: 800;
-  font-size: 22px;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: #fff;
+@media (min-width: 600px) and (max-width: 1020px) {
+  .bk-home__hero .bk-home__hero-banner {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2636 / 509;
+  }
+
+  .bk-home__promos .bk-home__promo {
+    flex: 0 0 calc((100% - 20px) / 3);
+    width: calc((100% - 20px) / 3);
+    min-width: 0;
+  }
+
+  .bk-home__mgroup-grid {
+    gap: 14px 12px;
+  }
+
+  .bk-home__mgroup-grid .bk-home__cat-tile {
+    aspect-ratio: auto;
+    height: 104px;
+  }
+
+  .bk-home__mgroup-grid .bk-home__cat-tile img {
+    object-fit: contain;
+    transform: scale(1.06);
+  }
+
+  .bk-home__cooking-card {
+    flex: 0 0 124px;
+    width: 124px;
+  }
+
+  .bk-home__cooking-img {
+    width: 124px;
+    height: 124px;
+  }
+
+  .bk-home__clean-home {
+    margin: 22px 12px 6px;
+    border-radius: 16px;
+  }
 }
 
 @media (min-width: 1021px) {
-  .bk-home__hero-title {
-    font-size: 36px;
+  .bk-home__cats-mobile,
+  .bk-home__mobile-shelves {
+    display: none;
   }
 }
 
-.bk-home__hero-sub {
-  margin: 8px 0 0;
-  max-width: 36ch;
-  font-size: 14px;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.9);
-  font-weight: 400;
-}
-
-.bk-home__hero-cta {
-  margin-top: 16px;
-  display: inline-flex;
-  height: 36px;
-  align-items: center;
-  justify-content: center;
-  padding: 0 20px;
-  border-radius: 999px;
-  background: #fff;
-  color: #1f1f1f;
-  font-size: 13px;
-  font-weight: 700;
+.bk-home__hero-banner {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2636 / 509;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #0c831f;
   text-decoration: none;
+  color: inherit;
+  cursor: pointer;
 }
 
+.bk-home__hero-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+}
+
+.bk-home__hero-banner:focus-visible {
+  outline: 2px solid #0c831f;
+  outline-offset: 3px;
+}
+
+.bk-home__hero-banner:hover {
+  opacity: 0.98;
+}
+
+/*
+ * Crystal promos (Pharmacy / Pet / Baby) — match Blinkit web:
+ * same left edge as hero & categories, 335px cards with 20px gap on desktop,
+ * native 1080×627 art, 16px radius.
+ */
 .bk-home__promos {
-  margin-top: 12px;
+  margin-top: 20px;
   display: flex;
   gap: 12px;
   overflow-x: auto;
-  padding-bottom: 4px;
   scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.bk-home__promos::-webkit-scrollbar {
+  display: none;
 }
 
 @media (min-width: 1021px) {
   .bk-home__promos {
-    margin-top: 16px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    overflow: visible;
-    padding-bottom: 0;
+    margin-top: 24px;
+    padding: 16px 13.83px 0 15px;
+    gap: 20px;
   }
 }
 
 .bk-home__promo {
   position: relative;
-  height: 148px;
-  width: 86%;
-  flex-shrink: 0;
-  scroll-snap-align: start;
+  flex: 0 0 calc((100% - 24px) / 3);
+  width: calc((100% - 24px) / 3);
+  min-width: 260px;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
+  border: 0;
   border-radius: 16px;
+  background: transparent;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 1021px) {
+  .bk-home__promo {
+    flex: 0 0 335.29px;
+    width: 335.29px;
+    min-width: 335.29px;
+  }
 }
 
 .bk-home__promo-link {
   display: block;
   position: relative;
   width: 100%;
-  height: 100%;
+  margin: 0;
+  padding: 0;
+  /* Blinkit crystal asset: 1080×627 (also 1404×816) */
+  aspect-ratio: 1080 / 627;
   overflow: hidden;
+  border-radius: 16px;
   color: inherit;
   text-decoration: none;
 }
@@ -163,37 +526,47 @@
   display: block;
   width: 100%;
   height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
   object-fit: cover;
-  object-position: center;
-}
-
-@media (min-width: 1021px) {
-  .bk-home__promo {
-    width: auto;
-    height: 168px;
-  }
+  object-position: center center;
 }
 
 .bk-home__cats {
-  margin-top: 24px;
+  margin-top: 20px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  column-gap: 8px;
+  column-gap: 10px;
   row-gap: 16px;
 }
 
 @media (min-width: 640px) {
   .bk-home__cats {
     grid-template-columns: repeat(5, 1fr);
-    column-gap: 12px;
-    row-gap: 20px;
+    column-gap: 14px;
+    row-gap: 18px;
   }
 }
 
 @media (min-width: 1021px) {
   .bk-home__cats {
-    margin-top: 32px;
     grid-template-columns: repeat(10, 1fr);
+    gap: 22.2px 25px;
+    margin-top: 32px;
+    margin-bottom: 20px;
+    padding: 0 13.83px 0 14.96px;
+  }
+
+  .bk-home__cats > .bk-home__cat:nth-child(n + 4):nth-child(-n + 9),
+  .bk-home__cats > .bk-home__cat:nth-child(n + 14):nth-child(-n + 19) {
+    transform: translateX(-1.25px);
+  }
+
+  .bk-home__cats > .bk-home__cat:nth-child(10),
+  .bk-home__cats > .bk-home__cat:nth-child(20) {
+    transform: translateX(-2.5px);
   }
 }
 
@@ -212,36 +585,54 @@
   min-width: 0;
 }
 
+/*
+ * Blinkit category tile: product collage only (no baked title, no border).
+ * Label text lives in .bk-home__cat-label under the image.
+ */
 .bk-home__cat-tile {
-  display: flex;
+  display: block;
   aspect-ratio: 1;
   width: 100%;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
-  border-radius: 16px;
-  padding: 7%;
+  border: 0;
+  border-radius: 14px;
+  padding: 0;
+  margin: 0;
+  background: #ecf4ff;
   box-sizing: border-box;
 }
 
 .bk-home__cat-tile img {
+  display: block;
   height: 100%;
   width: 100%;
-  border-radius: 12px;
+  border: 0;
+  border-radius: 14px;
   object-fit: cover;
+  object-position: center center;
 }
 
 .bk-home__cat-label {
   margin-top: 8px;
-  min-height: 2.5em;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.25;
-  color: #1c1c1c;
+  min-height: 30px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 15px;
+  color: rgb(28, 28, 28);
+  white-space: pre-line;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+@media (min-width: 1021px) {
+  .bk-home__cat-label {
+    min-height: 37px;
+    margin-top: 16px;
+    font-size: 13.95px;
+    line-height: 18.5px;
+  }
 }
 
 /* -- Account (my-profile_rn / profile-nav / my-addresses) -- */
@@ -377,7 +768,8 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 0;
+  min-height: 56px;
+  padding: 8px 0;
   text-decoration: none;
   color: inherit;
   border: 0;
@@ -402,9 +794,9 @@
 
 .bk-account__hub-text {
   flex: 1;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
-  color: #1f1f1f;
+  color: rgb(0, 0, 0);
 }
 
 /* Addresses (my-addresses) */
@@ -605,5 +997,109 @@
   }
   .bk-account__hub-label {
     margin-top: 16px;
+  }
+}
+
+/*
+ * blinkit.com/categories
+ * Category__Container / Title / Temp / PageLink (from live Blinkit CSS)
+ *
+ * Layout: ONE vertical stack of parent groups (flex column).
+ * Children: full-width 2-col grid (row-major). Links are width:fit-content
+ * so col-2 text sits at ~50% and the right half of the page stays open —
+ * matching Blinkit, not a packed 3-column parent directory.
+ */
+.bk-cats-page {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 0 86px;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+@media (max-width: 1280px) {
+  .bk-cats-page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* Category__Title-sc-1k4awti-0 .gqUqGv */
+.bk-cats-page__title {
+  margin: 32px 0 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  color: rgb(28, 28, 28);
+  font-family: Okra, Okra-Medium, Helvetica, Arial, sans-serif;
+}
+
+.bk-cats-dir {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.bk-cats-dir__group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* Category__Temp-sc-1k4awti-1 .kjLnqr */
+.bk-cats-dir__temp {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: 100%;
+}
+
+/* Category__PageLink-sc-1k4awti-2 .jiYYAs */
+.bk-cats-dir__link {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #666666;
+  text-decoration: none;
+  font-family: Okra, Helvetica, Arial, sans-serif;
+}
+
+.bk-cats-dir__link--parent {
+  color: #000000;
+  font-weight: 700;
+  font-family: Okra, Okra-Bold, Helvetica, Arial, sans-serif;
+}
+
+.bk-cats-dir__link:hover {
+  color: #0c831f;
+}
+
+@media (max-width: 1020px) {
+  .bk-cats-page {
+    padding: 0 16px 86px;
+  }
+
+  .bk-cats-page__title {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .bk-cats-page {
+    padding: 0 16px 48px;
+  }
+
+  .bk-cats-dir__temp {
+    grid-template-columns: 1fr;
   }
 }

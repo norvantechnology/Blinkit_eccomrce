@@ -1,0 +1,338 @@
+[
+  {
+    "name": "Happy Cultures 5mg Melatonin with Probiotics",
+    "brand": "Happy Cultures",
+    "size": "30 pcs",
+    "mrp": 402,
+    "price": 199,
+    "cat": "pharma-wellness",
+    "slug": "happy-cultures-5mg-melatonin-with-probiotics",
+    "dietType": "veg",
+    "shelfOrder": 0,
+    "images": [
+      "/catalog/pharma-baby/happy-cultures-5mg-melatonin-with-probiotics.png"
+    ]
+  },
+  {
+    "name": "Supply6 360 All in One Multivitamin & Digestive Supplement",
+    "brand": "Supply6",
+    "size": "15 x 10 g",
+    "mrp": 1095,
+    "price": 980,
+    "cat": "pharma-wellness",
+    "slug": "supply6-360-all-in-one-multivitamin-digestive-supplement",
+    "dietType": "veg",
+    "shelfOrder": 1,
+    "images": [
+      "/catalog/pharma-baby/supply6-360-all-in-one-multivitamin-digestive-supplement.png"
+    ]
+  },
+  {
+    "name": "What's Up Wellness Melatonin Sleep Supplement",
+    "brand": "What's Up Wellness",
+    "size": "30 pcs",
+    "mrp": 799,
+    "price": 622,
+    "cat": "pharma-wellness",
+    "slug": "what-s-up-wellness-melatonin-sleep-supplement",
+    "dietType": "veg",
+    "shelfOrder": 2,
+    "images": [
+      "/catalog/pharma-baby/what-s-up-wellness-melatonin-sleep-supplement.png"
+    ]
+  },
+  {
+    "name": "Herb Essential Amla Powder",
+    "brand": "Herb Essential",
+    "size": "100 g",
+    "mrp": 250,
+    "price": 185,
+    "cat": "pharma-wellness",
+    "slug": "herb-essential-amla-powder",
+    "dietType": "veg",
+    "shelfOrder": 3,
+    "images": [
+      "/catalog/pharma-baby/herb-essential-amla-powder.png"
+    ]
+  },
+  {
+    "name": "Ace Blend 4X Outshine Fish Oil",
+    "brand": "Ace Blend",
+    "size": "60 capsules",
+    "mrp": 1399,
+    "price": 959,
+    "cat": "pharma-wellness",
+    "slug": "ace-blend-4x-outshine-fish-oil",
+    "dietType": "veg",
+    "shelfOrder": 4,
+    "images": [
+      "/catalog/pharma-baby/ace-blend-4x-outshine-fish-oil.png"
+    ]
+  },
+  {
+    "name": "Hack Daily Focus Caffeine & L-Theanine Mouth Melt Powder",
+    "brand": "Hack",
+    "size": "12 x 1.7 g",
+    "mrp": 329,
+    "price": 295,
+    "cat": "pharma-wellness",
+    "slug": "hack-daily-focus-caffeine-l-theanine-mouth-melt-powder",
+    "dietType": "veg",
+    "shelfOrder": 5,
+    "images": [
+      "/catalog/pharma-baby/hack-daily-focus-caffeine-l-theanine-mouth-melt-powder.png"
+    ]
+  },
+  {
+    "name": "Mylo Lactomama Lactation Supplement Granules (Chocolate)",
+    "brand": "Mylo",
+    "size": "300 g",
+    "mrp": 699,
+    "price": 499,
+    "cat": "pharma-wellness",
+    "slug": "mylo-lactomama-lactation-supplement-granules-chocolate",
+    "dietType": "veg",
+    "shelfOrder": 6,
+    "images": [
+      "/catalog/pharma-baby/mylo-lactomama-lactation-supplement-granules-chocolate.png"
+    ]
+  },
+  {
+    "name": "Ace Blend Max Magnesium for Muscle Recovery & Deep Sleep",
+    "brand": "Ace Blend",
+    "size": "60 tabs",
+    "mrp": 879,
+    "price": 815,
+    "cat": "pharma-wellness",
+    "slug": "ace-blend-max-magnesium-for-muscle-recovery-deep-sleep",
+    "dietType": "veg",
+    "shelfOrder": 7,
+    "images": [
+      "/catalog/pharma-baby/ace-blend-max-magnesium-for-muscle-recovery-deep-sleep.png"
+    ]
+  },
+  {
+    "name": "Himalaya Wellness Shilajit Gold Capsules",
+    "brand": "Himalaya Wellness",
+    "size": "20 pcs",
+    "mrp": 515,
+    "price": 423,
+    "cat": "pharma-wellness",
+    "slug": "himalaya-wellness-shilajit-gold-capsules",
+    "dietType": "veg",
+    "shelfOrder": 8,
+    "images": [
+      "/catalog/pharma-baby/himalaya-wellness-shilajit-gold-capsules.png"
+    ]
+  },
+  {
+    "name": "Dabur Shilajit Gold Capsules",
+    "brand": "Dabur",
+    "size": "20 capsules",
+    "mrp": 560,
+    "price": 420,
+    "cat": "pharma-wellness",
+    "slug": "dabur-shilajit-gold-capsules",
+    "dietType": "veg",
+    "shelfOrder": 9,
+    "images": [
+      "/catalog/pharma-baby/dabur-shilajit-gold-capsules.png"
+    ]
+  },
+  {
+    "name": "Fast&Up Reload Electrolyte Drink (Orange)",
+    "brand": "Fast&Up",
+    "size": "20 tabs",
+    "mrp": 315,
+    "price": 297,
+    "cat": "pharma-wellness",
+    "slug": "fast-up-reload-electrolyte-drink-orange",
+    "dietType": "veg",
+    "shelfOrder": 10,
+    "images": [
+      "/catalog/pharma-baby/fast-up-reload-electrolyte-drink-orange.png"
+    ]
+  },
+  {
+    "name": "Hoop Magnesium Sleep Body Lotion",
+    "brand": "Hoop",
+    "size": "250 ml",
+    "mrp": 680,
+    "price": 520,
+    "cat": "pharma-wellness",
+    "slug": "hoop-magnesium-sleep-body-lotion",
+    "dietType": "veg",
+    "shelfOrder": 11,
+    "images": [
+      "/catalog/pharma-baby/hoop-magnesium-sleep-body-lotion.png"
+    ]
+  },
+  {
+    "name": "Pampers Premium Care Baby Diaper (72 pcs)",
+    "brand": "Pampers",
+    "size": "72 pcs",
+    "mrp": 2849,
+    "price": 2020,
+    "cat": "diaper-wipes",
+    "slug": "pampers-premium-care-baby-diaper-72-pcs",
+    "dietType": "veg",
+    "shelfOrder": 12,
+    "images": [
+      "/catalog/pharma-baby/pampers-premium-care-baby-diaper-72-pcs.png"
+    ]
+  },
+  {
+    "name": "Teddyy Easy Super Absorbent Baby Diaper (74 pcs)",
+    "brand": "Teddyy",
+    "size": "74 pcs",
+    "mrp": 949,
+    "price": 499,
+    "cat": "diaper-wipes",
+    "slug": "teddyy-easy-super-absorbent-baby-diaper-74-pcs",
+    "dietType": "veg",
+    "shelfOrder": 13,
+    "images": [
+      "/catalog/pharma-baby/teddyy-easy-super-absorbent-baby-diaper-74-pcs.png"
+    ]
+  },
+  {
+    "name": "Huggies Comfy Pants - Pant Style Baby Diaper (32 pcs)",
+    "brand": "Huggies",
+    "size": "32 pcs",
+    "mrp": 390,
+    "price": 332,
+    "cat": "diaper-wipes",
+    "slug": "huggies-comfy-pants-pant-style-baby-diaper-32-pcs",
+    "dietType": "veg",
+    "shelfOrder": 14,
+    "images": [
+      "/catalog/pharma-baby/huggies-comfy-pants-pant-style-baby-diaper-32-pcs.png"
+    ]
+  },
+  {
+    "name": "R for Rabbit Baby Diaper",
+    "brand": "R for Rabbit",
+    "size": "46 pcs",
+    "mrp": 1296,
+    "price": 648,
+    "cat": "diaper-wipes",
+    "slug": "r-for-rabbit-baby-diaper",
+    "dietType": "veg",
+    "shelfOrder": 15,
+    "images": [
+      "/catalog/pharma-baby/r-for-rabbit-baby-diaper.png"
+    ]
+  },
+  {
+    "name": "Pampers Premium Care Baby Diaper (44 pcs)",
+    "brand": "Pampers",
+    "size": "44 pcs",
+    "mrp": 1499,
+    "price": 859,
+    "cat": "diaper-wipes",
+    "slug": "pampers-premium-care-baby-diaper-44-pcs",
+    "dietType": "veg",
+    "shelfOrder": 16,
+    "images": [
+      "/catalog/pharma-baby/pampers-premium-care-baby-diaper-44-pcs.png"
+    ]
+  },
+  {
+    "name": "Teddyy Easy Super Absorbent Baby Diaper (62 pcs)",
+    "brand": "Teddyy",
+    "size": "62 pcs",
+    "mrp": 949,
+    "price": 499,
+    "cat": "diaper-wipes",
+    "slug": "teddyy-easy-super-absorbent-baby-diaper-62-pcs",
+    "dietType": "veg",
+    "shelfOrder": 17,
+    "images": [
+      "/catalog/pharma-baby/teddyy-easy-super-absorbent-baby-diaper-62-pcs.png"
+    ]
+  },
+  {
+    "name": "MamyPoko Pants All-Night-Absorb Baby Diaper",
+    "brand": "MamyPoko",
+    "size": "40 pcs",
+    "mrp": 599,
+    "price": 379,
+    "cat": "diaper-wipes",
+    "slug": "mamypoko-pants-all-night-absorb-baby-diaper",
+    "dietType": "veg",
+    "shelfOrder": 18,
+    "images": [
+      "/catalog/pharma-baby/mamypoko-pants-all-night-absorb-baby-diaper.png"
+    ]
+  },
+  {
+    "name": "MamyPoko Pants All Night Absorb Baby Diaper (Premium Quality)",
+    "brand": "MamyPoko",
+    "size": "87 pcs",
+    "mrp": 899,
+    "price": 509,
+    "cat": "diaper-wipes",
+    "slug": "mamypoko-pants-all-night-absorb-baby-diaper-premium-quality",
+    "dietType": "veg",
+    "shelfOrder": 19,
+    "images": [
+      "/catalog/pharma-baby/mamypoko-pants-all-night-absorb-baby-diaper-premium-quality.png"
+    ]
+  },
+  {
+    "name": "Pampers Complete Skin Comfort Baby Diaper",
+    "brand": "Pampers",
+    "size": "64 pcs",
+    "mrp": 1499,
+    "price": 856,
+    "cat": "diaper-wipes",
+    "slug": "pampers-complete-skin-comfort-baby-diaper",
+    "dietType": "veg",
+    "shelfOrder": 20,
+    "images": [
+      "/catalog/pharma-baby/pampers-complete-skin-comfort-baby-diaper.png"
+    ]
+  },
+  {
+    "name": "MamyPoko Pants Premium All Night Absorb Baby Diaper",
+    "brand": "MamyPoko",
+    "size": "46 pcs",
+    "mrp": 599,
+    "price": 380,
+    "cat": "diaper-wipes",
+    "slug": "mamypoko-pants-premium-all-night-absorb-baby-diaper",
+    "dietType": "veg",
+    "shelfOrder": 21,
+    "images": [
+      "/catalog/pharma-baby/mamypoko-pants-premium-all-night-absorb-baby-diaper.png"
+    ]
+  },
+  {
+    "name": "MamyPoko Pants Extra Absorb Baby Diaper",
+    "brand": "MamyPoko",
+    "size": "48 pcs",
+    "mrp": 937,
+    "price": 703,
+    "cat": "diaper-wipes",
+    "slug": "mamypoko-pants-extra-absorb-baby-diaper",
+    "dietType": "veg",
+    "shelfOrder": 22,
+    "images": [
+      "/catalog/pharma-baby/mamypoko-pants-extra-absorb-baby-diaper.png"
+    ]
+  },
+  {
+    "name": "Huggies Comfy Pants - Pant Style Baby Diaper (24 pcs)",
+    "brand": "Huggies",
+    "size": "24 pcs",
+    "mrp": 374,
+    "price": 322,
+    "cat": "diaper-wipes",
+    "slug": "huggies-comfy-pants-pant-style-baby-diaper-24-pcs",
+    "dietType": "veg",
+    "shelfOrder": 23,
+    "images": [
+      "/catalog/pharma-baby/huggies-comfy-pants-pant-style-baby-diaper-24-pcs.png"
+    ]
+  }
+]

@@ -84,14 +84,20 @@ export function AccountSidebar() {
       </div>
       <nav className="profile-nav__list">
         <ul className="list-unstyled">
-          {items.map(({ href, key, ico, active }) => (
+          {items.map(({ href, key, ico, active }, idx) => (
             <Link
               key={href}
               className={cn('profile-nav__list-item', active && 'active')}
               href={href}
             >
               <li className="item-text">
-                <span className={cn('profile-nav__ico', ico)} aria-hidden />
+                {idx >= 2 ? (
+                  <span className="profile-nav__ico-wrap" aria-hidden>
+                    <span className={cn('profile-nav__ico', ico)} />
+                  </span>
+                ) : (
+                  <span className={cn('profile-nav__ico', ico)} aria-hidden />
+                )}
                 <span className="profile-nav__label">{t(key)}</span>
               </li>
             </Link>

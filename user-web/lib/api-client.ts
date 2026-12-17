@@ -15,6 +15,17 @@ apiClient.interceptors.request.use((config) => {
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+    try {
+      const rawLoc = window.localStorage.getItem('bk_selected_location');
+      if (rawLoc) {
+        const parsed = JSON.parse(rawLoc) as { storeId?: string | null };
+        if (parsed?.storeId) {
+          config.headers['x-store-id'] = parsed.storeId;
+        }
+      }
+    } catch {
+      /* ignore */
+    }
   }
   return config;
 });

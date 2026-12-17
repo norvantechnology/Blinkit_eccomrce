@@ -41,7 +41,7 @@ export const blinkitTokens = {
     headerHeightDesktop: 86,
     headerHeightMobile: 68,
     logoWidth: 178,
-    locationWidth: 320,
+    locationWidth: 260,
     profileWidth: 162,
     cartWidth: 112,
     cartHeight: 52,

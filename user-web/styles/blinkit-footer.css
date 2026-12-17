@@ -18,7 +18,7 @@
   .bk-footer {
     margin-top: 0;
     margin-bottom: 0;
-    padding-bottom: 0;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
     max-width: none;
     width: 100%;
     background: #fff;
@@ -46,10 +46,9 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1020px) {
   .bk-footer__inner {
-    padding: 16px;
-    padding-top: 0;
+    padding: 0 8px 76px;
   }
 }
 
@@ -141,6 +140,14 @@
   .bk-footer__cats {
     margin: 12px 0;
   }
+
+  .bk-footer__cols {
+    grid-template-columns: 85.828px 108.594px 184.234px;
+  }
+
+  .bk-footer__cats {
+    grid-template-columns: 282.391px 274.734px 248.219px;
+  }
 }
 
 @media (max-width: 1020px) {
@@ -216,12 +223,13 @@
 
 /* DownloadAndFollowRow__Grid - copyright | download+badges | social */
 .bk-footer__band-grid {
-  padding: 16px;
+  padding: 16px 0;
   width: 100%;
+  max-width: 1002px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  column-gap: 32px;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: normal;
+  column-gap: 0;
   box-sizing: border-box;
 }
 
@@ -246,31 +254,30 @@
   align-items: center;
   flex-wrap: nowrap;
   width: 100%;
-  font-family: Okra, var(--bk-font, sans-serif);
-  font-size: 14px;
-  line-height: 18px;
-  color: #666666;
+  font-family: Okra, Helvetica;
+  font-size: 12px;
+  line-height: 13.8px;
+  color: rgb(102, 102, 102);
   box-sizing: border-box;
 }
 
 .bk-footer__band-item--start {
-  justify-content: center;
+  justify-content: flex-start;
   white-space: nowrap;
 }
 
 .bk-footer__band-item--center {
-  justify-content: center;
+  justify-content: normal;
   align-items: center;
   flex-direction: row;
   flex-wrap: nowrap;
-  gap: 16px;
-  width: max-content;
-  max-width: 100%;
-  color: #1f1f1f;
+  gap: 0;
+  width: 100%;
+  color: rgb(102, 102, 102);
 }
 
 .bk-footer__band-item--end {
-  justify-content: flex-start;
+  justify-content: flex-end;
 }
 
 @media (max-width: 1020px) {
@@ -294,14 +301,14 @@
 
 /* "Download App" - same row as badges */
 .bk-footer__download-title {
-  font-family: Okra, var(--bk-font, sans-serif);
+  font-family: Okra;
   font-weight: 600;
   font-size: 14px;
-  margin: 0;
+  margin: 16px;
   padding: 0;
-  color: #1f1f1f;
+  color: rgb(102, 102, 102);
   white-space: nowrap;
-  line-height: 30px;
+  line-height: 16.1px;
 }
 
 .bk-footer__flex {
@@ -311,11 +318,12 @@
 }
 
 .bk-footer__flex--badges {
+  justify-content: space-between;
   gap: 16px;
 }
 
 .bk-footer__flex--social {
-  justify-content: flex-start;
+  justify-content: space-between;
   gap: 0;
 }
 
@@ -324,50 +332,42 @@
   display: block;
   width: 92px;
   height: 30px;
-  border-radius: 4px;
+  border-radius: 0;
   margin: 0;
   cursor: pointer;
-  object-fit: contain;
+  object-fit: fill;
   flex-shrink: 0;
 }
 
 /* Social - 40px circles, 12px side margins (Blinkit) */
 .bk-footer__social {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  box-sizing: content-box;
   margin: 0 12px;
   cursor: pointer;
   width: 40px;
-  height: 40px;
+  height: auto;
   flex-shrink: 0;
-  line-height: 0;
-}
-
-.bk-footer__social:first-child {
-  margin-left: 0;
-}
-
-.bk-footer__social:last-child {
-  margin-right: 0;
+  line-height: 13.8px;
+  transform: translateY(-1.7%);
 }
 
 .bk-footer__social img,
 .bk-footer__social svg {
   width: 40px;
   height: 40px;
-  display: block;
+  display: inline;
   border-radius: 50%;
 }
 
 /* GrofersDisclaimer__Text */
 .bk-footer__disclaimer {
   font-size: 14px;
-  color: #666666;
-  font-family: Okra, 'OKRA-REGULAR', var(--bk-font, sans-serif);
+  color: rgb(102, 102, 102);
+  font-family: OKRA-REGULAR, Okra, Helvetica, sans-serif;
   font-weight: 400;
   line-height: 18px;
-  margin: 12px 16px;
+  margin: 12px;
   max-width: none;
   box-sizing: border-box;
 }
@@ -393,28 +393,31 @@
     align-items: stretch;
     justify-content: center;
     text-align: left;
-    padding: 36px 16px 28px;
+    width: 100%;
+    aspect-ratio: 1.32 / 1;
+    margin: 22px 0 8px;
+    padding: 36px 24px 28px;
     background: #f8fbfc;
+    box-sizing: border-box;
   }
 
   .bk-footer__brand-title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 8px;
+    display: block;
     font-family: Okra, Helvetica, sans-serif;
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 1.2;
-    color: #c9ced6;
-    letter-spacing: -0.03em;
+    font-size: clamp(36px, 10.4vw, 52px);
+    font-weight: 800;
+    line-height: 1.12;
+    color: #c4cad4;
+    letter-spacing: -0.025em;
   }
 
   .bk-footer__brand-heart-wrap {
     display: inline-block;
-    width: 28px;
-    height: 28px;
-    flex-shrink: 0;
+    vertical-align: middle;
+    margin-left: 10px;
+    margin-top: -4px;
+    width: 40px;
+    height: 40px;
     line-height: 0;
   }
 
@@ -474,7 +477,7 @@
   .bk-footer__brand-rule {
     width: 100%;
     height: 1px;
-    margin: 20px 0 16px;
+    margin: 22px 0 18px;
     background: #e8ecf0;
     border: 0;
   }
@@ -484,12 +487,14 @@
     line-height: 0;
   }
 
-  .bk-footer__brand-mark-img {
+  .bk-footer__brand img.bk-footer__brand-mark-img {
     display: block;
     width: auto;
-    height: 48px;
-    max-width: 220px;
+    height: 20px;
+    max-width: 100px;
     object-fit: contain;
+    filter: grayscale(100%) contrast(0.75);
+    opacity: 0.55;
   }
 
   .bk-footer__toggle {
@@ -498,15 +503,16 @@
     justify-content: space-between;
     gap: 12px;
     width: 100%;
+    height: 41px;
     margin: 0;
-    padding: 14px 16px;
+    padding: 0 10px;
     border: 0;
-    border-top: 1px solid #eeeeee;
+    border-top: 1px solid #eceff3;
     background: #fff;
     font-family: Okra, Helvetica, sans-serif;
     font-size: 16px;
     font-weight: 600;
-    line-height: 20px;
+    line-height: 18.4px;
     color: #666666;
     text-align: left;
     cursor: pointer;

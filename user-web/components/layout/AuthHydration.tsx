@@ -5,6 +5,7 @@ import { getStoredUser, isAuthenticated, clearSession, setStoredUser } from '@/l
 import { ensureValidAccessToken } from '@/lib/token-refresh';
 import { useAuthStore } from '@/store/authStore';
 import { useLocaleStore } from '@/store/localeStore';
+import { useLocationStore } from '@/store/locationStore';
 import { usersService } from '@/services/users.service';
 import { normalizeLocale } from '@/lib/i18n/messages';
 import { getStoredLocale, hasStoredLocale, setStoredLocale } from '@/lib/i18n/useI18n';
@@ -21,6 +22,7 @@ export function AuthHydration({ children }: { children: React.ReactNode }) {
       hydrateFromStorage();
       setStoredLocale(getStoredLocale());
     }
+    useLocationStore.getState().hydrateFromStorage();
   }, [hydrateFromStorage]);
 
   useEffect(() => {

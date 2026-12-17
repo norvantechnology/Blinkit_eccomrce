@@ -36,7 +36,9 @@ const registerSchema = Joi.object({
 
 const loginEmailSchema = Joi.object({
   email: email().required(),
-  password: Joi.string().min(6).required(),
+  // Allow short passwords through so wrong attempts return "Invalid email or password"
+  // (set-password still enforces min 6). Matches Blinkit-style login UX.
+  password: Joi.string().min(1).max(128).required(),
   deviceId: Joi.string().max(255).optional(),
   fcmToken: Joi.string().optional().allow(null, ''),
   platform: Joi.string().valid('android', 'ios', 'web').optional(),

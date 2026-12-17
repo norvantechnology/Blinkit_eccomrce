@@ -8,7 +8,10 @@ const { AppError } = require('../../utils/errors');
 
 const REFRESH_PREFIX_USER = 'refresh:user';
 const REFRESH_PREFIX_ADMIN = 'refresh:admin';
+const ACCESS_DENY_USER_PREFIX = 'access:deny:user';
 const REFRESH_TTL_SECONDS = 30 * 24 * 60 * 60; // 30 days
+/** Keep deny markers slightly longer than access token life (15m). */
+const ACCESS_DENY_TTL_SECONDS = 20 * 60;
 
 const refreshCacheKey = (aud, sub, deviceId = null) => {
   if (aud === 'user') {
@@ -147,6 +150,20 @@ const verifyAccessToken = (token) => {
   }
 };
 
+/** Invalidate access tokens issued at/before now for this user (logout). */
+const denyUserAccessTokens = async (userId) => {
+  const nowSec = Math.floor(Date.now() / 1000);
+  await redis.set(`${ACCESS_DENY_USER_PREFIX}:${userId}`, String(nowSec), 'EX', ACCESS_DENY_TTL_SECONDS);
+};
+
+/** True if this access payload was issued before the user's last logout. */
+const isUserAccessDenied = async (payload) => {
+  if (!payload?.sub || payload.aud !== 'user') return false;
+  const deniedAt = await redis.get(`${ACCESS_DENY_USER_PREFIX}:${payload.sub}`);
+  if (!deniedAt) return false;
+  return Number(payload.iat || 0) <= Number(deniedAt);
+};
+
 const rotateRefreshToken = async (refreshToken) => {
   let payload;
   try {
@@ -247,6 +264,8 @@ module.exports = {
   issueUserTokens,
   issueAdminTokens,
   verifyAccessToken,
+  denyUserAccessTokens,
+  isUserAccessDenied,
   rotateRefreshToken,
   revokeUserRefreshToken,
   revokeAllUserRefreshTokens,

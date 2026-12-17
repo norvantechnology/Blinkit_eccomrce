@@ -15,6 +15,10 @@ const recent = async (req, res, next) => {
   try { return success(res, { recent: await searchService.recent(req.user.id) }); }
   catch (err) { next(err); }
 };
+const clearRecent = async (req, res, next) => {
+  try { return success(res, await searchService.clearRecent(req.user.id)); }
+  catch (err) { next(err); }
+};
 const popular = async (_req, res, next) => {
   try { return success(res, { popular: await searchService.popular() }); }
   catch (err) { next(err); }
@@ -29,4 +33,4 @@ const voiceStub = async (req, res, next) => {
 const imageStub = async (_req, res) => {
   return res.status(501).json({ success: false, message: 'Image search not configured yet - use text search' });
 };
-module.exports = { search, suggestions, recent, popular, voiceStub, imageStub };
+module.exports = { search, suggestions, recent, clearRecent, popular, voiceStub, imageStub };
