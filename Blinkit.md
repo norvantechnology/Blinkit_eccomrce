@@ -1519,7 +1519,7 @@ This section tracks what is **built in the repo today** vs what remains per the 
 | S3 client | File storage config | **Done** | Real SDK when `S3_BUCKET` set; stub otherwise - see [`DO_THAT_LATER.md`](./DO_THAT_LATER.md) |
 | §3 | AWS production infra (VPC/RDS) | **Deferred** | Host `DATABASE_URL` for local/dev (no VPC) |
 | §5 / §19 | Admin module CRUD screens | **Deferred → M4** | Placeholders only (roles UI, KPI dashboard, etc.) |
-| §5A / §19A | User Web App (Next.js, Blinkit pixel-parity) | **Done (M1 slice)** | Auth + Blinkit header/footer + Account dropdown/sidebar + My Addresses list + Enter-complete-address modal; catalog/cart → M2 |
+| §5A / §19A | User Web App (Next.js, Blinkit pixel-parity) | **Done (M1 + M2 slice)** | Auth/account/addresses (M1) + home feed, PLP `/c`, PDP `/pr`, search, cart, wishlist, product cards/shelves (M2) |
 | - | Swagger API docs | **Done** | `/api-docs` (dynamic server URL) |
 | - | Docker / DB setup | **Done** | `docker-compose.yml`, `backend/Dockerfile`, `npm run db:setup` |
 | - | Integration tests | **Done** | 6 tests in `backend/tests/integration.test.js` |
@@ -1750,8 +1750,8 @@ Run: `cd backend && npm test` (requires PostGIS + Redis).
 
 | Milestone | Scope |
 |---|---|
-| **M2** | Catalog, OpenSearch, cart, wishlist - API + User Web home/search/PDP/cart (§6.3–§6.4, §8.4–§8.6, §19A.3–§19A.5) |
-| **M3** | Checkout, payments, orders, Socket.IO tracking - API + User Web (§6.5–§6.7, §8.7–§8.8, §19A.6–§19A.7) |
+| **M2** | **Done (local)** - Catalog + cart/wishlist APIs + User Web home/PLP/PDP/search/cart/wishlist (§6.3–§6.4, §8.4–§8.6, §19A.3–§19A.5). OpenSearch/voice/image = Postgres ILIKE + stubs. Admin catalog APIs ready; full admin UI → M4 |
+| **M3** | **Done (local)** - Checkout summary, place order (COD + mock UPI/card verify), orders list/detail/cancel/reorder, payments initiate/verify, wallet read, coupons available, Socket.IO order rooms (§6.5–§6.7, §8.7–§8.8, §19A.6–§19A.7). Live gateway & map tracking polish → later |
 | **M4** | Full admin CRUD, reports, promotions, fraud - §8.12–§8.19, §6.8+; User Web wallet/support/reviews polish §19A.8 |
 | **M5** | CI/CD (3 apps), Terraform, CloudWatch, User Web visual regression vs Blinkit (§19A.9) |
 | **Handover** | Production credentials, UAT sign-off |
@@ -1763,8 +1763,10 @@ Run: `cd backend && npm test` (requires PostGIS + Redis).
 3. **Admin access token:** 8 h (with silent refresh) - user app remains 15 min.
 4. **`audit_logs` monthly partitioning:** Table is non-partitioned; purge-by-age used for M1 (full partitioning → M5).
 5. **Admin panel §19 CRUD screens:** Shell/navigation + PermissionGate only; full UI in Milestone 4.
-6. **User Web App M1 (§5A / §19A.1–§19A.2):** Done - Account dropdown, account sidebar, My Addresses list, Enter-complete-address modal match Blinkit reference layout. Brand wordmark is **Tapi Grocery** (allowed §19A difference). Hotel UI tag → API `other`. Full catalogue/cart shelves remain M2; visual QA vs live Blinkit continues through M5 (§19A.9).
-7. **Optional API keys:** `GOOGLE_CLIENT_ID`, `MAPS_API_KEY`, S3 credentials - see [`DO_THAT_LATER.md`](./DO_THAT_LATER.md).
+6. **User Web App M1 (§5A / §19A.1–§19A.2):** Done - Account dropdown, account sidebar, My Addresses list, Enter-complete-address modal match Blinkit reference layout. Brand wordmark is **Tapi Grocery** (allowed §19A difference). Hotel UI tag → API `other`.
+7. **User Web App M2 (§19A.3–§19A.5):** Done locally - home feed, category PLP with left rail, PDP, search, cart, wishlist, Blinkit product cards (ADD stepper). Grofers product CDN is blocked from this host → product images served from `/catalog/*` (category/banner tiles still from Blinkit CDN where allowed). OpenSearch not wired (Postgres ILIKE). Voice/image search stubs. Visual QA vs live Blinkit continues through M5 (§19A.9).
+8. **User Web App M3 (§19A.6–§19A.7):** Done locally - `/checkout`, real `/account/orders` + detail, COD checkout, mock online payment verify, coupons `TAPI50`/`SAVE10`. Socket.IO rooms for order status; rider live map is stub. Real payment gateway → later.
+9. **Optional API keys:** `GOOGLE_CLIENT_ID`, `MAPS_API_KEY`, S3 credentials - see [`DO_THAT_LATER.md`](./DO_THAT_LATER.md).
 
 ---
 

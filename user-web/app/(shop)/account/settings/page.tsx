@@ -1,98 +1,295 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { useAuthStore } from '@/store/authStore';
-import { contentService, type PrivacyPolicyContent } from '@/services/content.service';
-import { renderSimpleMarkdown } from '@/lib/simple-markdown';
-import { useI18n } from '@/lib/i18n/useI18n';
 import { cn } from '@/lib/utils';
-import type { Locale } from '@/lib/i18n/messages';
 import '@/styles/blinkit-delete-account.css';
+
+const INTRO_TEXT =
+  'We i.e. "Tapi Grocery", are committed to protecting the privacy and security of your personal information. Your privacy is important to us and maintaining your trust is paramount.';
+
+const EXTENDED_TEXT =
+  'This privacy policy explains how we collect, use, process and disclose information about you. By using our website/ app/ platform and affiliated services, you consent to the terms of our privacy policy (“Privacy Policy”) in addition to our ‘Terms of Use.’ We encourage you to read this privacy policy to understand the collection, use, and disclosure of your information from time to time, to keep yourself updated with the changes and updates that we make to this policy. This privacy policy describes our privacy practices for all websites, products and services that are linked to it. However this policy does not apply to those affiliates and partners that have their own privacy policy. In such situations, we recommend that you read the privacy policy on the applicable site. Should you have any clarifications regarding this privacy policy, please write to us at info@tapigrocery.com';
 
 export default function PrivacyPage() {
   const user = useAuthStore((s) => s.user);
-  const { t, locale } = useI18n();
-  const [policy, setPolicy] = useState<PrivacyPolicyContent | null>(null);
   const [expanded, setExpanded] = useState(false);
-
-  const loadPolicy = useCallback(async () => {
-    try {
-      const data = await contentService.getPrivacyPolicy(locale as Locale);
-      setPolicy(data);
-    } catch {
-      setPolicy({
-        locale,
-        title: t('settings.privacyTitle'),
-        excerpt: t('settings.privacyFallback'),
-        markdown: t('settings.privacyFallback'),
-      });
-    }
-  }, [locale, t]);
-
-  useEffect(() => {
-    void loadPolicy();
-  }, [loadPolicy]);
 
   if (!user) return null;
 
   return (
     <div className="bk-privacy">
-      <div className="bk-privacy__copy">
-        <h1 className="bk-privacy__title">{policy?.title || t('settings.privacyTitle')}</h1>
-
-        {!expanded ? (
-          <p className="bk-privacy__body">{policy?.excerpt || t('settings.privacyFallback')}</p>
-        ) : (
-          <div className="bk-privacy__body">
-            {policy ? renderSimpleMarkdown(policy.markdown) : null}
+      {/* Section 1: Heading */}
+      <div style={{ padding: '16px 0px 4px', width: '100%' }}>
+        <div style={{ padding: '0px 12px 12px' }}>
+          <div
+            style={{
+              position: 'relative',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 16,
+              padding: '0px 12px 12px',
+            }}
+          >
+            <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 2 }}>
+              <div
+                style={{
+                  fontFamily: 'Okra, Helvetica, sans-serif',
+                  fontSize: 17,
+                  fontWeight: 800,
+                  lineHeight: '19.55px',
+                  color: 'rgb(31, 31, 31)',
+                }}
+              >
+                Account privacy and policy
+              </div>
+            </div>
           </div>
-        )}
-
-        <button type="button" className="bk-privacy__more" onClick={() => setExpanded((v) => !v)}>
-          {expanded ? t('settings.readLess') : t('settings.readMore')}
-          <span className={cn('bk-privacy__more-caret', expanded && 'is-open')} aria-hidden />
-        </button>
+        </div>
       </div>
 
-      <div className="bk-privacy__cards">
-        <Link href="/account/profile" className="bk-privacy__card">
-          <span className="bk-privacy__card-icon" aria-hidden>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/blinkit-parity/icons/location/edit-pencil.svg" alt="" width={14} height={14} />
-          </span>
-          <span className="bk-privacy__delete-copy">
-            <span className="bk-privacy__delete-title">{t('settings.editProfile')}</span>
-            <span className="bk-privacy__delete-sub">{t('settings.editProfileSub')}</span>
-          </span>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="bk-privacy__chev"
-            src="/blinkit-parity/icons/account/chevron-right.svg"
-            alt=""
-            width={14}
-            height={14}
-          />
-        </Link>
+      <div style={{ transform: 'translateY(2px)' }}>
+        {/* Section 2: Intro Paragraph */}
+        <div style={{ padding: '0px 0px 2px', width: '100%' }}>
+          <div style={{ padding: '0px 12px' }}>
+            <div
+              style={{
+                position: 'relative',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 16,
+                padding: '0px 12px',
+              }}
+            >
+              <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 2 }}>
+                <div
+                  style={{
+                    fontFamily: 'Okra, Helvetica, sans-serif',
+                    fontSize: 12,
+                    fontWeight: 400,
+                    lineHeight: '13.8px',
+                    color: 'rgb(79, 79, 79)',
+                  }}
+                >
+                  {INTRO_TEXT}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        <Link href="/account/privacy/delete" className="bk-privacy__card">
-          <span className="bk-privacy__card-icon" aria-hidden>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/blinkit-parity/icons/account/trash-outline.svg" alt="" width={14} height={14} />
-          </span>
-          <span className="bk-privacy__delete-copy">
-            <span className="bk-privacy__delete-title">{t('settings.deleteRequestTitle')}</span>
-            <span className="bk-privacy__delete-sub">{t('settings.deleteRequestSub')}</span>
-          </span>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="bk-privacy__chev"
-            src="/blinkit-parity/icons/account/chevron-right.svg"
-            alt=""
-            width={14}
-            height={14}
-          />
-        </Link>
+        {/* Section 3: Read More Button (mobile only when collapsed) */}
+        {!expanded ? (
+          <div className="bk-privacy__readmore-wrap" style={{ width: '100%' }}>
+            <button
+              type="button"
+              onClick={() => setExpanded(true)}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: 0,
+                border: 0,
+                borderRadius: 6,
+                backgroundColor: 'transparent',
+                fontFamily: 'Okra, Helvetica, sans-serif',
+                fontSize: 13,
+                fontWeight: 500,
+                lineHeight: '14.95px',
+                color: 'rgb(49, 134, 22)',
+                cursor: 'pointer',
+              }}
+            >
+              <span>Read more</span>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: 12,
+                  height: 14.8,
+                  borderRadius: 9999,
+                }}
+              >
+                <span
+                  className="icon-down-triangle-small"
+                  style={{
+                    fontSize: 12,
+                    fontWeight: 500,
+                    lineHeight: '13.8px',
+                    color: 'rgb(49, 134, 22)',
+                  }}
+                  aria-hidden="true"
+                />
+              </span>
+            </button>
+          </div>
+        ) : null}
+
+        {/* Section 4: Extended Privacy Policy Body */}
+        <div
+          className={cn('bk-privacy__extended', expanded && 'is-open')}
+          style={{ padding: '0px 0px 2px', width: '100%', marginTop: 2 }}
+        >
+          <div style={{ padding: '0px 12px' }}>
+            <div
+              style={{
+                position: 'relative',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 16,
+                padding: '0px 12px',
+              }}
+            >
+              <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 2 }}>
+                <div
+                  style={{
+                    fontFamily: 'Okra, Helvetica, sans-serif',
+                    fontSize: 12,
+                    fontWeight: 400,
+                    lineHeight: '13.8px',
+                    color: 'rgb(79, 79, 79)',
+                  }}
+                >
+                  {EXTENDED_TEXT}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Section 5: Request to Delete Account Card */}
+      <div
+        style={{
+          padding: 12,
+          width: '100%',
+          boxSizing: 'border-box',
+          transform: expanded ? 'translateY(3.5px)' : 'translateY(1.5px)',
+        }}
+      >
+        <div style={{ width: '100%', backgroundColor: 'rgb(255, 255, 255)' }}>
+          <Link
+            href="/account/privacy/delete"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+              width: '100%',
+              maxWidth: 710,
+              height: 55.58,
+              padding: 12,
+              borderStyle: 'solid',
+              borderWidth: 1,
+              borderColor: 'rgb(232, 232, 232)',
+              borderRadius: 12,
+              backgroundColor: 'transparent',
+              textDecoration: 'none',
+              color: 'inherit',
+              boxSizing: 'border-box',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                width: '100%',
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  width: '100%',
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'flex-start',
+                  gap: 8,
+                }}
+              >
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    width: 24,
+                    height: 28.59,
+                    borderRadius: 9999,
+                    flexShrink: 0,
+                  }}
+                >
+                  <span
+                    className="icon-trash"
+                    style={{
+                      fontSize: 24,
+                      fontWeight: 400,
+                      lineHeight: '27.6px',
+                      color: 'rgb(31, 31, 31)',
+                    }}
+                    aria-hidden="true"
+                  />
+                </span>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'flex-start',
+                    justifyContent: 'space-around',
+                    gap: 2,
+                    transform: 'translateY(-1px)',
+                  }}
+                >
+                  <div
+                    style={{
+                      fontFamily: 'Okra, Helvetica, sans-serif',
+                      fontSize: 13,
+                      fontWeight: 700,
+                      lineHeight: '14.95px',
+                      color: 'rgb(31, 31, 31)',
+                    }}
+                  >
+                    Request to delete account
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: 'Okra, Helvetica, sans-serif',
+                      fontSize: 11,
+                      fontWeight: 400,
+                      lineHeight: '12.65px',
+                      color: 'rgb(79, 79, 79)',
+                    }}
+                  >
+                    Request to closure of your account
+                  </div>
+                </div>
+              </div>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: 19,
+                  height: 22.84,
+                  borderRadius: 9999,
+                  flexShrink: 0,
+                }}
+              >
+                <span
+                  className="icon-chevron-right"
+                  style={{
+                    fontSize: 19,
+                    fontWeight: 400,
+                    lineHeight: '21.85px',
+                    color: 'rgb(31, 31, 31)',
+                  }}
+                  aria-hidden="true"
+                />
+              </span>
+            </div>
+          </Link>
+        </div>
       </div>
     </div>
   );

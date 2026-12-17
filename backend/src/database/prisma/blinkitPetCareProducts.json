@@ -1,0 +1,730 @@
+[
+  {
+    "name": "Drools Chicken Chunks in Gravy Adult Wet Dog Food",
+    "brand": "Drools",
+    "size": "24 x 150 g",
+    "mrp": 1200,
+    "price": 1020,
+    "dietType": "non_veg",
+    "cat": "accessories-other-supplies",
+    "slug": "drools-chicken-chunks-in-gravy-adult-wet-dog-food",
+    "shelfOrder": 0,
+    "images": [
+      "/catalog/pet-care/drools-chicken-chunks-in-gravy-adult-wet-dog-food.png"
+    ]
+  },
+  {
+    "name": "PurePet Meat & Rice Adult Dry Dog Food",
+    "brand": "PurePet",
+    "size": "10 kg",
+    "mrp": 1299,
+    "price": 1064,
+    "dietType": "non_veg",
+    "cat": "accessories-other-supplies",
+    "slug": "purepet-meat-rice-adult-dry-dog-food",
+    "shelfOrder": 1,
+    "images": [
+      "/catalog/pet-care/purepet-meat-rice-adult-dry-dog-food.png"
+    ]
+  },
+  {
+    "name": "Pedigree Adult Dry Dog Food",
+    "brand": "Pedigree",
+    "size": "1 kg",
+    "mrp": 360,
+    "price": 332,
+    "dietType": "veg",
+    "cat": "accessories-other-supplies",
+    "slug": "pedigree-adult-dry-dog-food",
+    "shelfOrder": 2,
+    "images": [
+      "/catalog/pet-care/pedigree-adult-dry-dog-food.png"
+    ]
+  },
+  {
+    "name": "Pedigree Adult Dry Dog Food - Chicken & Vegetable",
+    "brand": "Pedigree",
+    "size": "3 kg",
+    "mrp": 730,
+    "price": 672,
+    "dietType": "non_veg",
+    "cat": "accessories-other-supplies",
+    "slug": "pedigree-adult-dry-dog-food-chicken-vegetable",
+    "shelfOrder": 3,
+    "images": [
+      "/catalog/pet-care/pedigree-adult-dry-dog-food-chicken-vegetable.png"
+    ]
+  },
+  {
+    "name": "PurePet Mutton Biryani Fresh Dog Food",
+    "brand": "PurePet",
+    "size": "300 g",
+    "mrp": 150,
+    "price": 132,
+    "dietType": "non_veg",
+    "cat": "accessories-other-supplies",
+    "slug": "purepet-mutton-biryani-fresh-dog-food",
+    "shelfOrder": 4,
+    "images": [
+      "/catalog/pet-care/purepet-mutton-biryani-fresh-dog-food.png"
+    ]
+  },
+  {
+    "name": "Drools Adult Veg Chunks In Gravy Wet Dog Food",
+    "brand": "Drools",
+    "size": "120 g",
+    "mrp": 60,
+    "price": 60,
+    "dietType": "veg",
+    "cat": "accessories-other-supplies",
+    "slug": "drools-adult-veg-chunks-in-gravy-wet-dog-food",
+    "shelfOrder": 5,
+    "images": [
+      "/catalog/pet-care/drools-adult-veg-chunks-in-gravy-wet-dog-food.png"
+    ]
+  },
+  {
+    "name": "Drools Chicken & Egg Adult Dry Dog Food (Inside Container)",
+    "brand": "Drools",
+    "size": "5 kg",
+    "mrp": 1150,
+    "price": 978,
+    "dietType": "non_veg",
+    "cat": "accessories-other-supplies",
+    "slug": "drools-chicken-egg-adult-dry-dog-food-inside-container",
+    "shelfOrder": 6,
+    "images": [
+      "/catalog/pet-care/drools-chicken-egg-adult-dry-dog-food-inside-container.png"
+    ]
+  },
+  {
+    "name": "Drools Adult Lamb & Rice Dry Dog Food",
+    "brand": "Drools",
+    "size": "1 kg",
+    "mrp": 249,
+    "price": 220,
+    "dietType": "non_veg",
+    "cat": "accessories-other-supplies",
+    "slug": "drools-adult-lamb-rice-dry-dog-food",
+    "shelfOrder": 7,
+    "images": [
+      "/catalog/pet-care/drools-adult-lamb-rice-dry-dog-food.png"
+    ]
+  },
+  {
+    "name": "PurePet Chicken & Vegetable Fresh Dog Food",
+    "brand": "PurePet",
+    "size": "300 g",
+    "mrp": 150,
+    "price": 132,
+    "dietType": "non_veg",
+    "cat": "accessories-other-supplies",
+    "slug": "purepet-chicken-vegetable-fresh-dog-food",
+    "shelfOrder": 8,
+    "images": [
+      "/catalog/pet-care/purepet-chicken-vegetable-fresh-dog-food.png"
+    ]
+  },
+  {
+    "name": "Purina Supercoat Adult (1+ Years), Dry Dog Food with Chicken",
+    "brand": "Purina Supercoat",
+    "size": "2.5 kg",
+    "mrp": 680,
+    "price": 646,
+    "dietType": "non_veg",
+    "cat": "accessories-other-supplies",
+    "slug": "purina-supercoat-adult-1-years-dry-dog-food-with-chicken",
+    "shelfOrder": 9,
+    "images": [
+      "/catalog/pet-care/purina-supercoat-adult-1-years-dry-dog-food-with-chicken.png"
+    ]
+  },
+  {
+    "name": "Drools Chicken & Egg Adult Dry Dog Food",
+    "brand": "Drools",
+    "size": "4.2 kg",
+    "mrp": 925,
+    "price": 750,
+    "dietType": "non_veg",
+    "cat": "accessories-other-supplies",
+    "slug": "drools-chicken-egg-adult-dry-dog-food",
+    "shelfOrder": 10,
+    "images": [
+      "/catalog/pet-care/drools-chicken-egg-adult-dry-dog-food.png"
+    ]
+  },
+  {
+    "name": "HUFT Sara's Wholesome Fresh Dog Food - Classic Chicken & Brown Rice",
+    "brand": "HUFT",
+    "size": "300 g",
+    "mrp": 299,
+    "price": 263,
+    "dietType": "non_veg",
+    "cat": "accessories-other-supplies",
+    "slug": "huft-sara-s-wholesome-fresh-dog-food-classic-chicken-brown-rice",
+    "shelfOrder": 11,
+    "images": [
+      "/catalog/pet-care/huft-sara-s-wholesome-fresh-dog-food-classic-chicken-brown-rice.png"
+    ]
+  },
+  {
+    "name": "Drools Mackerel Dry Kitten Food with Free Container",
+    "brand": "Drools",
+    "size": "1 kg",
+    "mrp": 360,
+    "price": 303,
+    "dietType": "non_veg",
+    "cat": "cat-needs",
+    "slug": "drools-mackerel-dry-kitten-food-with-free-container",
+    "shelfOrder": 0,
+    "images": [
+      "/catalog/pet-care/drools-mackerel-dry-kitten-food-with-free-container.png"
+    ]
+  },
+  {
+    "name": "PurePet Dry Cat Food (Ocean Fish, Adult)",
+    "brand": "PurePet",
+    "size": "1 kg",
+    "mrp": 199,
+    "price": 194,
+    "dietType": "non_veg",
+    "cat": "cat-needs",
+    "slug": "purepet-dry-cat-food-ocean-fish-adult",
+    "shelfOrder": 1,
+    "images": [
+      "/catalog/pet-care/purepet-dry-cat-food-ocean-fish-adult.png"
+    ]
+  },
+  {
+    "name": "Petoska Bentonite Lavender Cat Litter",
+    "brand": "Petoska",
+    "size": "5 kg",
+    "mrp": 350,
+    "price": 243,
+    "dietType": "veg",
+    "cat": "cat-needs",
+    "slug": "petoska-bentonite-lavender-cat-litter",
+    "shelfOrder": 2,
+    "images": [
+      "/catalog/pet-care/petoska-bentonite-lavender-cat-litter.png"
+    ]
+  },
+  {
+    "name": "Grain Zero Ocean Fish Dry Kitten Food with Free Box",
+    "brand": "Grain Zero",
+    "size": "1 kg",
+    "mrp": 399,
+    "price": 360,
+    "dietType": "non_veg",
+    "cat": "cat-needs",
+    "slug": "grain-zero-ocean-fish-dry-kitten-food-with-free-box",
+    "shelfOrder": 3,
+    "images": [
+      "/catalog/pet-care/grain-zero-ocean-fish-dry-kitten-food-with-free-box.png"
+    ]
+  },
+  {
+    "name": "Hipkoo Pets Natural Cat Litter",
+    "brand": "Hipkoo",
+    "size": "2 x 5 kg",
+    "mrp": 900,
+    "price": 499,
+    "dietType": "veg",
+    "cat": "cat-needs",
+    "slug": "hipkoo-pets-natural-cat-litter",
+    "shelfOrder": 4,
+    "images": [
+      "/catalog/pet-care/hipkoo-pets-natural-cat-litter.png"
+    ]
+  },
+  {
+    "name": "PurePet Odor Control Lavender Cat Litter",
+    "brand": "PurePet",
+    "size": "5 kg",
+    "mrp": 320,
+    "price": 276,
+    "dietType": "veg",
+    "cat": "cat-needs",
+    "slug": "purepet-odor-control-lavender-cat-litter",
+    "shelfOrder": 5,
+    "images": [
+      "/catalog/pet-care/purepet-odor-control-lavender-cat-litter.png"
+    ]
+  },
+  {
+    "name": "Me-O Creamy Cat Treat Chicken & Liver",
+    "brand": "Me-O",
+    "size": "20 pcs",
+    "mrp": 425,
+    "price": 401,
+    "dietType": "non_veg",
+    "cat": "cat-needs",
+    "slug": "me-o-creamy-cat-treat-chicken-liver",
+    "shelfOrder": 6,
+    "images": [
+      "/catalog/pet-care/me-o-creamy-cat-treat-chicken-liver.png"
+    ]
+  },
+  {
+    "name": "Me-O Creamy Cat Treat Crab",
+    "brand": "Me-O",
+    "size": "20 pcs",
+    "mrp": 425,
+    "price": 399,
+    "dietType": "veg",
+    "cat": "cat-needs",
+    "slug": "me-o-creamy-cat-treat-crab",
+    "shelfOrder": 7,
+    "images": [
+      "/catalog/pet-care/me-o-creamy-cat-treat-crab.png"
+    ]
+  },
+  {
+    "name": "Purina Friskies Surfin Favourites Adult Dry Cat Food",
+    "brand": "Purina Friskies",
+    "size": "1 kg",
+    "mrp": 400,
+    "price": 372,
+    "dietType": "veg",
+    "cat": "cat-needs",
+    "slug": "purina-friskies-surfin-favourites-adult-dry-cat-food",
+    "shelfOrder": 8,
+    "images": [
+      "/catalog/pet-care/purina-friskies-surfin-favourites-adult-dry-cat-food.png"
+    ]
+  },
+  {
+    "name": "Felix Tuna with Jelly Adult Wet Cat Food (Pack of 12)",
+    "brand": "Felix",
+    "size": "12 x 85 g",
+    "mrp": 660,
+    "price": 608,
+    "dietType": "non_veg",
+    "cat": "cat-needs",
+    "slug": "felix-tuna-with-jelly-adult-wet-cat-food-pack-of-12",
+    "shelfOrder": 9,
+    "images": [
+      "/catalog/pet-care/felix-tuna-with-jelly-adult-wet-cat-food-pack-of-12.png"
+    ]
+  },
+  {
+    "name": "Royal Canin Persian Adult Dry Cat Food",
+    "brand": "Royal Canin",
+    "size": "400 g",
+    "mrp": 640,
+    "price": 622,
+    "dietType": "veg",
+    "cat": "cat-needs",
+    "slug": "royal-canin-persian-adult-dry-cat-food",
+    "shelfOrder": 10,
+    "images": [
+      "/catalog/pet-care/royal-canin-persian-adult-dry-cat-food.png"
+    ]
+  },
+  {
+    "name": "Sheba Rich Adult Wet Cat Food -Skipjack Salmon",
+    "brand": "Sheba",
+    "size": "12 x 35 g",
+    "mrp": 600,
+    "price": 582,
+    "dietType": "non_veg",
+    "cat": "cat-needs",
+    "slug": "sheba-rich-adult-wet-cat-food-skipjack-salmon",
+    "shelfOrder": 11,
+    "images": [
+      "/catalog/pet-care/sheba-rich-adult-wet-cat-food-skipjack-salmon.png"
+    ]
+  },
+  {
+    "name": "Happy Wings Mix Seed Wild Bird Food",
+    "brand": "Happy Wings",
+    "size": "900 g",
+    "mrp": 279,
+    "price": 279,
+    "dietType": "veg",
+    "cat": "diverse-pet-food",
+    "slug": "happy-wings-mix-seed-wild-bird-food",
+    "shelfOrder": 0,
+    "images": [
+      "/catalog/pet-care/happy-wings-mix-seed-wild-bird-food.png"
+    ]
+  },
+  {
+    "name": "Foodie Puppies Taiyo Pluss Discovery Turtle Food",
+    "brand": "Foodie Puppies",
+    "size": "500 g",
+    "mrp": 350,
+    "price": 229,
+    "dietType": "veg",
+    "cat": "diverse-pet-food",
+    "slug": "foodie-puppies-taiyo-pluss-discovery-turtle-food",
+    "shelfOrder": 1,
+    "images": [
+      "/catalog/pet-care/foodie-puppies-taiyo-pluss-discovery-turtle-food.png"
+    ]
+  },
+  {
+    "name": "Happy Wings Mix Seed Parrot Bird Food",
+    "brand": "Happy Wings",
+    "size": "900 g",
+    "mrp": 549,
+    "price": 549,
+    "dietType": "veg",
+    "cat": "diverse-pet-food",
+    "slug": "happy-wings-mix-seed-parrot-bird-food",
+    "shelfOrder": 2,
+    "images": [
+      "/catalog/pet-care/happy-wings-mix-seed-parrot-bird-food.png"
+    ]
+  },
+  {
+    "name": "Promeal Insect Mix Fish Food for Arowana, Oscars, Flowerhorns",
+    "brand": "Promeal",
+    "size": "35 g",
+    "mrp": 349,
+    "price": 299,
+    "dietType": "non_veg",
+    "cat": "diverse-pet-food",
+    "slug": "promeal-insect-mix-fish-food-for-arowana-oscars-flowerhorns",
+    "shelfOrder": 3,
+    "images": [
+      "/catalog/pet-care/promeal-insect-mix-fish-food-for-arowana-oscars-flowerhorns.png"
+    ]
+  },
+  {
+    "name": "Foodie Puppies Foxtail Millet Kangni Seeds",
+    "brand": "Foodie Puppies",
+    "size": "1 kg",
+    "mrp": 599,
+    "price": 193,
+    "dietType": "veg",
+    "cat": "diverse-pet-food",
+    "slug": "foodie-puppies-foxtail-millet-kangni-seeds",
+    "shelfOrder": 4,
+    "images": [
+      "/catalog/pet-care/foodie-puppies-foxtail-millet-kangni-seeds.png"
+    ]
+  },
+  {
+    "name": "Foodie Puppies Bird Food for Lovebirds",
+    "brand": "Foodie Puppies",
+    "size": "1 kg",
+    "mrp": 500,
+    "price": 273,
+    "dietType": "veg",
+    "cat": "diverse-pet-food",
+    "slug": "foodie-puppies-bird-food-for-lovebirds",
+    "shelfOrder": 5,
+    "images": [
+      "/catalog/pet-care/foodie-puppies-bird-food-for-lovebirds.png"
+    ]
+  },
+  {
+    "name": "Taiyo Grow Pellet Fish Food",
+    "brand": "Taiyo",
+    "size": "500 g",
+    "mrp": 250,
+    "price": 179,
+    "dietType": "non_veg",
+    "cat": "diverse-pet-food",
+    "slug": "taiyo-grow-pellet-fish-food",
+    "shelfOrder": 6,
+    "images": [
+      "/catalog/pet-care/taiyo-grow-pellet-fish-food.png"
+    ]
+  },
+  {
+    "name": "Foodie Puppies Mini Pellet Fish Food for Aquarium Fish",
+    "brand": "Foodie Puppies",
+    "size": "200 g",
+    "mrp": 175,
+    "price": 175,
+    "dietType": "non_veg",
+    "cat": "diverse-pet-food",
+    "slug": "foodie-puppies-mini-pellet-fish-food-for-aquarium-fish",
+    "shelfOrder": 7,
+    "images": [
+      "/catalog/pet-care/foodie-puppies-mini-pellet-fish-food-for-aquarium-fish.png"
+    ]
+  },
+  {
+    "name": "Petcrux Premium Mixed Seeds Bird Food",
+    "brand": "Petcrux",
+    "size": "1 kg",
+    "mrp": 449,
+    "price": 272,
+    "dietType": "veg",
+    "cat": "diverse-pet-food",
+    "slug": "petcrux-premium-mixed-seeds-bird-food",
+    "shelfOrder": 8,
+    "images": [
+      "/catalog/pet-care/petcrux-premium-mixed-seeds-bird-food.png"
+    ]
+  },
+  {
+    "name": "Foodie Puppies Bird Food for Cockatiels",
+    "brand": "Foodie Puppies",
+    "size": "1 kg",
+    "mrp": 599,
+    "price": 300,
+    "dietType": "veg",
+    "cat": "diverse-pet-food",
+    "slug": "foodie-puppies-bird-food-for-cockatiels",
+    "shelfOrder": 9,
+    "images": [
+      "/catalog/pet-care/foodie-puppies-bird-food-for-cockatiels.png"
+    ]
+  },
+  {
+    "name": "Foodie Puppies Taiyo Discovery Holiday Fish Food",
+    "brand": "Foodie Puppies",
+    "size": "5 pcs",
+    "mrp": 150,
+    "price": 79,
+    "dietType": "non_veg",
+    "cat": "diverse-pet-food",
+    "slug": "foodie-puppies-taiyo-discovery-holiday-fish-food",
+    "shelfOrder": 10,
+    "images": [
+      "/catalog/pet-care/foodie-puppies-taiyo-discovery-holiday-fish-food.png"
+    ]
+  },
+  {
+    "name": "Boltz Dried Blood Worms Fish Food",
+    "brand": "Boltz",
+    "size": "25 g",
+    "mrp": 399,
+    "price": 300,
+    "dietType": "non_veg",
+    "cat": "diverse-pet-food",
+    "slug": "boltz-dried-blood-worms-fish-food",
+    "shelfOrder": 11,
+    "images": [
+      "/catalog/pet-care/boltz-dried-blood-worms-fish-food.png"
+    ]
+  },
+  {
+    "name": "PurePet Dog Biscuit with Real Chicken",
+    "brand": "PurePet",
+    "size": "800 g",
+    "mrp": 300,
+    "price": 285,
+    "dietType": "non_veg",
+    "cat": "dog-needs",
+    "slug": "purepet-dog-biscuit-with-real-chicken",
+    "shelfOrder": 0,
+    "images": [
+      "/catalog/pet-care/purepet-dog-biscuit-with-real-chicken.png"
+    ]
+  },
+  {
+    "name": "Drools Chicken Liver Wet Puppy Food",
+    "brand": "Drools",
+    "size": "24 x 150 g",
+    "mrp": 1200,
+    "price": 1020,
+    "dietType": "non_veg",
+    "cat": "dog-needs",
+    "slug": "drools-chicken-liver-wet-puppy-food",
+    "shelfOrder": 1,
+    "images": [
+      "/catalog/pet-care/drools-chicken-liver-wet-puppy-food.png"
+    ]
+  },
+  {
+    "name": "Royal Canin Mini Dog Dry Puppy Food",
+    "brand": "Royal Canin",
+    "size": "800 g",
+    "mrp": 980,
+    "price": 899,
+    "dietType": "veg",
+    "cat": "dog-needs",
+    "slug": "royal-canin-mini-dog-dry-puppy-food",
+    "shelfOrder": 2,
+    "images": [
+      "/catalog/pet-care/royal-canin-mini-dog-dry-puppy-food.png"
+    ]
+  },
+  {
+    "name": "Wilderness Chicken And Vegetable Dog Biscuit",
+    "brand": "Wilderness",
+    "size": "2 x 500 g",
+    "mrp": 289,
+    "price": 266,
+    "dietType": "non_veg",
+    "cat": "dog-needs",
+    "slug": "wilderness-chicken-and-vegetable-dog-biscuit",
+    "shelfOrder": 3,
+    "images": [
+      "/catalog/pet-care/wilderness-chicken-and-vegetable-dog-biscuit.png"
+    ]
+  },
+  {
+    "name": "Himalaya Erina Coat Cleanser Pet Shampoo (Minty Fragrance)",
+    "brand": "Himalaya",
+    "size": "450 ml",
+    "mrp": 524,
+    "price": 456,
+    "dietType": "veg",
+    "cat": "pet-grooming",
+    "slug": "himalaya-erina-coat-cleanser-pet-shampoo-minty-fragrance",
+    "shelfOrder": 0,
+    "images": [
+      "/catalog/pet-care/himalaya-erina-coat-cleanser-pet-shampoo-minty-fragrance.png"
+    ]
+  },
+  {
+    "name": "Nootie Dirty Doggie Dog Pet Wipes (Large)",
+    "brand": "Nootie",
+    "size": "100 wipes",
+    "mrp": 399,
+    "price": 129,
+    "dietType": "veg",
+    "cat": "pet-grooming",
+    "slug": "nootie-dirty-doggie-dog-pet-wipes-large",
+    "shelfOrder": 1,
+    "images": [
+      "/catalog/pet-care/nootie-dirty-doggie-dog-pet-wipes-large.png"
+    ]
+  },
+  {
+    "name": "Foodie Puppies Thin Slicker Brush (Grey)",
+    "brand": "Foodie Puppies",
+    "size": "1 pc",
+    "mrp": 799,
+    "price": 179,
+    "dietType": "veg",
+    "cat": "pet-grooming",
+    "slug": "foodie-puppies-thin-slicker-brush-grey",
+    "shelfOrder": 2,
+    "images": [
+      "/catalog/pet-care/foodie-puppies-thin-slicker-brush-grey.png"
+    ]
+  },
+  {
+    "name": "HUFT Bubble Up Purr & Pretty Cat Shampoo (Chamomile & Shea Butter)",
+    "brand": "HUFT",
+    "size": "200 ml",
+    "mrp": 337,
+    "price": 297,
+    "dietType": "veg",
+    "cat": "pet-grooming",
+    "slug": "huft-bubble-up-purr-pretty-cat-shampoo-chamomile-shea-butter",
+    "shelfOrder": 3,
+    "images": [
+      "/catalog/pet-care/huft-bubble-up-purr-pretty-cat-shampoo-chamomile-shea-butter.png"
+    ]
+  },
+  {
+    "name": "HUFT Barking Bloom Dog Perfume",
+    "brand": "HUFT",
+    "size": "100 ml",
+    "mrp": 599,
+    "price": 452,
+    "dietType": "veg",
+    "cat": "pet-grooming",
+    "slug": "huft-barking-bloom-dog-perfume",
+    "shelfOrder": 4,
+    "images": [
+      "/catalog/pet-care/huft-barking-bloom-dog-perfume.png"
+    ]
+  },
+  {
+    "name": "Himalaya Fresh Coat No Rinse Pet Spray",
+    "brand": "Himalaya",
+    "size": "200 ml",
+    "mrp": 314,
+    "price": 274,
+    "dietType": "veg",
+    "cat": "pet-grooming",
+    "slug": "himalaya-fresh-coat-no-rinse-pet-spray",
+    "shelfOrder": 5,
+    "images": [
+      "/catalog/pet-care/himalaya-fresh-coat-no-rinse-pet-spray.png"
+    ]
+  },
+  {
+    "name": "Cynvexa Pet Hair Lint Remover Glove",
+    "brand": "Cynvexa",
+    "size": "1 pc",
+    "mrp": 399,
+    "price": 299,
+    "dietType": "veg",
+    "cat": "pet-grooming",
+    "slug": "cynvexa-pet-hair-lint-remover-glove",
+    "shelfOrder": 6,
+    "images": [
+      "/catalog/pet-care/cynvexa-pet-hair-lint-remover-glove.png"
+    ]
+  },
+  {
+    "name": "HUFT Itch Relief Oatmeal Dog Shampoo",
+    "brand": "HUFT",
+    "size": "200 ml",
+    "mrp": 355,
+    "price": 274,
+    "dietType": "veg",
+    "cat": "pet-grooming",
+    "slug": "huft-itch-relief-oatmeal-dog-shampoo",
+    "shelfOrder": 7,
+    "images": [
+      "/catalog/pet-care/huft-itch-relief-oatmeal-dog-shampoo.png"
+    ]
+  },
+  {
+    "name": "Himalaya Pet Erina-EP Tick and Flea Control Pet Shampoo",
+    "brand": "Himalaya",
+    "size": "200 ml",
+    "mrp": 297,
+    "price": 259,
+    "dietType": "veg",
+    "cat": "pet-grooming",
+    "slug": "himalaya-pet-erina-ep-tick-and-flea-control-pet-shampoo",
+    "shelfOrder": 8,
+    "images": [
+      "/catalog/pet-care/himalaya-pet-erina-ep-tick-and-flea-control-pet-shampoo.png"
+    ]
+  },
+  {
+    "name": "Nootie Tick & Flea Pet Comb (White)",
+    "brand": "Nootie",
+    "size": "1 pc",
+    "mrp": 250,
+    "price": 146,
+    "dietType": "veg",
+    "cat": "pet-grooming",
+    "slug": "nootie-tick-flea-pet-comb-white",
+    "shelfOrder": 9,
+    "images": [
+      "/catalog/pet-care/nootie-tick-flea-pet-comb-white.png"
+    ]
+  },
+  {
+    "name": "Purple Tails Plant Based Pet Wipes (Unscented)",
+    "brand": "Purple Tails",
+    "size": "80 wipes",
+    "mrp": 399,
+    "price": 299,
+    "dietType": "veg",
+    "cat": "pet-grooming",
+    "slug": "purple-tails-plant-based-pet-wipes-unscented",
+    "shelfOrder": 10,
+    "images": [
+      "/catalog/pet-care/purple-tails-plant-based-pet-wipes-unscented.png"
+    ]
+  },
+  {
+    "name": "Vivaldis VI-FI Forte Flea & Tick Pet Spray (for Dogs & Cats)",
+    "brand": "Vivaldis",
+    "size": "100 ml",
+    "mrp": 450,
+    "price": 342,
+    "dietType": "veg",
+    "cat": "pet-grooming",
+    "slug": "vivaldis-vi-fi-forte-flea-tick-pet-spray-for-dogs-cats",
+    "shelfOrder": 11,
+    "images": [
+      "/catalog/pet-care/vivaldis-vi-fi-forte-flea-tick-pet-spray-for-dogs-cats.png"
+    ]
+  }
+]

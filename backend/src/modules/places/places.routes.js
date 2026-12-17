@@ -34,4 +34,11 @@ router.get(
   addressesController.reverse,
 );
 
+router.get(
+  '/serviceability',
+  reverseLimiter,
+  validateRequest(addressesValidator.reverseQuerySchema, 'query'),
+  addressesController.serviceability,
+);
+
 module.exports = router;

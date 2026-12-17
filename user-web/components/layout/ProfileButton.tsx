@@ -27,7 +27,7 @@ export function ProfileButton({ className }: { className?: string }) {
   const open = useUiStore((s) => s.accountDropdownOpen);
   const setAccountDropdownOpen = useUiStore((s) => s.setAccountDropdownOpen);
   const ref = useRef<HTMLDivElement>(null);
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
 
   useEffect(() => {
     return () => setAccountDropdownOpen(false);
@@ -105,7 +105,7 @@ export function ProfileButton({ className }: { className?: string }) {
                     {...(item.external ? { rel: 'noopener noreferrer nofollow' } : {})}
                     onClick={() => setAccountDropdownOpen(false)}
                   >
-                    {t(item.key)}
+                    {item.key === 'account.privacy' && locale === 'en' ? 'Account Privacy' : t(item.key)}
                   </Link>
                 </div>
               </li>
@@ -123,7 +123,7 @@ export function ProfileButton({ className }: { className?: string }) {
                   }
                 }}
               >
-                {t('account.logout')}
+                {locale === 'en' ? 'Log Out' : t('account.logout')}
               </div>
             </li>
           </ul>
@@ -131,7 +131,7 @@ export function ProfileButton({ className }: { className?: string }) {
             <div className="AccountDropDown__QRCodeContainer-sc-1ngrhbv-0 dyvfcc">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/blinkit-parity/icons/app-download-qr.png"
+                src="https://tapi-grocery.s3.ap-south-1.amazonaws.com/blinkit-parity/icons/app-download-qr.png"
                 alt=""
                 width={77}
                 height={77}

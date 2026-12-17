@@ -8,8 +8,13 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'tapi-grocery-assets-711266489084.s3.ap-south-1.amazonaws.com',
-        pathname: '/uploads/**',
+        hostname: 'tapi-grocery.s3.ap-south-1.amazonaws.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn.grofers.com',
+        pathname: '/**',
       },
     ],
   },

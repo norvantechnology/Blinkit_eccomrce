@@ -3,7 +3,7 @@
 import { Lottie } from 'lottie-react';
 import { useEffect, useState } from 'react';
 
-const LOTTIE_SRC = '/blinkit-parity/login/login_4.0_product_animation.json';
+const LOTTIE_SRC = 'https://tapi-grocery.s3.ap-south-1.amazonaws.com/blinkit-parity/login/login_4.0_product_animation.json';
 
 /** Blinkit mobile login hero - login_4.0_product_animation (top 50%). */
 export function LoginLottie() {

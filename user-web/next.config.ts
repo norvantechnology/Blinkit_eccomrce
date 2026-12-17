@@ -5,12 +5,23 @@ const backendUrl = process.env.BACKEND_URL || 'http://localhost:4000';
 const nextConfig: NextConfig = {
   // Allow opening the app via 127.0.0.1 (Next 16 blocks cross-origin _next assets by default)
   allowedDevOrigins: ['127.0.0.1', 'localhost'],
+  devIndicators: false,
   images: {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'tapi-grocery-assets-711266489084.s3.ap-south-1.amazonaws.com',
-        pathname: '/uploads/**',
+        hostname: 'tapi-grocery.s3.ap-south-1.amazonaws.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn.grofers.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+        pathname: '/**',
       },
     ],
   },

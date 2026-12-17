@@ -26,10 +26,16 @@ const start = async () => {
 
   startAuditLogPurgeJob();
 
-  const server = app.listen(env.port, () => {
+  const http = require('http');
+  const server = http.createServer(app);
+  const { initSockets } = require('./sockets');
+  initSockets(server);
+
+  server.listen(env.port, () => {
     logger.info(`Tapi Grocery API running on port ${env.port}`, {
       env: env.nodeEnv,
       s3Configured: Boolean(env.aws.s3Bucket),
+      sockets: true,
     });
   });
 

@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import '@/styles/blinkit-iconfont.css';
 import '@/styles/blinkit-account.css';
 import '@/styles/blinkit-addresses.css';
+import '@/styles/blinkit-orders.css';
 import '@/styles/blinkit-delete-account.css';
 
 export default function AccountLayout({ children }: { children: React.ReactNode }) {

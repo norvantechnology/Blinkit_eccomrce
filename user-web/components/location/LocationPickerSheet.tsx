@@ -5,6 +5,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
   type MouseEvent,
 } from 'react';
@@ -54,7 +55,6 @@ export function LocationPickerSheet() {
 
   const labelTitle = (label: Address['label']) => t(labelKey(label));
 
-  const [mounted, setMounted] = useState(false);
   const [query, setQuery] = useState('');
   const [suggestions, setSuggestions] = useState<GeoSuggestion[]>([]);
   const [saved, setSaved] = useState<Address[]>([]);
@@ -70,7 +70,7 @@ export function LocationPickerSheet() {
   const searchAbortRef = useRef<AbortController | null>(null);
   const gpsAbortRef = useRef<AbortController | null>(null);
 
-  useEffect(() => setMounted(true), []);
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
 
   useEffect(() => {
     return () => {
@@ -121,17 +121,34 @@ export function LocationPickerSheet() {
 
   useEffect(() => {
     if (!open) return;
-    void reloadSaved();
+    const id = window.setTimeout(() => {
+      void reloadSaved();
+    }, 0);
+    return () => window.clearTimeout(id);
   }, [open, reloadSaved]);
 
-  const applyLocation = (fullAddress: string, lat: number, lng: number, label = 'Other') => {
+  const applyLocation = async (fullAddress: string, lat: number, lng: number, label = 'Other') => {
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+    let etaMinutes: number | undefined;
+    try {
+      const check = await addressesService.serviceability(lat, lng);
+      if (!check.serviceable) {
+        setError(
+          `We currently deliver within ${check.deliveryRadiusKm} km of our store (selected location is ${check.distanceKm} km away).`,
+        );
+        return;
+      }
+      etaMinutes = check.etaMinutes;
+    } catch {
+      /* keep default ETA if serviceability check is unreachable */
+    }
     setLocation(
       buildSelectedLocation({
         label,
         fullAddress,
         lat,
         lng,
+        etaMinutes,
       }),
     );
     dismiss();
@@ -177,7 +194,7 @@ export function LocationPickerSheet() {
     }, 280);
   };
 
-  const useCurrentLocation = () => {
+  const detectCurrentLocation = () => {
     if (!navigator.geolocation) {
       setError(t('location.geoUnsupported'));
       return;
@@ -368,7 +385,7 @@ export function LocationPickerSheet() {
       <button
         type="button"
         className="btn location-box mask-button"
-        onClick={useCurrentLocation}
+        onClick={detectCurrentLocation}
         disabled={loadingGps}
       >
         {loadingGps ? t('location.detecting') : t('location.detect')}
@@ -475,15 +492,7 @@ export function LocationPickerSheet() {
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') editAddress(e as unknown as MouseEvent, addr);
                         }}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src="/blinkit-parity/icons/location/edit-pencil.svg"
-                          alt=""
-                          width={14}
-                          height={14}
-                        />
-                      </div>
+                      />
                       <div
                         className="AddressListItem__EditIcon-sc-wi2msz-7 AddressListItem__DeleteIcon-sc-wi2msz-9 eiUMmD fxKGaj bk-loc-desktop-ico"
                         role="button"
@@ -494,15 +503,7 @@ export function LocationPickerSheet() {
                           if (e.key === 'Enter')
                             deleteAddress(e as unknown as MouseEvent, addr);
                         }}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src="/blinkit-parity/icons/location/delete-trash.svg"
-                          alt=""
-                          width={14}
-                          height={14}
-                        />
-                      </div>
+                      />
                     </>
                   )}
                 </div>
@@ -700,11 +701,11 @@ export function LocationPickerSheet() {
                     className="LocationInputV1__LocationDetectButton-sc-vt691u-2 ghSsRI"
                     role="button"
                     tabIndex={0}
-                    onClick={useCurrentLocation}
+                    onClick={detectCurrentLocation}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
-                        useCurrentLocation();
+                        detectCurrentLocation();
                       }
                     }}
                   >

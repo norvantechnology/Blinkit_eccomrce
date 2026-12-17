@@ -114,6 +114,21 @@ const setDefault = async (id, userId) => {
   return findById(id, userId);
 };
 
+const checkServiceability = async (storeId, lat, lng) => {
+  const rows = await prisma.$queryRaw`
+    SELECT
+      delivery_radius_km::float8 AS "deliveryRadiusKm",
+      (ST_Distance(
+        location,
+        ST_SetSRID(ST_MakePoint(${Number(lng)}, ${Number(lat)}), 4326)::geography
+      ) / 1000.0)::float8 AS "distanceKm"
+    FROM stores
+    WHERE id = ${storeId}::uuid AND is_active = true
+    LIMIT 1
+  `;
+  return rows[0] || null;
+};
+
 module.exports = {
   findByUserId,
   findById,
@@ -121,4 +136,5 @@ module.exports = {
   update,
   remove,
   setDefault,
+  checkServiceability,
 };

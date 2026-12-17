@@ -1,131 +1,355 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { useI18n } from '@/lib/i18n/useI18n';
+import { homeService, productsService, type HomeFeed, type ProductCard } from '@/services/products.service';
+import { ProductShelf } from '@/components/product/ProductShelf';
+import { RECIPES } from '@/lib/recipes';
+import '@/styles/blinkit-catalog.css';
 
-/** Blinkit homepage category tiles - inner rounded photo on pastel square. */
-export const HOME_CATEGORIES = [
-  { name: 'Paan Corner', image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=240&h=240&fit=crop&q=80', bg: '#FFF4E0' },
-  { name: 'Dairy, Bread & Eggs', image: 'https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=240&h=240&fit=crop&q=80', bg: '#E8F3FC' },
-  { name: 'Fruits & Vegetables', image: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=240&h=240&fit=crop&q=80', bg: '#EAF7EA' },
-  { name: 'Cold Drinks & Juices', image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=240&h=240&fit=crop&q=80', bg: '#E6F6FB' },
-  { name: 'Snacks & Munchies', image: 'https://images.unsplash.com/photo-1599490659213-e2b9527bd087?w=240&h=240&fit=crop&q=80', bg: '#FFF6E4' },
-  { name: 'Breakfast & Instant Food', image: 'https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=240&h=240&fit=crop&q=80', bg: '#FDECF1' },
-  { name: 'Sweet Tooth', image: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=240&h=240&fit=crop&q=80', bg: '#F4EAF8' },
-  { name: 'Bakery & Biscuits', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=240&h=240&fit=crop&q=80', bg: '#FFF3E4' },
-  { name: 'Tea, Coffee & Milk Drinks', image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=240&h=240&fit=crop&q=80', bg: '#F3EEEA' },
-  { name: 'Atta, Rice & Dal', image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=240&h=240&fit=crop&q=80', bg: '#FBEDE8' },
-  { name: 'Masala, Oil & More', image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=240&h=240&fit=crop&q=80', bg: '#FFF7E3' },
-  { name: 'Sauces & Spreads', image: 'https://images.unsplash.com/photo-1472476443507-c7a5948772fc?w=240&h=240&fit=crop&q=80', bg: '#FDECEC' },
-  { name: 'Chicken, Meat & Fish', image: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=240&h=240&fit=crop&q=80', bg: '#FDE8EF' },
-  { name: 'Organic & Healthy Living', image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=240&h=240&fit=crop&q=80', bg: '#EAF6EA' },
-  { name: 'Baby Care', image: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=240&h=240&fit=crop&q=80', bg: '#E8F1FC' },
-  { name: 'Pharma & Wellness', image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=240&h=240&fit=crop&q=80', bg: '#E4F6F8' },
-  { name: 'Cleaning Essentials', image: 'https://images.unsplash.com/photo-1585421514738-01798e348b17?w=240&h=240&fit=crop&q=80', bg: '#EEF0F8' },
-  { name: 'Home & Office', image: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=240&h=240&fit=crop&q=80', bg: '#F3EAF8' },
-  { name: 'Personal Care', image: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=240&h=240&fit=crop&q=80', bg: '#E6F4F2' },
-  { name: 'Pet Care', image: 'https://images.unsplash.com/photo-1552053831-71594a27632d?w=240&h=240&fit=crop&q=80', bg: '#FFF3E0' },
-] as const;
+const MOBILE_CATEGORY_GROUPS: ReadonlyArray<{ title: string; slugs: string[] }> = [
+  {
+    title: 'Grocery & Kitchen',
+    slugs: [
+      'fruits-vegetables',
+      'dairy-bread-eggs',
+      'atta-rice-dal',
+      'masala-oil-more',
+      'chicken-meat-fish',
+      'organic-healthy-living',
+      'sauces-spreads',
+      'breakfast-instant-food',
+    ],
+  },
+  {
+    title: 'Snacks & Drinks',
+    slugs: [
+      'cold-drinks-juices',
+      'snacks-munchies',
+      'sweet-tooth',
+      'bakery-biscuits',
+      'tea-coffee-milk-drinks',
+      'paan-corner',
+    ],
+  },
+  {
+    title: 'Beauty & Personal Care',
+    slugs: [
+      'personal-care',
+      'baby-care',
+      'pharma-wellness',
+    ],
+  },
+  {
+    title: 'Household Essentials',
+    slugs: [
+      'cleaning-essentials',
+      'home-office',
+      'pet-care',
+    ],
+  },
+];
 
-const PROMO_BANNERS = [
-  {
-    title: 'Pharmacy at your doorstep!',
-    sub: 'Cough syrups, pain relief sprays & more',
-    bg: '#0D7377',
-    image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=480&h=360&fit=crop&q=80',
-    dark: false,
-  },
-  {
-    title: 'Pet care supplies at your door',
-    sub: 'Food, treats, toys & more',
-    bg: '#F5C518',
-    image: 'https://images.unsplash.com/photo-1552053831-71594a27632d?w=480&h=360&fit=crop&q=80',
-    dark: true,
-  },
-  {
-    title: 'No time for a diaper run?',
-    sub: 'Get baby care essentials',
-    bg: '#9B8EC2',
-    image: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=480&h=360&fit=crop&q=80',
-    dark: false,
-  },
-] as const;
+const S3_CATALOG_BASE = 'https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog';
+
+const MOBILE_STORES: ReadonlyArray<{ title: string; href: string; img: string; bg: string }> = [
+  { title: 'Print Store', href: '/c/print-store', img: `${S3_CATALOG_BASE}/c-print-store.jpg`, bg: '#eef5ff' },
+  { title: 'Pharma Store', href: '/c/pharma-wellness', img: `${S3_CATALOG_BASE}/c-pharma-wellness.png`, bg: '#ecfdf5' },
+  { title: 'Pet Store', href: '/c/pet-care', img: `${S3_CATALOG_BASE}/c-pet-care.png`, bg: '#fffbeb' },
+];
+
+const COOKING_IDEAS = RECIPES.map((r) => ({
+  title: r.title,
+  img: r.img,
+  href: `/recipe/${r.slug}`,
+}));
+
+const CLEAN_HOME_CARDS: ReadonlyArray<{ title: string; img: string; href: string }> = [
+  { title: 'Surface Cleaners', img: `${S3_CATALOG_BASE}/clean-surface.png`, href: '/c/cleaning-essentials' },
+  { title: 'Cleaning Tools', img: `${S3_CATALOG_BASE}/clean-tools.png`, href: '/c/cleaning-essentials' },
+  { title: 'Trash Disposal', img: `${S3_CATALOG_BASE}/clean-trash.png`, href: '/c/cleaning-essentials' },
+  { title: 'Cleaning Gadgets', img: `${S3_CATALOG_BASE}/clean-gadgets.png`, href: '/c/cleaning-essentials' },
+];
+
+function resolveLocalPromoImage(url: string): string {
+  if (url.includes('pharmacy-WEB')) return `${S3_CATALOG_BASE}/b-promo-pharmacy.jpg`;
+  if (url.includes('pet_crystal_WEB')) return `${S3_CATALOG_BASE}/b-promo-pet.png`;
+  if (url.includes('baby_crystal_WEB')) return `${S3_CATALOG_BASE}/b-promo-baby.png`;
+  return url;
+}
+
+function formatCategoryTwoLines(_slug: string, name: string): string {
+  const words = name.trim().split(/\s+/);
+  if (words.length <= 1) return name;
+  const ampIdx = words.findIndex((w) => w === '&' || w.toLowerCase() === 'and');
+  if (ampIdx === 1 && words.length === 3) {
+    return `${words.slice(0, 2).join(' ')}\n${words[2]}`;
+  }
+  const mid = Math.ceil(words.length / 2);
+  return `${words.slice(0, mid).join(' ')}\n${words.slice(mid).join(' ')}`;
+}
 
 export function HomeContent() {
   const { t } = useI18n();
+  const [feed, setFeed] = useState<HomeFeed | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [hotDeals, setHotDeals] = useState<ProductCard[]>([]);
+  const [freshNeeds, setFreshNeeds] = useState<ProductCard[]>([]);
+  const [snackAway, setSnackAway] = useState<ProductCard[]>([]);
+  const [dailyProducts, setDailyProducts] = useState<ProductCard[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const data = await homeService.feed();
+        if (!cancelled) setFeed(data);
+      } catch (e: unknown) {
+        if (!cancelled) setError(e instanceof Error ? e.message : 'Failed to load feed');
+      }
+    })();
+    Promise.allSettled([
+      productsService.list({ sort: 'discount', limit: 10 }),
+      productsService.list({ category: 'fruits-vegetables', limit: 10 }),
+      productsService.list({ category: 'snacks-munchies', limit: 10 }),
+      productsService.list({ category: 'dairy-bread-eggs', limit: 10 }),
+    ]).then(([hot, fresh, snack, daily]) => {
+      if (cancelled) return;
+      if (hot.status === 'fulfilled') setHotDeals(hot.value.products || []);
+      if (fresh.status === 'fulfilled') setFreshNeeds(fresh.value.products || []);
+      if (snack.status === 'fulfilled') setSnackAway(snack.value.products || []);
+      if (daily.status === 'fulfilled') setDailyProducts(daily.value.products || []);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const hero = feed?.banners?.hero?.[0];
+  const promos = feed?.banners?.promos ?? [];
+  const categories = feed?.categories ?? [];
+  const shelves = feed?.shelves ?? [];
+
   return (
     <div className="bk-page bk-page--home">
       <section className="bk-home__hero">
-        <div className="bk-home__hero-inner">
-          <div className="min-w-0 flex-1 lg:max-w-[46%]">
-            <h1 className="bk-home__hero-title">{t('home.heroTitle')}</h1>
-            <p className="bk-home__hero-sub">{t('home.heroSub')}</p>
-            <Link href="/#categories" className="bk-home__hero-cta">
-              {t('home.shopNow')}
-            </Link>
-          </div>
-          <div className="w-full shrink-0 overflow-hidden rounded-2xl lg:w-[48%]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=960&h=540&fit=crop&q=80"
-              alt="Fresh fruits and vegetables"
-              className="h-[148px] w-full object-cover sm:h-[200px] lg:h-[220px]"
-            />
-          </div>
-        </div>
+        {/*
+          Same-to-same Blinkit hero: one official creative (copy + produce + Shop Now).
+          Whole banner is the CTA so Shop Now behaves as a real button/link.
+        */}
+        <Link
+          href={hero?.linkUrl && hero.linkUrl !== '/#categories' ? hero.linkUrl : '/c/fruits-vegetables'}
+          className="bk-home__hero-banner"
+          aria-label={t('home.shopNow')}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={
+              hero?.imageUrl
+                ? hero.imageUrl.startsWith('/catalog/') && !hero.imageUrl.includes('?')
+                  ? `${hero.imageUrl}?v=6`
+                  : hero.imageUrl
+                : `${S3_CATALOG_BASE}/b-hero-essentials.jpg?v=6`
+            }
+            alt={hero?.title || t('home.heroTitle')}
+            className="bk-home__hero-img"
+            width={2636}
+            height={509}
+          />
+        </Link>
       </section>
 
-      <section className="bk-home__promos no-scrollbar">
-        {PROMO_BANNERS.map((banner) => (
-          <article
-            key={banner.title}
-            className="bk-home__promo"
-            style={{ backgroundColor: banner.bg }}
-          >
-            <div className="relative z-10 flex h-full w-[58%] flex-col justify-center p-4 pr-2 sm:p-5">
-              <h2
-                className={`text-[15px] font-extrabold leading-snug sm:text-[17px] ${
-                  banner.dark ? 'text-[#1f1f1f]' : 'text-white'
-                }`}
+      {promos.length ? (
+        <section className="bk-home__promos no-scrollbar" aria-label="Promotions">
+          {promos.map((banner) => (
+            <article key={banner.id} className="bk-home__promo">
+              <Link
+                href={banner.linkUrl || '/c/pharma-wellness'}
+                className="bk-home__promo-link"
+                aria-label={banner.title}
               >
-                {banner.title}
-              </h2>
-              <p
-                className={`mt-1 line-clamp-2 text-[11px] leading-snug sm:text-[12px] ${
-                  banner.dark ? 'text-[#1f1f1f]/75' : 'text-white/85'
-                }`}
-              >
-                {banner.sub}
-              </p>
-              <span
-                className={`mt-3 inline-flex h-7 w-fit items-center rounded-full px-3 text-[11px] font-bold sm:h-8 sm:px-3.5 sm:text-xs ${
-                  banner.dark ? 'bg-[#1a1a1a] text-white' : 'bg-white text-[#1f1f1f]'
-                }`}
-              >
-                {t('home.orderNow')}
-              </span>
-            </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={banner.image}
-              alt=""
-              className="absolute bottom-0 right-0 h-full w-[46%] object-cover object-center"
-            />
-          </article>
-        ))}
-      </section>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={resolveLocalPromoImage(banner.imageUrl)}
+                  alt={banner.title}
+                  className="bk-home__promo-img"
+                  width={1080}
+                  height={627}
+                />
+              </Link>
+            </article>
+          ))}
+        </section>
+      ) : null}
 
       <section id="categories" className="bk-home__cats scroll-mt-24">
-        {HOME_CATEGORIES.map((cat) => (
-          <button key={cat.name} type="button" title="Products open in Milestone 2" className="bk-home__cat">
-            <span className="bk-home__cat-tile" style={{ backgroundColor: cat.bg }}>
+        {categories.map((cat) => (
+          <Link
+            key={cat.id}
+            href={`/c/${cat.slug}`}
+            className="bk-home__cat"
+            title={cat.name}
+          >
+            <span className="bk-home__cat-tile">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={cat.image} alt={cat.name} loading="lazy" />
+              <img
+                src={
+                  cat.imageUrl?.startsWith('/catalog/') && !cat.imageUrl.includes('?')
+                    ? `${cat.imageUrl}?v=2`
+                    : cat.imageUrl || ''
+                }
+                alt=""
+              />
             </span>
-            <span className="bk-home__cat-label">{cat.name}</span>
-          </button>
+            <span className="bk-home__cat-label">{formatCategoryTwoLines(cat.slug, cat.name)}</span>
+          </Link>
         ))}
       </section>
+
+      {/* Mobile iPhone-16 grouped categories (Grocery & Kitchen, Snacks & Drinks, Beauty & Household) */}
+      {categories.length ? (
+        <div className="bk-home__cats-mobile">
+          {MOBILE_CATEGORY_GROUPS.map((grp) => {
+            const bySlug = new Map(categories.map((c) => [c.slug, c]));
+            const groupCats = grp.slugs
+              .map((slug) => bySlug.get(slug))
+              .filter((c): c is NonNullable<typeof c> => Boolean(c));
+            if (!groupCats.length) return null;
+            return (
+              <section key={grp.title} className="bk-home__mgroup">
+                <h2 className="bk-home__mgroup-title">{grp.title}</h2>
+                <div className="bk-home__mgroup-grid">
+                  {groupCats.map((cat) => (
+                    <Link key={cat.id} href={`/c/${cat.slug}`} className="bk-home__cat" title={cat.name}>
+                      <span className="bk-home__cat-tile">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={
+                            cat.imageUrl?.startsWith('/catalog/') && !cat.imageUrl.includes('?')
+                              ? `${cat.imageUrl}?v=2`
+                              : cat.imageUrl || ''
+                          }
+                          alt=""
+                        />
+                      </span>
+                      <span className="bk-home__cat-label">
+                        {formatCategoryTwoLines(cat.slug, cat.name)}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+          <section className="bk-home__mgroup" aria-label="Shop by store">
+            <h2 className="bk-home__mgroup-title">Shop by store</h2>
+            <div className="bk-home__mstore-row no-scrollbar">
+              {MOBILE_STORES.map((st) => (
+                <Link
+                  key={st.title}
+                  href={st.href}
+                  className="bk-home__mstore-card"
+                  style={{ backgroundColor: st.bg }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={st.img} alt="" className="bk-home__mstore-img" />
+                  <span className="bk-home__mstore-title">{st.title}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </div>
+      ) : null}
+
+      {error ? <p className="bk-plp__empty">{error}</p> : null}
+
+      {!feed && !error ? <p className="bk-plp__loading">Loading products…</p> : null}
+
+      <div className="bk-home__mobile-shelves">
+        {hotDeals.length ? (
+          <ProductShelf
+            id="mobile-hot-deals"
+            title="Hot deals"
+            seeAllHref="/c/fruits-vegetables"
+            products={hotDeals}
+          />
+        ) : null}
+        {freshNeeds.length ? (
+          <ProductShelf
+            id="mobile-fresh-needs"
+            title="Your daily fresh needs"
+            seeAllHref="/c/fruits-vegetables"
+            products={freshNeeds}
+          />
+        ) : null}
+        {snackAway.length ? (
+          <ProductShelf
+            id="mobile-snack-it-away"
+            title="Snack it away"
+            seeAllHref="/c/snacks-munchies"
+            products={snackAway}
+          />
+        ) : null}
+        {dailyProducts.length ? (
+          <ProductShelf
+            id="mobile-daily-products"
+            title="Dairy products for you"
+            seeAllHref="/c/dairy-bread-eggs"
+            products={dailyProducts}
+          />
+        ) : null}
+      </div>
+
+      {shelves.map((shelf) => (
+        <ProductShelf
+          key={shelf.id}
+          id={shelf.id}
+          title={shelf.title}
+          products={shelf.products}
+          seeAllHref={`/c/${shelf.id}`}
+        />
+      ))}
+
+      <div className="bk-home__mobile-shelves">
+        <section className="bk-home__cooking" aria-label="Cooking ideas">
+          <div className="bk-home__cooking-head">
+            <h2 className="bk-home__cooking-title">Cooking ideas</h2>
+            <Link href="/cooking-ideas" className="bk-home__cooking-seeall">
+              see all
+            </Link>
+          </div>
+          <div className="bk-home__cooking-row no-scrollbar">
+            {COOKING_IDEAS.map((item) => (
+              <Link key={item.title} href={item.href} className="bk-home__cooking-card">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={item.img} alt={item.title} className="bk-home__cooking-img" />
+                <span className="bk-home__cooking-name">{item.title}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="bk-home__clean-home" aria-label="A clean and germ-free home">
+          <Link href="/c/cleaning-essentials" className="bk-home__clean-top-link">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`${S3_CATALOG_BASE}/clean-home-top.png`}
+              alt="A clean and germ-free home - Essentials to keep dust and dirt away"
+              className="bk-home__clean-top"
+            />
+          </Link>
+          <div className="bk-home__clean-grid">
+            {CLEAN_HOME_CARDS.map((card) => (
+              <Link key={card.title} href={card.href} className="bk-home__clean-card">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={card.img} alt={card.title} className="bk-home__clean-img" />
+                <span className="bk-home__clean-label">{card.title}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
