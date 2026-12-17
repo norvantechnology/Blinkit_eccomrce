@@ -148,6 +148,13 @@
   -webkit-overflow-scrolling: touch;
 }
 
+@media (max-width: 1020px) {
+  .bk-shelf__rail {
+    padding: 12px;
+    gap: 12px;
+  }
+}
+
 @media (min-width: 1021px) {
   .bk-shelf__rail {
     gap: 20px;
@@ -169,13 +176,14 @@
 
 @media (max-width: 599px) {
   .bk-shelf__rail .bk-pcard {
-    width: 155px;
-    flex: 0 0 155px;
+    width: 35.7143%;
+    flex: 0 0 35.7143%;
   }
 
   .bk-shelf__rail .bk-pcard__media {
-    width: 155px;
-    height: 155px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
   }
 }
 
@@ -322,7 +330,7 @@
   .bk-pcard__media {
     height: auto;
     aspect-ratio: 1 / 1;
-    border: 0.5px solid rgb(232, 232, 232);
+    border: 1px solid rgb(232, 232, 232);
     border-radius: 12px;
     background: #fff;
   }
@@ -429,10 +437,11 @@
 
 @media (max-width: 1020px) {
   .bk-pcard__eta {
-    padding: 0;
-    margin: 0;
+    padding: 0 6px;
+    margin: 0 0 5px;
     color: rgb(31, 31, 31);
-    background: transparent;
+    background: rgb(248, 248, 248);
+    border-radius: 4px;
     gap: 2px;
     font-size: 9px;
     font-weight: 700;

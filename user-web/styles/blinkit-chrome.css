@@ -641,6 +641,12 @@
   color: #777;
 }
 
+@media (max-width: 1020px) {
+  .bk-search__btn {
+    border: 1px solid rgb(232, 232, 232);
+  }
+}
+
 @media (min-width: 1260px) {
   .bk-search__btn {
     cursor: text;
