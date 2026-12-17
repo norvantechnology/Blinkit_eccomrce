@@ -37,14 +37,16 @@ const ensureCountryCodesSchema = async () => {
         ON "country_codes" ("is_active", "sort_order");
     `);
 
+    // Prisma db push may omit DB defaults for id/updated_at — set them explicitly.
     await prisma.$executeRawUnsafe(`
       INSERT INTO "country_codes"
-        ("name", "iso_code", "dial_code", "flag", "min_length", "max_length", "is_active", "is_default", "sort_order")
-      SELECT v.* FROM (VALUES
+        ("id", "name", "iso_code", "dial_code", "flag", "min_length", "max_length", "is_active", "is_default", "sort_order", "created_at", "updated_at")
+      SELECT gen_random_uuid(), v.name, v.iso_code, v.dial_code, v.flag, v.min_length, v.max_length, v.is_active, v.is_default, v.sort_order, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+      FROM (VALUES
         ('India', 'IN', '+91', '🇮🇳', 10, 10, true, true, 0),
         ('United States', 'US', '+1', '🇺🇸', 10, 10, true, false, 1),
         ('Canada', 'CA', '+1', '🇨🇦', 10, 10, true, false, 2)
-      ) AS v
+      ) AS v(name, iso_code, dial_code, flag, min_length, max_length, is_active, is_default, sort_order)
       WHERE NOT EXISTS (SELECT 1 FROM "country_codes");
     `);
 

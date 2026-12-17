@@ -171,12 +171,6 @@ export function LoginModal({ onCloseHref = '/' }: LoginModalProps) {
     }
   };
 
-  useEffect(() => {
-    if (step !== 'otp' || otpCode.length !== 6) return;
-    void verifyOtp(otpCode);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [otpCode, step]);
-
   const handleProfile = async (e: FormEvent) => {
     e.preventDefault();
     setError('');
@@ -377,6 +371,7 @@ export function LoginModal({ onCloseHref = '/' }: LoginModalProps) {
                     onChange={(digits) => {
                       setError('');
                       setOtpCode(digits);
+                      if (digits.length === 6) void verifyOtp(digits);
                     }}
                     disabled={loading}
                     error={Boolean(error)}

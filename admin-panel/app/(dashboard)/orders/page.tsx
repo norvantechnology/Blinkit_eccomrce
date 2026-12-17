@@ -1,5 +1,12 @@
-import { PlaceholderPage } from '@/components/layout/PlaceholderPage';
+import { OrdersView } from '@/components/orders/OrdersView';
 
-export default function Page() {
-  return <PlaceholderPage title="All Orders" />;
+export default function OrdersPage() {
+  return (
+    <OrdersView
+      mode="all"
+      title="All Orders"
+      description="Track live Blinkit-style order queue, update fulfillment status, and process wallet refunds."
+      permission="orders.view"
+    />
+  );
 }

@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
@@ -11,20 +10,10 @@ import type { MessageKey } from '@/lib/i18n/messages';
 type HubItem = {
   href?: string;
   labelKey: MessageKey;
-  icon: string;
+  customChar?: string;
+  wasabiClass?: string;
   onClick?: () => void;
 };
-
-/** Screenshot-matched line icons (grey tiles). */
-const ICO = {
-  orders: '/blinkit-parity/icons/account/hub-order-history.svg',
-  address: '/blinkit-parity/icons/account/hub-address-book.svg',
-  wallet: '/blinkit-parity/icons/account/hub-wallet.svg',
-  prescriptions: '/blinkit-parity/icons/account/hub-prescriptions.svg',
-  gift: '/blinkit-parity/icons/account/hub-egift.svg',
-  privacy: '/blinkit-parity/icons/account/hub-privacy.svg',
-  logout: '/blinkit-parity/icons/account/hub-logout.svg',
-} as const;
 
 function formatPhone(raw?: string) {
   if (!raw) return '';
@@ -38,14 +27,11 @@ function HubOption({ item, label }: { item: HubItem; label: string }) {
   const body = (
     <>
       <span className="ua-hub__icon-box" aria-hidden>
-        <Image
-          src={item.icon}
-          alt=""
-          width={22}
-          height={22}
-          className="ua-hub__icon"
-          unoptimized
-        />
+        {item.customChar ? (
+          <span className="ua-hub__custom-ico">{item.customChar}</span>
+        ) : item.wasabiClass ? (
+          <span className={`ua-hub__wasabi-ico ${item.wasabiClass}`} />
+        ) : null}
       </span>
       <span className="ua-hub__label">{label}</span>
     </>
@@ -82,16 +68,16 @@ export function AccountMobileHub() {
   };
 
   const infoItems: HubItem[] = [
-    { href: '/account/orders', labelKey: 'account.orderHistory', icon: ICO.orders },
-    { href: '/account/addresses', labelKey: 'account.addressBook', icon: ICO.address },
-    { href: '/account/wallet', labelKey: 'account.wallet', icon: ICO.wallet },
-    { href: '/account/prescriptions', labelKey: 'account.prescriptions', icon: ICO.prescriptions },
-    { href: '/account/gifts', labelKey: 'account.gifts', icon: ICO.gift },
+    { href: '/account/orders', labelKey: 'account.orderHistory', customChar: 'O' },
+    { href: '/account/addresses', labelKey: 'account.addressBook', customChar: 'j' },
+    { href: '/account/wallet', labelKey: 'account.wallet', customChar: '(' },
+    { href: '/account/prescriptions', labelKey: 'account.prescriptions', wasabiClass: 'icon-food-menu-line' },
+    { href: '/account/gifts', labelKey: 'account.gifts', wasabiClass: 'icon-new_gift_card' },
   ];
 
   const accountItems: HubItem[] = [
-    { href: '/account/privacy', labelKey: 'account.privacy', icon: ICO.privacy },
-    { labelKey: 'account.logout', icon: ICO.logout, onClick: () => void handleLogout() },
+    { href: '/account/privacy', labelKey: 'account.privacy', wasabiClass: 'icon-lock-line' },
+    { labelKey: 'account.logout', customChar: '\u017D', onClick: () => void handleLogout() },
   ];
 
   return (
@@ -100,7 +86,11 @@ export function AccountMobileHub() {
       <div className="ua-hub__section-label">{t('account.hub')}</div>
       <div className="ua-hub__list">
         {[...infoItems, ...accountItems].map((item) => (
-          <HubOption key={`${locale}-${item.labelKey}`} item={item} label={t(item.labelKey)} />
+          <HubOption
+            key={`${locale}-${item.labelKey}`}
+            item={item}
+            label={item.labelKey === 'account.privacy' && locale === 'en' ? 'Account Privacy' : t(item.labelKey)}
+          />
         ))}
       </div>
     </div>

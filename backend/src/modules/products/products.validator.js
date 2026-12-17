@@ -17,7 +17,7 @@ const listQuerySchema = Joi.object({
   q: Joi.string().max(200).allow('').optional(),
   sort: Joi.string().valid('price_asc', 'price_desc', 'discount', 'newest', 'name').optional(),
   page: Joi.number().integer().min(1).optional(),
-  limit: Joi.number().integer().min(1).max(100).optional(),
+  limit: Joi.number().integer().min(1).max(200).optional(),
 });
 
 const createProductSchema = Joi.object({
@@ -31,6 +31,9 @@ const createProductSchema = Joi.object({
   shelfLife: Joi.string().allow(null, '').optional(),
   storageInstructions: Joi.string().allow(null, '').optional(),
   manufacturerDetails: Joi.string().allow(null, '').optional(),
+  dietType: Joi.string().valid('veg', 'non_veg', 'egg').allow(null, '').optional(),
+  attributes: Joi.any().optional(),
+  shelfPosition: Joi.number().integer().min(0).allow(null).optional(),
   isActive: Joi.boolean().optional(),
   variant: Joi.object({
     sku: Joi.string().max(60).required(),
@@ -39,7 +42,8 @@ const createProductSchema = Joi.object({
     sellingPrice: Joi.number().positive().required(),
     stock: Joi.number().integer().min(0).optional(),
   }).optional(),
-  imageUrl: Joi.string().uri().optional(),
+  imageUrl: Joi.string().max(1000).allow('', null).optional(),
+  images: Joi.array().items(Joi.string().max(1000)).optional(),
 });
 
 const updateProductSchema = Joi.object({
@@ -53,6 +57,9 @@ const updateProductSchema = Joi.object({
   shelfLife: Joi.string().allow(null, '').optional(),
   storageInstructions: Joi.string().allow(null, '').optional(),
   manufacturerDetails: Joi.string().allow(null, '').optional(),
+  dietType: Joi.string().valid('veg', 'non_veg', 'egg').allow(null, '').optional(),
+  attributes: Joi.any().optional(),
+  shelfPosition: Joi.number().integer().min(0).allow(null).optional(),
   isActive: Joi.boolean().optional(),
 }).min(1);
 
@@ -69,7 +76,7 @@ const createVariantSchema = Joi.object({
 const updateVariantSchema = createVariantSchema.fork(['sku', 'weightOrSize', 'mrp', 'sellingPrice'], (s) => s.optional()).min(1);
 
 const createImageSchema = Joi.object({
-  cdnUrl: Joi.string().uri().required(),
+  cdnUrl: Joi.string().max(1000).required(),
   s3Key: Joi.string().allow(null, '').optional(),
   variantId: Joi.string().uuid().allow(null).optional(),
   sortOrder: Joi.number().integer().min(0).optional(),

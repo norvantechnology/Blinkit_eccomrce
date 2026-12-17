@@ -45,7 +45,30 @@ const getRelated = async (id, type) => {
   return rows.map((r) => formatProductCard(r.relatedProduct));
 };
 
-const adminList = async (query) => list(query);
+const adminList = async (query) => {
+  const storeId = requireStoreId();
+  const { page, limit, skip } = parsePagination(query);
+  const { rows, total } = await productsRepository.findMany(storeId, {
+    category: query.category,
+    brand: query.brand,
+    q: query.q,
+    sort: query.sort,
+    skip,
+    take: limit,
+    includeInactive: true,
+  });
+  return {
+    products: rows.map(formatProductDetail),
+    pagination: paginationMeta(total, page, limit),
+  };
+};
+
+const adminGetById = async (id) => {
+  const storeId = requireStoreId();
+  const product = await productsRepository.findByIdAdmin(storeId, id);
+  if (!product) throw new AppError('Product not found', 404);
+  return formatProductDetail(product);
+};
 
 const adminCreate = async (body) => {
   const storeId = requireStoreId();
@@ -56,6 +79,11 @@ const adminCreate = async (body) => {
       : 0;
 
   try {
+    const imageUrls = Array.isArray(body.images) && body.images.length
+      ? body.images.map((u) => String(u).trim()).filter(Boolean)
+      : body.imageUrl && String(body.imageUrl).trim()
+        ? [String(body.imageUrl).trim()]
+        : [];
     const product = await productsRepository.create({
       storeId,
       categoryId: body.categoryId,
@@ -68,9 +96,15 @@ const adminCreate = async (body) => {
       shelfLife: body.shelfLife || null,
       storageInstructions: body.storageInstructions || null,
       manufacturerDetails: body.manufacturerDetails || null,
+      dietType: body.dietType || null,
+      shelfPosition: body.shelfPosition !== undefined ? body.shelfPosition : null,
       isActive: body.isActive ?? true,
-      ...(body.imageUrl
-        ? { images: { create: [{ cdnUrl: body.imageUrl, sortOrder: 0 }] } }
+      ...(imageUrls.length
+        ? {
+            images: {
+              create: imageUrls.map((cdnUrl, sortOrder) => ({ cdnUrl, sortOrder })),
+            },
+          }
         : {}),
       ...(body.variant
         ? {
@@ -117,6 +151,9 @@ const adminUpdate = async (id, body) => {
     ...(body.shelfLife !== undefined && { shelfLife: body.shelfLife }),
     ...(body.storageInstructions !== undefined && { storageInstructions: body.storageInstructions }),
     ...(body.manufacturerDetails !== undefined && { manufacturerDetails: body.manufacturerDetails }),
+    ...(body.dietType !== undefined && { dietType: body.dietType || null }),
+    ...(body.attributes !== undefined && { attributes: body.attributes }),
+    ...(body.shelfPosition !== undefined && { shelfPosition: body.shelfPosition }),
     ...(body.isActive !== undefined && { isActive: body.isActive }),
   });
   return formatProductDetail(product);
@@ -222,6 +259,7 @@ module.exports = {
   getById,
   getRelated,
   adminList,
+  adminGetById,
   adminCreate,
   adminUpdate,
   adminRemove,

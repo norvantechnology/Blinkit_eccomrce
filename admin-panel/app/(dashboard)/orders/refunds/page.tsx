@@ -1,5 +1,12 @@
-import { PlaceholderPage } from '@/components/layout/PlaceholderPage';
+import { OrdersView } from '@/components/orders/OrdersView';
 
-export default function Page() {
-  return <PlaceholderPage title="Refunds" />;
+export default function OrderRefundsPage() {
+  return (
+    <OrdersView
+      mode="refunds"
+      title="Order Refunds"
+      description="Manage cancelled/returned order refunds and instant wallet credits."
+      permission="orders.refund"
+    />
+  );
 }

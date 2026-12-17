@@ -16,6 +16,8 @@ interface UiState {
   setLocationPickerOpen: (open: boolean, anchor?: LocationAnchor | null) => void;
   accountDropdownOpen: boolean;
   setAccountDropdownOpen: (open: boolean) => void;
+  cartDrawerOpen: boolean;
+  setCartDrawerOpen: (open: boolean) => void;
 }
 
 export const useUiStore = create<UiState>((set) => ({
@@ -30,4 +32,6 @@ export const useUiStore = create<UiState>((set) => ({
     }),
   accountDropdownOpen: false,
   setAccountDropdownOpen: (accountDropdownOpen) => set({ accountDropdownOpen }),
+  cartDrawerOpen: false,
+  setCartDrawerOpen: (cartDrawerOpen) => set({ cartDrawerOpen }),
 }));

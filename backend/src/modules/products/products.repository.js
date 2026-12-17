@@ -2,22 +2,43 @@ const prisma = require('../../config/database');
 const { productListInclude, productDetailInclude } = require('../../utils/productCard');
 const { isUuid } = require('../../utils/slugify');
 
-const baseWhere = (storeId) => ({
+const baseWhere = (storeId, includeInactive = false) => ({
   storeId,
   deletedAt: null,
-  isActive: true,
+  ...(includeInactive ? {} : { isActive: true }),
 });
 
-const findMany = async (storeId, { category, brand, q, sort, skip, take }) => {
+const resolveCategoryIds = async (storeId, category) => {
+  if (!category) return null;
+  const parent = await prisma.category.findFirst({
+    where: {
+      storeId,
+      ...(isUuid(category) ? { id: category } : { slug: category }),
+    },
+    select: { id: true },
+  });
+  if (!parent) {
+    // Keep exact filter so empty results stay empty for unknown slugs
+    return isUuid(category) ? [category] : null;
+  }
+  const children = await prisma.category.findMany({
+    where: { storeId, parentId: parent.id, isActive: true },
+    select: { id: true },
+  });
+  return [parent.id, ...children.map((c) => c.id)];
+};
+
+const findMany = async (storeId, { category, brand, q, sort, skip, take, includeInactive = false }) => {
+  const categoryIds = await resolveCategoryIds(storeId, category);
   const where = {
-    ...baseWhere(storeId),
-    ...(category
-      ? {
-          category: isUuid(category)
-            ? { id: category }
-            : { slug: category },
-        }
-      : {}),
+    ...baseWhere(storeId, includeInactive),
+    ...(categoryIds
+      ? { categoryId: { in: categoryIds } }
+      : category
+        ? {
+            category: isUuid(category) ? { id: category } : { slug: category },
+          }
+        : {}),
     ...(brand
       ? {
           brand: isUuid(brand) ? { id: brand } : { name: brand },
@@ -28,19 +49,20 @@ const findMany = async (storeId, { category, brand, q, sort, skip, take }) => {
           OR: [
             { name: { contains: q, mode: 'insensitive' } },
             { brand: { name: { contains: q, mode: 'insensitive' } } },
+            { variants: { some: { sku: { contains: q, mode: 'insensitive' } } } },
           ],
         }
       : {}),
   };
 
-  let orderBy = { createdAt: 'desc' };
+  let orderBy = [{ shelfPosition: { sort: 'asc', nulls: 'last' } }, { createdAt: 'desc' }];
   if (sort === 'name') orderBy = { name: 'asc' };
-  if (sort === 'newest') orderBy = { createdAt: 'desc' };
+  if (sort === 'newest') orderBy = [{ shelfPosition: { sort: 'asc', nulls: 'last' } }, { createdAt: 'desc' }];
 
   const [rows, total] = await Promise.all([
     prisma.product.findMany({
       where,
-      include: productListInclude,
+      include: includeInactive ? productDetailInclude : productListInclude,
       orderBy,
       skip,
       take,
@@ -75,7 +97,7 @@ const findByIdOrSlug = (storeId, idOrSlug) =>
 
 const findByIdAdmin = (storeId, id) =>
   prisma.product.findFirst({
-    where: { id, storeId },
+    where: { id, storeId, deletedAt: null },
     include: productDetailInclude,
   });
 
@@ -115,13 +137,29 @@ const findRecent = (storeId, take = 12) =>
     take,
   });
 
-const findByCategorySlug = (storeId, slug, take = 12) =>
-  prisma.product.findMany({
-    where: { ...baseWhere(storeId), category: { slug } },
+const findByCategorySlug = async (storeId, slug, take = 12) => {
+  const categoryIds = await resolveCategoryIds(storeId, slug);
+  return prisma.product.findMany({
+    where: {
+      ...baseWhere(storeId),
+      ...(categoryIds
+        ? { categoryId: { in: categoryIds } }
+        : { category: { slug } }),
+    },
     include: productListInclude,
-    orderBy: { createdAt: 'desc' },
+    orderBy: [{ shelfPosition: { sort: 'asc', nulls: 'last' } }, { createdAt: 'desc' }],
     take,
   });
+};
+
+/** Count active products under an L1 category (includes L2 children). */
+const countByCategorySlug = async (storeId, slug) => {
+  const categoryIds = await resolveCategoryIds(storeId, slug);
+  if (!categoryIds?.length) return 0;
+  return prisma.product.count({
+    where: { ...baseWhere(storeId), categoryId: { in: categoryIds } },
+  });
+};
 
 module.exports = {
   findMany,
@@ -135,6 +173,7 @@ module.exports = {
   updateVariant,
   deleteVariant,
   findVariant,
+  countByCategorySlug,
   createImage,
   deleteImage,
   findImage,

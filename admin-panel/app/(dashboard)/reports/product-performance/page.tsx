@@ -1,5 +1,5 @@
-import { PlaceholderPage } from '@/components/layout/PlaceholderPage';
+import { ReportsView } from '@/components/reports/ReportsView';
 
-export default function Page() {
-  return <PlaceholderPage title="Product Performance" />;
+export default function ProductPerformancePage() {
+  return <ReportsView focus="products" title="Product Performance" description="Top-selling SKUs and category-level product counts." />;
 }

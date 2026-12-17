@@ -65,4 +65,13 @@ const reverse = async (req, res, next) => {
   }
 };
 
-module.exports = { list, search, reverse, create, update, remove, setDefault };
+const serviceability = async (req, res, next) => {
+  try {
+    const result = await addressesService.serviceability(req.query.lat, req.query.lng);
+    return success(res, result);
+  } catch (err) {
+    next(err);
+  }
+};
+
+module.exports = { list, search, reverse, serviceability, create, update, remove, setDefault };

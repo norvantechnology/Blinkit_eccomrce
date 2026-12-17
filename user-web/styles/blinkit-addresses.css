@@ -10,6 +10,7 @@
 }
 
 @media (max-width: 1020px) {
+
   .UserAddressesV2__UserAddressesWrapper-sc-bnlqpe-3,
   .icnSoU,
   .UserAddressesV2__UserAddressesWrapper {
@@ -26,6 +27,7 @@
 }
 
 @media (max-width: 1019px) {
+
   .UserAddressesV2__MyAddresses-sc-bnlqpe-1,
   .ZgErW,
   .UserAddressesV2__MyAddresses,
@@ -42,7 +44,7 @@
   font-size: 21px;
   line-height: 28px;
   color: #1c1c1c;
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   padding: 0;
 }
 
@@ -55,7 +57,9 @@
 .UserAddressesV2__AddAddressLinkContainer-sc-bnlqpe-6,
 .gcOdsi,
 .UserAddressesV2__AddAddressLinkContainer {
-  margin-bottom: 12px;
+  margin-top: 10px;
+  margin-bottom: 16px;
+  margin-left: -2px;
 }
 
 .UserAddressesV2__AddAddressLink-sc-bnlqpe-9,
@@ -93,6 +97,7 @@
   align-items: center;
   justify-content: center;
   line-height: 1;
+  transform: translate(1px, 1px);
 }
 
 .UserAddressesV2__AddIconContainer .icon-plus,
@@ -206,8 +211,8 @@
 .kiZofv,
 .AddressCard__TooltipIcon {
   font-size: 18px;
-  color: #318616;
-  font-family: CustomFont, wasabicons, sans-serif;
+  color: rgb(49, 134, 22);
+  font-family: CustomFont;
   cursor: pointer;
   text-decoration: none;
   line-height: 1;
@@ -216,19 +221,29 @@
   justify-content: center;
 }
 
-/* Blinkit glyph "Ý" → wasabi 3-dot-vertical */
-.AddressCard__TooltipIcon-sc-1v9p7y9-1,
-.kiZofv {
-  font-size: 0;
-}
+@media (min-width: 1021px) {
 
-.AddressCard__TooltipIcon-sc-1v9p7y9-1::before,
-.kiZofv::before {
-  content: "\e89f";
-  font-size: 18px;
-  font-family: CustomFont, wasabicons, sans-serif;
-  color: #318616;
-  line-height: 1;
+  .AddressCard__TooltipContainer-sc-1v9p7y9-0,
+  .hzYeJY {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    margin-right: 12px;
+  }
+
+  .AddressCard__TooltipIcon-sc-1v9p7y9-1,
+  .kiZofv {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    line-height: 1;
+    font-size: 18px;
+    color: rgb(49, 134, 22);
+    font-family: CustomFont;
+  }
 }
 
 .AddressCard__AddressItemActions-sc-1v9p7y9-2,
@@ -245,10 +260,10 @@
   min-width: 140px;
 }
 
-.AddressCard__AddressItemActions-sc-1v9p7y9-2 > a,
-.AddressCard__AddressItemActions-sc-1v9p7y9-2 > button,
-.ua-card__menu-pop > a,
-.ua-card__menu-pop > button {
+.AddressCard__AddressItemActions-sc-1v9p7y9-2>a,
+.AddressCard__AddressItemActions-sc-1v9p7y9-2>button,
+.ua-card__menu-pop>a,
+.ua-card__menu-pop>button {
   margin-right: 0;
   padding: 7px 20px;
   width: 100%;
@@ -263,15 +278,15 @@
   cursor: pointer;
 }
 
-.AddressCard__AddressItemActions-sc-1v9p7y9-2 > a:last-of-type,
-.AddressCard__AddressItemActions-sc-1v9p7y9-2 > button:last-of-type,
-.ua-card__menu-pop > a:last-of-type,
-.ua-card__menu-pop > button:last-of-type {
+.AddressCard__AddressItemActions-sc-1v9p7y9-2>a:last-of-type,
+.AddressCard__AddressItemActions-sc-1v9p7y9-2>button:last-of-type,
+.ua-card__menu-pop>a:last-of-type,
+.ua-card__menu-pop>button:last-of-type {
   border-bottom: 0;
 }
 
-.ua-card__menu-pop > a:hover,
-.ua-card__menu-pop > button:hover {
+.ua-card__menu-pop>a:hover,
+.ua-card__menu-pop>button:hover {
   text-decoration: underline;
 }
 

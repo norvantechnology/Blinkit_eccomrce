@@ -3,6 +3,12 @@ const prisma = require('../../config/database');
 const findTopLevel = (storeId) =>
   prisma.category.findMany({
     where: { storeId, parentId: null, isActive: true },
+    include: {
+      children: {
+        where: { isActive: true },
+        orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
+      },
+    },
     orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
   });
 

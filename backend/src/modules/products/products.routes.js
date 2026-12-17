@@ -16,6 +16,7 @@ publicRouter.get('/:id/substitutes', validateRequest(productsValidator.idParamSc
 const adminRouter = Router();
 adminRouter.use(authenticate('admin'));
 adminRouter.get('/products', authorize(PERMISSIONS.PRODUCTS_VIEW), validateRequest(productsValidator.listQuerySchema, 'query'), productsController.adminList);
+adminRouter.get('/products/:id', authorize(PERMISSIONS.PRODUCTS_VIEW), validateRequest(productsValidator.uuidParamSchema, 'params'), productsController.adminGetById);
 adminRouter.post('/products', authorize(PERMISSIONS.PRODUCTS_MANAGE), validateRequest(productsValidator.createProductSchema), productsController.adminCreate);
 adminRouter.patch('/products/:id', authorize(PERMISSIONS.PRODUCTS_MANAGE), validateRequest(productsValidator.uuidParamSchema, 'params'), validateRequest(productsValidator.updateProductSchema), productsController.adminUpdate);
 adminRouter.delete('/products/:id', authorize(PERMISSIONS.PRODUCTS_MANAGE), validateRequest(productsValidator.uuidParamSchema, 'params'), productsController.adminRemove);
