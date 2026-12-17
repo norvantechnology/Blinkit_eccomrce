@@ -1888,6 +1888,12 @@
   transform-origin: left center;
 }
 
+@media (max-width: 1020px) {
+  .bk-pdp .bk-pdp__name {
+    transform: none;
+  }
+}
+
 .bk-pdp__diet {
   width: 20px;
   height: 23px;
@@ -2578,6 +2584,23 @@ html:has(.bk-search-page)::-webkit-scrollbar-button:vertical:end:increment {
   margin: 20px 0 0;
   font-weight: 700;
   font-size: 14px;
+  color: #1f1f1f;
+}
+
+.bk-search-page__clear {
+  border: 0;
+  background: transparent;
+  color: #666666;
+  font-size: 18px;
+  line-height: 1;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
 }
 
 .bk-search-page__suggest {

@@ -17,6 +17,12 @@
   padding: 0 var(--bk-home-pad-x) 24px;
 }
 
+@media (max-width: 1020px) {
+  .bk-page--home {
+    padding-bottom: 0;
+  }
+}
+
 @media (min-width: 1021px) {
   html:has(.bk-page--home),
   body:has(.bk-page--home) {

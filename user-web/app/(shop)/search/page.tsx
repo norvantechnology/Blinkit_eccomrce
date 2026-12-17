@@ -144,6 +144,19 @@ function SearchInner() {
           placeholder="Search for atta dal and more"
           autoFocus
         />
+        {q ? (
+          <button
+            type="button"
+            className="bk-search-page__clear"
+            aria-label="Clear search"
+            onClick={() => {
+              setQ('');
+              if (initial) router.replace('/search');
+            }}
+          >
+            ×
+          </button>
+        ) : null}
       </form>
 
       {visibleSuggestions.length ? (
