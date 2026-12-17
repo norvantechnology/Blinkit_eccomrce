@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   Users,
@@ -7,147 +8,154 @@ import {
   IndianRupee,
   Package,
   ArrowRight,
+  AlertTriangle,
 } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { Card } from '@/components/ui/Card';
+import { StatusPill } from '@/components/catalog/CatalogUi';
 import PermissionGate from '@/components/guards/PermissionGate';
 import { useAuthStore } from '@/store/authStore';
-
-const STATS = [
-  {
-    label: 'Total users',
-    value: '-',
-    note: 'Milestone 4',
-    icon: Users,
-    permission: 'customers.view',
-  },
-  {
-    label: 'Orders today',
-    value: '-',
-    note: 'Milestone 3',
-    icon: ShoppingCart,
-    permission: 'orders.view',
-  },
-  {
-    label: 'Revenue',
-    value: '-',
-    note: 'Milestone 4',
-    icon: IndianRupee,
-    permission: 'reports.view',
-  },
-];
+import { dashboardService, type DashboardResponse } from '@/services/dashboard.service';
 
 const QUICK_LINKS = [
-  {
-    label: 'Products',
-    href: '/catalog/products',
-    icon: Package,
-    permission: 'products.view',
-    hint: 'Catalog & inventory',
-  },
-  {
-    label: 'Orders',
-    href: '/orders',
-    icon: ShoppingCart,
-    permission: 'orders.view',
-    hint: 'Fulfillment queue',
-  },
-  {
-    label: 'Customers',
-    href: '/users/customers',
-    icon: Users,
-    permission: 'customers.view',
-    hint: 'People & accounts',
-  },
+  { label: 'Products & Catalog', href: '/catalog/products', icon: Package, permission: 'products.view', hint: 'Manage all 200+ items & shelves' },
+  { label: 'Orders Queue', href: '/orders', icon: ShoppingCart, permission: 'orders.view', hint: 'Track & fulfill live orders' },
+  { label: 'Customers', href: '/users/customers', icon: Users, permission: 'customers.view', hint: 'People & accounts' },
 ];
 
 export default function DashboardPage() {
   const user = useAuthStore((s) => s.user);
   const firstName = user?.name?.split(' ')[0] || 'there';
+  const [data, setData] = useState<DashboardResponse | null>(null);
+
+  useEffect(() => {
+    dashboardService.getOverview().then(setData).catch(() => undefined);
+  }, []);
+
   const today = new Date().toLocaleDateString('en-IN', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
   });
 
+  const m = data?.metrics;
+
+  const stats = [
+    { label: 'Total Customers', value: m ? String(m.totalCustomers) : '—', note: 'Registered accounts', icon: Users },
+    { label: 'Active Catalog', value: m ? String(m.activeProducts) : '—', note: m ? `${m.totalProducts} total SKUs` : 'Products', icon: Package },
+    { label: 'Orders Today', value: m ? String(m.ordersToday) : '—', note: m ? `${m.pendingOrders} pending fulfillment` : 'Orders', icon: ShoppingCart },
+    { label: 'Total Revenue', value: m ? `₹${Math.round(m.revenueTotal)}` : '—', note: m ? `Today ₹${Math.round(m.revenueToday)}` : 'Gross GMV', icon: IndianRupee },
+  ];
+
   return (
-    <div className="w-full">
+    <div className="w-full space-y-6">
       <PermissionGate
         permission="dashboard.view"
-        fallback={
-          <PageHeader
-            title="Dashboard"
-            description="You do not have permission to view the dashboard."
-          />
-        }
+        fallback={<PageHeader title="Dashboard" description="You do not have permission to view the dashboard." />}
       >
-        <header className="mb-6 flex flex-col gap-1 border-b border-[var(--border)] pb-5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="min-w-0">
-            <h1 className="text-2xl font-bold tracking-tight text-[var(--foreground)]">
-              Good to see you, {firstName}
-            </h1>
-            <p className="mt-1 text-sm text-[var(--muted)]">
-              Store overview · KPIs unlock in later milestones
-            </p>
-          </div>
-          <p className="shrink-0 text-sm font-medium text-[var(--muted)]">{today}</p>
-        </header>
+        <PageHeader title={`Welcome back, ${firstName}`} description={`${today} · Blinkit-style store & catalog control center`} />
 
-        <section className="mb-7">
-          <h2 className="mb-3 text-sm font-semibold text-[var(--foreground)]">Overview</h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {STATS.map((stat) => {
-              const Icon = stat.icon;
-              return (
-                <PermissionGate key={stat.label} permission={stat.permission}>
-                  <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-sm)]">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-[var(--radius-md)] bg-[var(--primary-muted)] text-[var(--primary)]">
-                        <Icon className="h-4 w-4" strokeWidth={2} />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {stats.map((s) => {
+            const Icon = s.icon;
+            return (
+              <Card key={s.label} padding="md">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">{s.label}</span>
+                  <span className="rounded-lg bg-[#e4f5e8] p-2 text-[#0c831f]">
+                    <Icon className="h-4 w-4" />
+                  </span>
+                </div>
+                <p className="mt-2 text-2xl font-bold text-[var(--foreground)]">{s.value}</p>
+                <p className="mt-0.5 text-xs text-[var(--muted)]">{s.note}</p>
+              </Card>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {QUICK_LINKS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link key={item.href} href={item.href}>
+                <Card padding="md" className="h-full transition-colors hover:border-[#0c831f]">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <span className="rounded-xl bg-[#e4f5e8] p-2.5 text-[#0c831f]">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <div>
+                        <div className="text-sm font-semibold text-[var(--foreground)]">{item.label}</div>
+                        <div className="text-xs text-[var(--muted)]">{item.hint}</div>
                       </div>
-                      <span className="text-[11px] font-medium text-[var(--muted)]">{stat.note}</span>
                     </div>
-                    <p className="mt-4 text-sm text-[var(--muted)]">{stat.label}</p>
-                    <p className="mt-1 text-2xl font-bold tracking-tight text-[var(--foreground)]">
-                      {stat.value}
-                    </p>
+                    <ArrowRight className="h-4 w-4 text-[var(--muted)]" />
                   </div>
-                </PermissionGate>
-              );
-            })}
-          </div>
-        </section>
+                </Card>
+              </Link>
+            );
+          })}
+        </div>
 
-        <section>
-          <div className="mb-3 flex items-baseline justify-between gap-3">
-            <h2 className="text-sm font-semibold text-[var(--foreground)]">Quick access</h2>
-            <p className="text-xs text-[var(--muted)]">Everyday workflows</p>
-          </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {QUICK_LINKS.map((link) => {
-              const Icon = link.icon;
-              return (
-                <PermissionGate key={link.href} permission={link.permission}>
-                  <Link
-                    href={link.href}
-                    className="group flex items-center gap-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] px-4 py-4 shadow-[var(--shadow-sm)] transition-colors hover:border-[var(--primary)]/35 hover:bg-[var(--primary-muted)]/40"
-                  >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] text-[var(--primary)]">
-                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.85} />
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <Card padding="none" className="overflow-hidden">
+            <div className="flex items-center justify-between border-b border-[var(--divider)] px-4 py-3">
+              <span className="text-sm font-semibold">Recent Orders</span>
+              <Link href="/orders" className="text-xs font-semibold text-[#0c831f] hover:underline">
+                View all
+              </Link>
+            </div>
+            <div className="divide-y divide-[var(--divider)]">
+              {!data?.recentOrders?.length ? (
+                <p className="px-4 py-6 text-sm text-[var(--muted)]">No orders placed yet.</p>
+              ) : (
+                data.recentOrders.map((o) => (
+                  <Link key={o.id} href={`/orders/${o.id}`} className="flex items-center justify-between px-4 py-3 hover:bg-[var(--surface-soft)]">
+                    <div>
+                      <div className="font-mono text-xs font-semibold text-[#0c831f]">{o.orderNumber}</div>
+                      <div className="text-xs text-[var(--muted)]">{o.customerName} · {o.itemCount} items</div>
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-[var(--foreground)]">{link.label}</p>
-                      <p className="truncate text-xs text-[var(--muted)]">{link.hint}</p>
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-semibold">₹{o.totalAmount}</span>
+                      <StatusPill tone={o.status === 'delivered' ? 'green' : o.status === 'cancelled' ? 'red' : 'amber'}>
+                        {o.status}
+                      </StatusPill>
                     </div>
-                    <ArrowRight
-                      className="h-4 w-4 shrink-0 text-[var(--muted)] transition group-hover:text-[var(--primary)]"
-                      strokeWidth={2}
-                    />
                   </Link>
-                </PermissionGate>
-              );
-            })}
-          </div>
-        </section>
+                ))
+              )}
+            </div>
+          </Card>
+
+          <Card padding="none" className="overflow-hidden">
+            <div className="flex items-center justify-between border-b border-[var(--divider)] px-4 py-3">
+              <span className="flex items-center gap-1.5 text-sm font-semibold">
+                <AlertTriangle className="h-4 w-4 text-amber-600" />
+                Low / Out of Stock SKUs
+              </span>
+              <Link href="/catalog/inventory" className="text-xs font-semibold text-[#0c831f] hover:underline">
+                Inventory
+              </Link>
+            </div>
+            <div className="divide-y divide-[var(--divider)]">
+              {!data?.lowStock?.length ? (
+                <p className="px-4 py-6 text-sm text-[var(--muted)]">All SKUs are well stocked.</p>
+              ) : (
+                data.lowStock.map((inv) => (
+                  <div key={inv.id} className="flex items-center justify-between px-4 py-2.5 text-sm">
+                    <div className="min-w-0 pr-2">
+                      <div className="truncate font-medium">{inv.product?.name || inv.sku}</div>
+                      <div className="font-mono text-[11px] text-[var(--muted)]">{inv.weightOrSize} · {inv.sku}</div>
+                    </div>
+                    <StatusPill tone={inv.quantityAvailable === 0 ? 'red' : 'amber'}>
+                      {inv.quantityAvailable} left
+                    </StatusPill>
+                  </div>
+                ))
+              )}
+            </div>
+          </Card>
+        </div>
       </PermissionGate>
     </div>
   );

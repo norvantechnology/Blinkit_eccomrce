@@ -66,9 +66,16 @@
 .bk-loc-confirm-layer__scrim,
 .bk-addr-overlay,
 .ReactModal__Overlay.bk-addr-overlay,
-.bk-addr-mobile-dim,
-.header__overlay {
+.bk-addr-mobile-dim {
   background-color: rgba(50, 50, 50, 0.7) !important;
+  cursor: default;
+  pointer-events: auto;
+}
+
+/* Account dropdown backdrop - Blinkit ProfileButton__OverLay: rgb(0,0,0) opacity 0.5 */
+.header__overlay,
+.header__overlay.bk-dim-overlay {
+  background-color: rgba(0, 0, 0, 0.5) !important;
   cursor: default;
   pointer-events: auto;
 }

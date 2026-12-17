@@ -8,9 +8,11 @@
   font-display: swap;
 }
 
+/* Blinkit header icons (! search, & back, r cart) — Grofers customiconfont */
 @font-face {
   font-family: "CustomFont";
-  src: url("/blinkit-parity/fonts/wasabicons.woff2") format("woff2");
+  src: url("/blinkit-parity/fonts/customiconfont.woff2") format("woff2"),
+    url("/blinkit-parity/fonts/customiconfont.woff") format("woff");
   font-style: normal;
   font-weight: normal;
   font-display: swap;
@@ -72,6 +74,65 @@
   content: "\e826";
 }
 
+/* Cart bill details (Blinkit wasabicons from real_blinkit/icon-*.css) */
+.icon-food-menu-fill,
+.icon-delivery,
+.icon-order-bag-fill,
+.icon-grocery-cart-fill,
+.icon-user-fill,
+.icon-info-line {
+  font-family: wasabicons, sans-serif !important;
+  font-style: normal;
+  font-weight: inherit;
+  line-height: 1;
+  speak: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-food-menu-fill::before,
+.icon-delivery::before,
+.icon-order-bag-fill::before,
+.icon-grocery-cart-fill::before,
+.icon-user-fill::before,
+.icon-info-line::before {
+  font-family: wasabicons, sans-serif;
+  font-style: normal;
+  font-weight: inherit;
+  display: inline-block;
+  width: 1em;
+  text-align: center;
+  text-decoration: inherit;
+  font-variant: normal;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-food-menu-fill::before {
+  content: "\e9bc";
+}
+
+.icon-delivery::before {
+  content: "\e801";
+}
+
+.icon-order-bag-fill::before {
+  content: "\e8b5";
+}
+
+.icon-grocery-cart-fill::before {
+  content: "\e9d4";
+}
+
+.icon-user-fill::before {
+  content: "\ec87";
+}
+
+.icon-info-line::before {
+  content: "\e805";
+}
+
 /* Add address + */
 .icon-plus {
   font-family: CustomFont, wasabicons, sans-serif !important;
@@ -85,6 +146,59 @@
 
 .icon-plus::before {
   content: "\e922";
+}
+
+/* Account privacy & order summary icons (Blinkit wasabicons) */
+.icon-trash,
+.icon-chevron-right,
+.icon-down-triangle-small,
+.icon-download,
+.icon-copy {
+  font-family: wasabicons, sans-serif !important;
+  font-style: normal;
+  font-weight: inherit;
+  line-height: 1;
+  speak: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-trash::before,
+.icon-chevron-right::before,
+.icon-down-triangle-small::before,
+.icon-download::before,
+.icon-copy::before {
+  font-family: wasabicons, sans-serif;
+  font-style: normal;
+  font-weight: inherit;
+  display: inline-block;
+  width: 1em;
+  text-align: center;
+  text-decoration: inherit;
+  font-variant: normal;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-trash::before {
+  content: "\e8ac";
+}
+
+.icon-chevron-right::before {
+  content: "\e92f";
+}
+
+.icon-down-triangle-small::before {
+  content: "\e874";
+}
+
+.icon-download::before {
+  content: "\e925";
+}
+
+.icon-copy::before {
+  content: "\e959";
 }
 
 .UserAddressesV2__AddIconContainer .icon-plus,

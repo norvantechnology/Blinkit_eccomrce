@@ -1,4 +1,5 @@
 const env = require('../../config/env');
+const storeContext = require('../../config/store-context');
 const prisma = require('../../config/database');
 const { AppError } = require('../../utils/errors');
 const { toNumber, stockFromInventory } = require('../../utils/productCard');
@@ -7,8 +8,9 @@ const cartRepository = require('../cart/cart.repository');
 const ordersRepository = require('./orders.repository');
 
 const requireStoreId = () => {
-  if (!env.defaultStoreId) throw new AppError('DEFAULT_STORE_ID is not configured', 500);
-  return env.defaultStoreId;
+  const id = storeContext.getStoreId() || env.defaultStoreId;
+  if (!id) throw new AppError('DEFAULT_STORE_ID is not configured', 500);
+  return id;
 };
 
 const nextOrderNumber = () => {
@@ -29,6 +31,8 @@ const formatOrder = (order) => {
     deliveryFee: toNumber(order.deliveryFee),
     platformFee: toNumber(order.platformFee),
     handlingFee: toNumber(order.handlingFee),
+    smallOrderFee: toNumber(order.smallOrderFee),
+    surgeCharge: toNumber(order.surgeCharge),
     taxAmount: toNumber(order.taxAmount),
     discountAmount: toNumber(order.discountAmount),
     walletAmountUsed: toNumber(order.walletAmountUsed),
@@ -88,20 +92,6 @@ const formatOrder = (order) => {
   };
 };
 
-const feesFromSettings = async (storeId) => {
-  const keys = ['delivery_fee', 'platform_fee', 'handling_fee', 'tax_percent', 'free_delivery_above', 'min_order_value'];
-  const rows = await prisma.storeSetting.findMany({ where: { storeId, key: { in: keys } } });
-  const map = Object.fromEntries(rows.map((r) => [r.key, Number(r.value) || 0]));
-  return {
-    deliveryFee: map.delivery_fee || 0,
-    platformFee: map.platform_fee || 0,
-    handlingFee: map.handling_fee || 0,
-    taxPercent: map.tax_percent || 0,
-    freeDeliveryAbove: map.free_delivery_above || 199,
-    minOrderValue: map.min_order_value || 0,
-  };
-};
-
 const findCoupon = async (storeId, code) => {
   if (!code) return null;
   const now = new Date();
@@ -138,19 +128,19 @@ const buildBillFromCart = async (userId, { couponCode, walletAmount = 0 } = {}) 
   if (!items.length) throw new AppError('Cart is empty', 400);
 
   const subtotal = formatMoney(items.reduce((s, i) => s + i.lineTotal, 0));
-  const fees = await feesFromSettings(storeId);
+  const fees = await cartService.feesFromSettings(storeId);
   if (fees.minOrderValue && subtotal < fees.minOrderValue) {
     throw new AppError(`Minimum order value is ₹${fees.minOrderValue}`, 400);
   }
 
   const coupon = await findCoupon(storeId, couponCode);
   const discountAmount = computeDiscount(coupon, subtotal);
-  const deliveryFee = subtotal - discountAmount >= fees.freeDeliveryAbove ? 0 : fees.deliveryFee;
-  const platformFee = fees.platformFee;
-  const handlingFee = fees.handlingFee;
-  const taxable = Math.max(0, subtotal - discountAmount);
-  const taxAmount = formatMoney((taxable * fees.taxPercent) / 100);
-  let total = formatMoney(taxable + deliveryFee + platformFee + handlingFee + taxAmount);
+  const computed = cartService.computeBillBreakdown(fees, {
+    subtotal,
+    discountAmount,
+    hasItems: true,
+  });
+  let total = computed.total;
 
   let walletApplied = formatMoney(walletAmount || 0);
   if (walletApplied > 0) {
@@ -167,10 +157,16 @@ const buildBillFromCart = async (userId, { couponCode, walletAmount = 0 } = {}) 
     bill: {
       itemCount: cart.summary?.itemCount || items.reduce((n, i) => n + i.quantity, 0),
       subtotal,
-      deliveryFee,
-      platformFee,
-      handlingFee,
-      taxAmount,
+      deliveryFee: computed.deliveryFee,
+      deliveryFeeBase: fees.deliveryFee,
+      platformFee: computed.platformFee,
+      handlingFee: computed.handlingFee,
+      smallOrderFee: computed.smallOrderFee,
+      smallCartAbove: fees.smallCartAbove,
+      surgeCharge: computed.surgeCharge,
+      surgeFreeAbove: fees.surgeAbove,
+      isHighDemandSurge: fees.surgeActive,
+      taxAmount: computed.taxAmount,
       discountAmount,
       walletAmountUsed: walletApplied,
       freeDeliveryAbove: fees.freeDeliveryAbove,
@@ -240,6 +236,8 @@ const placeOrder = async (userId, body) => {
         deliveryFee: bill.deliveryFee,
         platformFee: bill.platformFee,
         handlingFee: bill.handlingFee,
+        smallOrderFee: bill.smallOrderFee,
+        surgeCharge: bill.surgeCharge,
         taxAmount: bill.taxAmount,
         discountAmount: bill.discountAmount,
         walletAmountUsed: bill.walletAmountUsed,

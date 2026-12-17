@@ -94,12 +94,6 @@ function DeleteAccountFlow() {
     }
   };
 
-  useEffect(() => {
-    if (!otpOpen || otpCode.length !== 6) return;
-    void handleDelete(otpCode);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [otpCode, otpOpen]);
-
   if (!user) return null;
 
   if (reason) {
@@ -119,6 +113,7 @@ function DeleteAccountFlow() {
                   onChange={(digits) => {
                     setError('');
                     setOtpCode(digits);
+                    if (otpOpen && digits.length === 6) void handleDelete(digits);
                   }}
                   disabled={deleting}
                   error={Boolean(error)}
@@ -197,7 +192,7 @@ function DeleteAccountFlow() {
               <div className="bk-del-sheet__art">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/blinkit-parity/icons/account/delete-account-popup.png"
+                  src="https://tapi-grocery.s3.ap-south-1.amazonaws.com/blinkit-parity/icons/account/delete-account-popup.png"
                   alt=""
                   width={88}
                   height={88}

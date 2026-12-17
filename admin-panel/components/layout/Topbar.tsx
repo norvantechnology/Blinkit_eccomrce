@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { Menu, LogOut, ChevronDown, Bell } from 'lucide-react';
+import { Menu, LogOut, ChevronDown, Bell, Store } from 'lucide-react';
+import { storesService, type AdminStoreRow } from '@/services/stores.service';
 import { useAuthStore } from '@/store/authStore';
 import { useUIStore } from '@/store/uiStore';
 import { useRouter, usePathname } from 'next/navigation';
@@ -45,7 +46,32 @@ export default function Topbar() {
   const router = useRouter();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [stores, setStores] = useState<AdminStoreRow[]>([]);
+  const [activeStoreId, setActiveStoreId] = useState(() =>
+    typeof window !== 'undefined' ? window.localStorage.getItem('admin_active_store_id') || '' : '',
+  );
   const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    storesService
+      .list()
+      .then((rows) => {
+        setStores(rows);
+        if (!activeStoreId && rows[0]) {
+          setActiveStoreId(rows[0].id);
+          window.localStorage.setItem('admin_active_store_id', rows[0].id);
+        }
+      })
+      .catch(() => {});
+  }, [activeStoreId]);
+
+  const handleStoreChange = (nextId: string) => {
+    setActiveStoreId(nextId);
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('admin_active_store_id', nextId);
+      window.location.reload();
+    }
+  };
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
@@ -84,7 +110,24 @@ export default function Topbar() {
         </h1>
       </div>
 
-      <div className="flex shrink-0 items-center gap-1">
+      <div className="flex shrink-0 items-center gap-2">
+        {stores.length > 0 ? (
+          <label className="hidden items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs sm:flex">
+            <Store className="h-3.5 w-3.5 text-[#0c831f]" />
+            <select
+              aria-label="Active Dark Store"
+              value={activeStoreId}
+              onChange={(e) => handleStoreChange(e.target.value)}
+              className="max-w-[11rem] truncate bg-transparent text-xs font-medium text-[var(--foreground)] focus:outline-none"
+            >
+              {stores.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
         <button
           type="button"
           className="hidden h-9 w-9 items-center justify-center rounded-md text-[var(--muted)] transition hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)] sm:flex"

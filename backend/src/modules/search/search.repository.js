@@ -1,7 +1,7 @@
 const prisma = require('../../config/database');
 const { productListInclude } = require('../../utils/productCard');
 
-const searchProducts = async (storeId, q, skip, take) => {
+const searchProducts = async (storeId, q, skip, take, sort = 'relevance') => {
   const where = {
     storeId,
     deletedAt: null,
@@ -12,10 +12,22 @@ const searchProducts = async (storeId, q, skip, take) => {
       { category: { name: { contains: q, mode: 'insensitive' } } },
     ],
   };
+  let orderBy = { name: 'asc' };
+  if (sort === 'newest') orderBy = { createdAt: 'desc' };
   const [rows, total] = await Promise.all([
-    prisma.product.findMany({ where, include: productListInclude, orderBy: { name: 'asc' }, skip, take }),
+    prisma.product.findMany({ where, include: productListInclude, orderBy, skip, take }),
     prisma.product.count({ where }),
   ]);
+  if (sort === 'price_asc' || sort === 'price_desc' || sort === 'discount') {
+    rows.sort((a, b) => {
+      const va = a.variants[0];
+      const vb = b.variants[0];
+      if (!va || !vb) return 0;
+      if (sort === 'price_asc') return Number(va.sellingPrice) - Number(vb.sellingPrice);
+      if (sort === 'price_desc') return Number(vb.sellingPrice) - Number(va.sellingPrice);
+      return Number(vb.discountPercent) - Number(va.discountPercent);
+    });
+  }
   return { rows, total };
 };
 
@@ -61,4 +73,7 @@ const popular = async (storeId, take = 10) => {
   return products.map((p) => ({ query: p.name, count: 0 }));
 };
 
-module.exports = { searchProducts, suggest, recordHistory, recentForUser, popular };
+const clearRecentForUser = (userId) =>
+  prisma.searchHistory.deleteMany({ where: { userId } });
+
+module.exports = { searchProducts, suggest, recordHistory, recentForUser, clearRecentForUser, popular };

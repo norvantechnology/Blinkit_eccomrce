@@ -1,10 +1,12 @@
 const env = require('../../config/env');
+const storeContext = require('../../config/store-context');
 const { AppError } = require('../../utils/errors');
 const inventoryRepository = require('./inventory.repository');
 
 const requireStoreId = () => {
-  if (!env.defaultStoreId) throw new AppError('DEFAULT_STORE_ID is not configured', 500);
-  return env.defaultStoreId;
+  const id = storeContext.getStoreId() || env.defaultStoreId;
+  if (!id) throw new AppError('DEFAULT_STORE_ID is not configured', 500);
+  return id;
 };
 
 const format = (row) => ({
@@ -15,6 +17,9 @@ const format = (row) => ({
   lowStockThreshold: row.lowStockThreshold,
   product: row.variant?.product || null,
   sku: row.variant?.sku || null,
+  weightOrSize: row.variant?.weightOrSize || null,
+  mrp: row.variant?.mrp !== undefined ? Number(row.variant.mrp) : null,
+  sellingPrice: row.variant?.sellingPrice !== undefined ? Number(row.variant.sellingPrice) : null,
   updatedAt: row.updatedAt,
 });
 

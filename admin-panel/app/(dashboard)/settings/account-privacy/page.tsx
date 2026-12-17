@@ -14,7 +14,6 @@ export default function AccountPrivacyAdminPage() {
   const [error, setError] = useState('');
 
   const load = useCallback(async () => {
-    setLoading(true);
     setError('');
     try {
       const data = await storeSettingsService.getPrivacyPolicy();
@@ -28,8 +27,25 @@ export default function AccountPrivacyAdminPage() {
   }, []);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    let active = true;
+    storeSettingsService
+      .getPrivacyPolicy()
+      .then((data) => {
+        if (!active) return;
+        setError('');
+        setMarkdownEn(data.en.markdown);
+        setMarkdownHi(data.hi.markdown);
+      })
+      .catch(() => {
+        if (active) setError('Could not load privacy policy');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleSave = async () => {
     setSaving(true);

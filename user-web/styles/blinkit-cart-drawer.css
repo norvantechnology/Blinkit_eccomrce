@@ -1,0 +1,2156 @@
+/*
+ * Blinkit My Cart drawer — from real_blinkit/mycart.css
+ * .modal-overlay { background: rgba(0,0,0,0.7); z-index: 10001; }
+ * --colors-base-appbase: #F5F8FA
+ * @media max-width 1020px: .modal-overlay { background: #fff }
+ */
+
+.bk-cdraw {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  justify-content: flex-end;
+  font-family: 'Okra', Helvetica;
+  color: #1f1f1f;
+  overflow: hidden;
+}
+
+.bk-cdraw__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  /* mycart.css .modal-overlay */
+  background-color: rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+  animation: bk-cdraw-overlay-in 400ms ease;
+}
+
+@keyframes bk-cdraw-overlay-in {
+  from {
+    background-color: rgba(0, 0, 0, 0);
+  }
+
+  to {
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+}
+
+.bk-cdraw__panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, 100vw);
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: rgb(245, 247, 253);
+  box-shadow: rgba(0, 0, 0, 0.1) -4px 0px 4px 0px;
+  animation: bk-cdraw-in 220ms ease-out;
+}
+
+@keyframes bk-cdraw-in {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* mycart.css: mobile cart is full-bleed white (no dim overlay) */
+@media screen and (max-width: 1020px) {
+  .bk-cdraw__backdrop {
+    background: #ffffff;
+    animation: none;
+  }
+
+  .bk-cdraw__panel {
+    width: 100vw;
+    max-width: 100vw;
+    box-shadow: none;
+    background: rgb(245, 247, 253);
+  }
+}
+
+/* Blinkit cart header (.gLwZdl from mycartspace.css) */
+.bk-cdraw__head {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(385px, 100%);
+  height: 66.39px;
+  box-sizing: border-box;
+  padding: 18px 6px 18px 12px;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.bk-cdraw__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.bk-cdraw__back-ico {
+  font-family: CustomFont;
+  font-size: 21px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.15;
+  color: rgb(31, 31, 31);
+  cursor: pointer;
+  speak: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.bk-cdraw__title {
+  font-family: 'Okra', Helvetica;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: normal;
+  color: #1f1f1f;
+}
+
+/* Blinkit Share (.cKGmHu): plain by default, pill bg on hover/press */
+.bk-cdraw__share {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  padding: 6px 12px;
+  margin-right: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #0c831f;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bk-cdraw__share:hover,
+.bk-cdraw__share:focus-visible,
+.bk-cdraw__share:active {
+  background: #f2f2f2;
+  outline: none;
+}
+
+.bk-cdraw__share-ico {
+  font-family: CustomFont;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  color: #0c831f;
+  speak: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 1020px) {
+  .bk-cdraw__head {
+    width: 100%;
+    padding: 18px 6px 18px 12px;
+  }
+
+  .bk-cdraw__title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .bk-cdraw__share {
+    line-height: 18px;
+  }
+
+  .bk-cdraw__share-ico {
+    line-height: 18.4px;
+  }
+}
+
+.bk-cdraw__scroll {
+  flex: 1 0 auto;
+  overflow: visible;
+  /* Blinkit: 12px gutter around cards; bottom buffer clears fixed 93px footer */
+  padding: 12px 12px 103px;
+}
+
+.bk-cdraw__loading,
+.bk-cdraw__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56px 16px;
+  text-align: center;
+  color: #666;
+  background: #fff;
+  border-radius: 12px;
+  margin-top: 8px;
+}
+
+.bk-cdraw__empty img {
+  display: block;
+  margin: 0 auto;
+}
+
+.bk-cdraw__empty-ico {
+  font-family: CustomFont;
+  font-size: 64px;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  color: #1f1f1f;
+  speak: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.bk-cdraw__empty h2 {
+  margin: 12px 0 6px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #1f1f1f;
+}
+
+.bk-cdraw__empty p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.bk-cdraw__browse {
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #0c831f;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Top savings — real_blinkit/yourtotalsaving.css (.bHpANY) */
+.bk-cdraw__savings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 12px;
+  /* .bHpANY { background-color: rgb(219, 232, 255); padding: 10px; } */
+  padding: 10px;
+  border-radius: 15px;
+  background-color: rgb(219, 232, 255);
+  color: #256FEF;
+  font-family: 'Okra', Helvetica;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19.78px;
+}
+
+.bk-cdraw__savings strong {
+  font-family: 'Okra', Helvetica;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19.78px;
+  color: #256FEF;
+}
+
+/*
+ * Bill-details "Your total savings" — from real_blinkit/yourtotalsaving.css
+ * .cWYAbR {
+ *   background-image: url(...svg);
+ *   background-position: center top;
+ *   background-size: 330px auto;
+ *   background-repeat: repeat-x;
+ *   height: 100%;
+ *   width: 100%;
+ * }
+ */
+/*
+ * Bill "Your total savings" — real_blinkit/zigzag.css (.cWYAbR) exact:
+ *   background-image: url(...svg);
+ *   background-position: center top;
+ *   background-size: 330px auto;
+ *   background-repeat: repeat-x;
+ *   height: 100%;
+ *   width: 100%;
+ */
+.bk-cdraw__savings--bill {
+  position: relative;
+  /* Pull flush to bill bottom corners when savings strip is present */
+  margin: 6px -12px -12px;
+  padding: 0;
+  border-radius: 0 0 15px 15px;
+  background: transparent;
+  color: #256fef;
+  overflow: hidden;
+  display: block;
+}
+
+.bk-cdraw__savings-zig {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  /* tile = 14×24px — wider, shallower Blinkit waves; seamless repeat-x */
+  background-image: url('/blinkit-parity/icons/savings-zigzag.svg?v=w24a22');
+  background-position: left top;
+  background-size: 336px 8px;
+  background-repeat: repeat-x;
+}
+
+.bk-cdraw__savings--bill .bk-cdraw__savings-body {
+  position: relative;
+  z-index: 1;
+  margin-top: -1px;
+  background: #DBE8FF;
+  padding: 7px 10px 10px;
+}
+
+.bk-cdraw__savings--bill .bk-cdraw__savings-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-family: 'Okra', Helvetica;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19.78px;
+  color: #256FEF;
+}
+
+.bk-cdraw__savings--bill .bk-cdraw__savings-row strong {
+  font-family: 'Okra', Helvetica;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19.78px;
+  color: #256FEF;
+}
+
+.bk-cdraw__savings-nudge {
+  margin: 4px 0 0;
+  font-family: 'Okra', Helvetica;
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #256FEF;
+}
+
+.bk-cdraw__savings-nudge strong {
+  font-weight: 700;
+  color: #256FEF;
+}
+
+.bk-cdraw__savings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 16px 14px;
+  background: #dbe8ff;
+  font-family: 'Okra', Helvetica;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.52;
+  color: #256FEF;
+}
+
+.bk-cdraw__shipment {
+  margin-top: 0;
+  margin-bottom: 22px;
+  padding: 0 12px 0;
+  border-radius: 15px;
+  background: rgb(255, 255, 255);
+}
+
+/* Delivery row — real_blinkit/deliverysct.css (.gCJJvF) */
+.bk-cdraw__ship-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: min(361px, 100%);
+  height: 72px;
+  box-sizing: border-box;
+  padding: 12px 0;
+  margin-bottom: 1px;
+}
+
+.bk-cdraw__ship-head.is-extended {
+  align-items: flex-start;
+}
+
+.bk-cdraw__ship-head>div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 40px;
+}
+
+/* Blinkit cart timer image wrapper + .cIvmvB from timer.css */
+.bk-cdraw__timer {
+  display: inline-flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f8f8f8;
+  margin-top: 0;
+}
+
+.bk-cdraw__timer.is-extended {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  margin-top: 0;
+}
+
+.bk-cdraw__timer-img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  transform: none;
+  opacity: 1;
+  will-change: transform, opacity;
+  border-radius: inherit;
+  filter: unset;
+  transition: opacity 0.25s, transform 0.25s;
+  display: block;
+}
+
+.bk-cdraw__ship-title {
+  margin: 0;
+  padding: 0 0 4px;
+  font-family: Okra-Bold, 'Okra';
+  font-size: 15px;
+  font-weight: 700;
+  color: #000000;
+  line-height: 20px;
+}
+
+.bk-cdraw__ship-eta {
+  margin: 0;
+  padding: 0;
+  font-family: Okra-Regular, 'Okra';
+  font-size: 12px;
+  font-weight: 400;
+  color: #666666;
+  line-height: 16px;
+}
+
+.bk-cdraw__lines {
+  display: flex;
+  flex-direction: column;
+}
+
+.bk-cdraw__line {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  margin-bottom: 1px;
+  border-top: 0;
+}
+
+.bk-cdraw__line:last-child {
+  padding-bottom: 12px;
+  margin-bottom: 0;
+}
+
+.bk-cdraw__thumb-wrap {
+  box-sizing: border-box;
+  width: 74px;
+  height: 74px;
+  margin-top: 0;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid rgb(242, 242, 242);
+  overflow: hidden;
+  background: #fff;
+}
+
+.bk-cdraw__thumb {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+  display: block;
+}
+
+.bk-cdraw__line-body {
+  flex: 1 1 0%;
+  min-width: 0;
+  margin-top: -3px;
+}
+
+.bk-cdraw__name {
+  margin: 0;
+  max-width: 121px;
+  font-size: 12px;
+  font-weight: 400;
+  color: rgb(28, 28, 28);
+  line-height: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bk-cdraw__meta {
+  margin: 0;
+  height: 24px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: rgb(105, 105, 105);
+}
+
+.bk-cdraw__price-row {
+  display: flex;
+  align-items: center;
+  height: 16px;
+  gap: 0;
+  margin-top: 0;
+}
+
+.bk-cdraw__price {
+  font-family: Okra-Bold, 'Okra';
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #1F1F1F;
+}
+
+.bk-cdraw__mrp {
+  margin: 0 0 0 8px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: rgb(102, 102, 102);
+  text-decoration: line-through;
+}
+
+.bk-cdraw__stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  flex-shrink: 0;
+  margin-top: 20.5px;
+  box-sizing: content-box;
+  width: 66px;
+  height: 31px;
+  min-width: 66px;
+  border: 1px solid rgb(49, 134, 22);
+  border-radius: 6px;
+  background: rgb(49, 134, 22);
+  color: #FFFFFF;
+  font-family: 'Okra';
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 14.95px;
+  overflow: hidden;
+}
+
+.bk-cdraw__stepper button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: content-box;
+  width: 21px;
+  height: 31px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #FFFFFF;
+  font-family: CustomFont;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 14.95px;
+  cursor: pointer;
+}
+
+.bk-cdraw__stepper-ico {
+  display: block;
+  width: 13px;
+  height: 14.94px;
+  font-family: CustomFont;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 14.95px;
+  text-align: center;
+}
+
+.bk-cdraw__stepper button:first-child .bk-cdraw__stepper-ico {
+  margin: 0 0 0 8px;
+}
+
+.bk-cdraw__stepper button:last-child .bk-cdraw__stepper-ico {
+  margin: 0 8px 0 0;
+}
+
+.bk-cdraw__stepper > span {
+  flex: 1;
+  text-align: center;
+  font-family: 'Okra';
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 14.95px;
+}
+
+/* Blinkit bill card — same 12px inset under Grand total as under Bill details */
+.bk-cdraw__addons {
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 15px;
+  background: #ffffff;
+}
+
+.bk-cdraw__addons h2 {
+  margin: 0 0 10px;
+  font-family: 'Okra', Helvetica;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1f1f1f;
+  line-height: 18px;
+}
+
+.bk-cdraw__addons-rail {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.bk-cdraw__addon {
+  flex: 0 0 104px;
+  width: 104px;
+  border: 1px solid #efefef;
+  border-radius: 10px;
+  padding: 6px;
+  background: #ffffff;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.bk-cdraw__addon-img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 68px;
+  margin-bottom: 6px;
+}
+
+.bk-cdraw__addon-img img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.bk-cdraw__addon-name {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  color: #1f1f1f;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 28px;
+}
+
+.bk-cdraw__addon-size {
+  font-size: 10px;
+  color: #666666;
+  margin: 2px 0 6px;
+}
+
+.bk-cdraw__addon-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.bk-cdraw__addon-price {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+.bk-cdraw__addon-add {
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid #318616;
+  border-radius: 6px;
+  background: #f7fff9;
+  color: #318616;
+  font-family: 'Okra', Helvetica;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bk-cdraw__bill {
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 15px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.bk-cdraw__bill h2 {
+  margin: 0 0 8px;
+  font-family: 'Okra', Helvetica;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: normal;
+  color: #1f1f1f;
+}
+
+/* BillCard__BillItemLeftHeaderTextContent: 12px Okra, Helvetica, #363636, 13.8px (1.15) height */
+.bk-cdraw__bill-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 8px;
+  font-family: 'Okra', Helvetica;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: normal;
+  color: #363636;
+}
+
+.bk-cdraw__bill-label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+  font-family: 'Okra', Helvetica;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: normal;
+  color: #363636;
+}
+
+.bk-cdraw__bill-row:not(.is-total) .bk-cdraw__bill-label {
+  transform: translate(0.5px, -1px);
+}
+
+.bk-cdraw__bill-row.is-total .bk-cdraw__bill-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgb(28, 28, 28);
+}
+
+.bk-cdraw__bill-ico {
+  display: inline-flex;
+  width: 12px;
+  height: 13.8px;
+  align-items: center;
+  justify-content: center;
+  color: #363636;
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 13.8px;
+  transform: translateY(1px);
+}
+
+.bk-cdraw__bill-ico svg {
+  width: 12px;
+  height: 13.8px;
+}
+
+.bk-cdraw__sub-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f0f1f3;
+  color: #363636;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.bk-cdraw__sub-toggle:hover {
+  background: #e5e7eb;
+}
+
+.bk-cdraw__sub-toggle.is-open svg {
+  transform: rotate(180deg);
+}
+
+.bk-cdraw__bill-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0 4px 17px;
+}
+
+.bk-cdraw__bill-sub-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  font-family: 'Okra', Helvetica;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: normal;
+  color: #666666;
+}
+
+.bk-cdraw__saved-pill {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 2px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: #EDF4FF;
+  color: #256FEF;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.bk-cdraw__saved-inline {
+  color: #256fef;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bk-cdraw__bill-vals,
+.bk-cdraw__bill-row:not(.is-total)>span:last-child {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+  font-family: 'Okra', Helvetica;
+  font-size: 13px;
+  font-weight: 500;
+  color: #363636;
+}
+
+.bk-cdraw__strike {
+  color: #696969;
+  font-weight: 500;
+  text-decoration: line-through;
+}
+
+.bk-cdraw__val-blue {
+  color: #256fef;
+  font-weight: 500;
+}
+
+.bk-cdraw__val-green {
+  color: #0c831f;
+  font-weight: 700;
+}
+
+.bk-cdraw__info {
+  display: inline-flex;
+  width: 12px;
+  height: 13.8px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: inherit;
+  line-height: 13.8px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.bk-cdraw__info svg {
+  width: 12px;
+  height: 13.8px;
+}
+
+.bk-cdraw__bill-row.is-total {
+  color: rgb(28, 28, 28);
+  border-top: 0px;
+  margin-top: 1px;
+  padding-top: 2px;
+  padding-bottom: 0px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.bk-cdraw__bill-row.is-total span:last-child {
+  font-family: 'Okra', Helvetica;
+  font-size: 15px;
+  font-weight: 700;
+  color: rgb(28, 28, 28);
+}
+
+/* Feeding India — Blinkit white card */
+.bk-cdraw__donate {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.bk-cdraw__donate-ico {
+  width: 46px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.bk-cdraw__donate-ico img {
+  width: 46px;
+  height: 40px;
+  object-fit: cover;
+  display: block;
+}
+
+.bk-cdraw__donate-copy {
+  min-width: 0;
+}
+
+.bk-cdraw__donate-copy strong {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: 'Okra', Helvetica;
+  font-size: 15px;
+  font-weight: 700;
+  color: #363636;
+  line-height: 1.2;
+}
+
+.bk-cdraw__donate-sub {
+  margin: 4px 0 0;
+  width: 247.38px;
+  max-width: 100%;
+  height: 27.59px;
+  font-family: 'Okra', Helvetica;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #828282;
+}
+
+.bk-cdraw__donate-sub>span {
+  display: inline-block;
+  width: 241.13px;
+  max-width: 100%;
+  height: 29.8px;
+  font-family: 'Okra', Helvetica;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 14.9px;
+  color: #828282;
+  overflow: hidden;
+}
+
+.bk-cdraw__donate-more {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #666;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bk-cdraw__donate-check {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #1f1f1f;
+  cursor: pointer;
+  user-select: none;
+}
+
+.bk-cdraw__donate-check input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid #0c831f;
+  border-radius: 3px;
+  background: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: grid;
+  place-content: center;
+}
+
+.bk-cdraw__donate-check input:checked {
+  background: #0c831f;
+  border-color: #0c831f;
+}
+
+.bk-cdraw__donate-check input:checked::after {
+  content: "";
+  width: 4px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-bottom: 2px;
+}
+
+/* Blinkit tip card (AddTipComponents__AddTipWrapper: 376x142.14, padding 12px) */
+.bk-cdraw__tip {
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.bk-cdraw__tip-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.bk-cdraw__tip-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.bk-cdraw__tip h2 {
+  margin: 0 0 8px;
+  font-family: 'Okra', Helvetica;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: normal;
+  color: #363636;
+}
+
+.bk-cdraw__tip-sub {
+  margin: 0;
+  font-family: 'Okra', Helvetica;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: #828282;
+  transform: translateY(4px);
+}
+
+.bk-cdraw__tip-selected {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+
+.bk-cdraw__tip-amt {
+  font-family: 'Okra', Helvetica;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #363636;
+  white-space: nowrap;
+}
+
+.bk-cdraw__tip-clear {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  font-family: 'Okra', Helvetica;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #0c831f;
+  cursor: pointer;
+}
+
+.bk-cdraw__tip-clear:hover {
+  text-decoration: underline;
+}
+
+.bk-cdraw__tip-row {
+  display: grid;
+  grid-template-columns: 74px 74px 74px 98.28px;
+  gap: 6px;
+  width: 100%;
+}
+
+.bk-cdraw__tip-chip {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 47px;
+  min-width: 0;
+  padding: 0 4px;
+  border-radius: 10px;
+  border: 1px solid #e8e8e8;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  font-family: 'Okra', Helvetica;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  color: #363636;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.bk-cdraw__tip-chip:hover {
+  border-color: #d4d4d4;
+}
+
+.bk-cdraw__tip-ico {
+  width: 19.19px;
+  height: 19.08px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.bk-cdraw__tip-chip.is-active {
+  border-color: #0c831f;
+  background: #eff8ef;
+  color: #363636;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+@media (max-width: 1020px) {
+  .bk-cdraw__tip-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .bk-cdraw__tip-chip {
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid rgb(235, 235, 235);
+    color: rgb(102, 102, 102);
+    line-height: 14.95px;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .bk-cdraw__tip-row {
+    grid-template-columns: 1fr 1fr 1fr 1.32fr;
+    gap: 6px;
+  }
+
+  .bk-cdraw__tip-chip {
+    height: 40px;
+    padding: 0 5px;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .bk-cdraw__tip-ico {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+.bk-cdraw__tip-custom-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.bk-cdraw__tip-custom-row input {
+  flex: 1;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bk-cdraw__tip-custom-row button {
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #0c831f;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Blinkit cart: Cancellation Policy card (below tip) */
+.bk-cdraw__policy {
+  margin-bottom: 0;
+  padding: 0 12px 12px;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.bk-cdraw__policy h2 {
+  margin: 0;
+  padding: 12px 0 4px;
+  font-family: 'Okra', Helvetica;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: normal;
+  color: rgb(0, 0, 0);
+}
+
+.bk-cdraw__policy p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: rgb(130, 130, 130);
+}
+
+.bk-cdraw__foot {
+  /* Blinkit CheckoutStrip__Container (.cUZPCz): same left start (408px from right), +1.5% (~6px) wider on right */
+  position: fixed;
+  bottom: 0;
+  right: 9px;
+  width: min(399px, calc(100vw - 9px));
+  box-sizing: border-box;
+  z-index: 6;
+  margin-top: 0;
+  padding: 12px 16px calc(24px + env(safe-area-inset-bottom));
+  background-color: rgb(255, 255, 255);
+  border-radius: 15px;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+  flex-shrink: 0;
+}
+
+.bk-cdraw__proceed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100.05%;
+  min-height: 57px;
+  height: 57px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  /* CheckoutStrip__StripContainer: 368x57, #0C831F */
+  background: #0c831f;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.bk-cdraw__proceed-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: 'Okra';
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: normal;
+  color: #ffffff;
+}
+
+.bk-cdraw__proceed-total small {
+  margin: 2px 0 0;
+  font-family: 'Okra';
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 15px;
+  letter-spacing: normal;
+  color: #ffffff;
+  opacity: 0.8;
+}
+
+.bk-cdraw__proceed-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  font-family: 'Okra';
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: normal;
+  color: #ffffff;
+}
+
+.bk-cdraw__proceed-cta svg {
+  width: 16px;
+  height: 22.39px;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1021px) {
+  .bk-cdraw__panel {
+    width: 400px;
+  }
+}
+
+@media (max-width: 1020px) {
+  .bk-cdraw__foot {
+    right: 0;
+    width: 100vw;
+  }
+}
+
+/* Feeding India "Daily Feeding Program" modal (Blinkit parity) */
+.bk-cdraw__fmodal {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: 'Okra', Helvetica;
+}
+
+.bk-cdraw__fmodal-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+}
+
+.bk-cdraw__fmodal-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(675px, 100%);
+  animation: bk-cdraw-fmodal-in 180ms ease-out;
+}
+
+@keyframes bk-cdraw-fmodal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.bk-cdraw__fmodal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #1f1f1f;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+.bk-cdraw__fmodal-close:hover {
+  background: #333;
+}
+
+.bk-cdraw__fmodal-card {
+  width: 100%;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.24);
+  overflow: hidden;
+  text-align: center;
+}
+
+.bk-cdraw__fmodal-body {
+  padding: 22px 28px 20px;
+}
+
+.bk-cdraw__fmodal-body h3 {
+  margin: 0 0 12px;
+  font-family: 'Okra', Helvetica;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: normal;
+  color: #1f1f1f;
+}
+
+.bk-cdraw__fmodal-body p {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #666;
+  word-break: break-word;
+}
+
+.bk-cdraw__fmodal-body a {
+  color: #666;
+  text-decoration: none;
+}
+
+.bk-cdraw__fmodal-body a:hover {
+  text-decoration: underline;
+}
+
+.bk-cdraw__fmodal-ok {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-top: 1px solid #eeeeee;
+  background: #fff;
+  font-family: 'Okra', Helvetica;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0c831f;
+  cursor: pointer;
+}
+
+.bk-cdraw__fmodal-ok:hover {
+  background: #f7fff9;
+}
+
+.bk-cdraw__fmodal-wrap--compact {
+  width: min(370px, 100%);
+}
+
+.bk-cdraw__fmodal-card--left {
+  text-align: left;
+}
+
+.bk-cdraw__fmodal-body--compact {
+  padding: 20px 20px 18px;
+}
+
+.bk-cdraw__fmodal-body--compact h3 {
+  margin-bottom: 10px;
+}
+
+.bk-cdraw__fmodal-tiers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bk-cdraw__fmodal-tiers p.is-current {
+  color: #363636;
+}
+
+.bk-cdraw__fmodal-tiers p.is-muted {
+  color: #828282;
+}
+
+@media screen and (max-width: 640px) {
+  .bk-cdraw__fmodal-body {
+    padding: 18px 18px 16px;
+  }
+}
+
+/* Blinkit CartAddressCheckout bar + Select delivery address view */
+.bk-cdraw__scroll.has-address-bar {
+  padding-bottom: 162px;
+}
+
+.bk-cdraw__foot.has-address-bar {
+  right: 8px;
+  width: min(400px, calc(100vw - 8px));
+  padding: 1px 0 0;
+  background-color: rgb(242, 242, 242);
+  box-shadow: rgba(0, 0, 0, 0.07) 0px 0px 10px 0px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.bk-cdraw__foot.has-address-bar .bk-cdraw__foot-cta {
+  height: 93px;
+  box-sizing: border-box;
+  padding: 12px 16px calc(24px + env(safe-area-inset-bottom));
+  background-color: rgb(255, 255, 255);
+}
+
+@media (max-width: 1020px) {
+  .bk-cdraw__foot.has-address-bar {
+    right: 0;
+    left: 0;
+    width: 100vw;
+    border-radius: 15px 15px 0 0;
+  }
+
+  .bk-cdraw__foot.has-address-bar .bk-cdraw__proceed {
+    width: 100%;
+  }
+}
+
+.bk-cdraw__addr-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 60px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgb(232, 232, 232);
+  background-color: rgb(255, 255, 255);
+  box-sizing: border-box;
+}
+
+.bk-cdraw__addr-ico-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 27.59px;
+  margin-right: 16px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.bk-cdraw__addr-ico {
+  font-family: CustomFont;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 27.6px;
+  color: rgb(102, 102, 102);
+  width: 24px;
+  text-align: center;
+}
+
+.bk-cdraw__addr-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.bk-cdraw__addr-title {
+  margin: 0;
+  font-family: 'Okra', Helvetica;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 17px;
+  color: rgb(0, 0, 0);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bk-cdraw__addr-sub {
+  margin: 2px 0 0;
+  font-family: 'Okra', Helvetica;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 15px;
+  color: rgb(102, 102, 102);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bk-cdraw__addr-change {
+  margin-left: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: 'Okra', Helvetica;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: rgb(12, 131, 31);
+  flex-shrink: 0;
+  transform: translate(1px, -8px);
+}
+
+.bk-cdraw__proceed-ico {
+  font-family: CustomFont;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22.4px;
+  color: rgb(255, 255, 255);
+  width: 16px;
+  height: 22.39px;
+}
+
+/* Blinkit CartAddress__LoaderContainer / Cart__BlockingLoaderContainer shimmer */
+.bk-cdraw__skel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.bk-cdraw__skel-card {
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bk-cdraw__skel-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bk-cdraw__skel-box,
+.bk-cdraw__skel-line {
+  background: linear-gradient(90deg, #f2f3f5 25%, #e8eaee 50%, #f2f3f5 75%);
+  background-size: 200% 100%;
+  animation: bkCdrawShimmer 1.2s ease-in-out infinite;
+}
+
+.bk-cdraw__skel-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.bk-cdraw__skel-thumb {
+  width: 74px;
+  height: 74px;
+  border-radius: 8px;
+}
+
+.bk-cdraw__skel-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bk-cdraw__skel-line {
+  height: 14px;
+  border-radius: 6px;
+}
+
+@keyframes bkCdrawShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+.bk-cdraw__addr-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+}
+
+.bk-cdraw__addr-close {
+  display: none;
+}
+
+.bk-cdraw__addr-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: rgb(244, 246, 251);
+}
+
+@media (min-width: 1021px) {
+  .bk-cdraw__panel:has(.bk-cdraw__addr-overlay) {
+    overflow: hidden;
+  }
+
+  .bk-cdraw__panel:has(.bk-cdraw__addr-overlay) .bk-cdraw__foot {
+    display: none;
+  }
+}
+
+@media (max-width: 1020px) {
+  .bk-cdraw__addr-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .bk-cdraw__addr-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 14px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(28, 28, 28);
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .bk-cdraw__addr-view {
+    width: 100%;
+    height: 75vh;
+    max-height: 75vh;
+    border-radius: 16px 16px 0 0;
+    overflow: hidden;
+  }
+
+  .bk-cdraw__addr-overlay .bk-cdraw__addr-back {
+    display: none;
+  }
+
+  .bk-cdraw__addr-overlay .bk-cdraw__addr-nav {
+    height: 48px;
+    padding: 0 16px;
+  }
+}
+
+.bk-cdraw__addr-nav {
+  height: 50px;
+  background-color: rgb(255, 255, 255);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.bk-cdraw__addr-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.bk-cdraw__addr-back::after {
+  content: "\e804";
+  font-family: wasabicons, sans-serif;
+  font-size: 18px;
+  color: rgb(0, 0, 0);
+  line-height: 1;
+}
+
+.bk-cdraw__addr-nav-title {
+  font-family: 'Okra', Helvetica;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  color: rgb(31, 31, 31);
+}
+
+.bk-cdraw__addr-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  box-sizing: border-box;
+  background-color: rgb(244, 246, 251);
+}
+
+.bk-cdraw__addr-add {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  margin: 0 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background-color: rgb(255, 255, 255);
+  font-family: 'Okra', Helvetica;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 17.25px;
+  color: rgb(12, 131, 31);
+  cursor: pointer;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.bk-cdraw__addr-add-ico {
+  width: 20px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bk-cdraw__addr-add-ico::after {
+  content: "\e922";
+  font-family: wasabicons, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 23px;
+  color: rgb(12, 131, 31);
+}
+
+.bk-cdraw__addr-heading {
+  margin: 16px 0 0;
+  font-family: 'Okra', Helvetica;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 14.95px;
+  color: rgb(102, 102, 102);
+}
+
+.bk-cdraw__addr-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.bk-cdraw__addr-item {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0 0;
+  border: 0;
+  border-radius: 12px;
+  background-color: rgb(255, 255, 255);
+  cursor: pointer;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.bk-cdraw__addr-item-ico {
+  width: 39px;
+  height: 41.8px;
+  flex-shrink: 0;
+}
+
+.bk-cdraw__addr-item-ico img {
+  width: 39px;
+  height: 39px;
+  display: block;
+}
+
+.bk-cdraw__addr-item-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.bk-cdraw__addr-item-label {
+  margin: 0 0 2px;
+  font-family: 'Okra', Helvetica;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 17.25px;
+  color: rgb(28, 28, 28);
+  text-transform: capitalize;
+}
+
+.bk-cdraw__addr-item-text {
+  font-family: 'Okra', Helvetica;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 13.8px;
+  color: rgb(130, 130, 130);
+  word-break: break-word;
+}
+
+.bk-cdraw__addr-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: content-box;
+  width: 20px;
+  height: 20px;
+  margin: 10px 0 0;
+  padding: 0;
+  border: 1px solid rgb(214, 214, 214);
+  border-radius: 50%;
+  background: transparent;
+  color: rgb(12, 131, 31);
+  cursor: pointer;
+}
+
+.bk-cdraw__addr-edit::after {
+  content: "\e98f";
+  font-family: wasabicons, sans-serif;
+  font-size: 10px;
+  line-height: 20px;
+  color: rgb(12, 131, 31);
+}
+
+/* Out-of-stock banner & Review view (Blinkit OOSItems + OutOfStock) */
+.bk-cdraw__oos-banner-wrap {
+  margin: 0 0 12px;
+  border-radius: 15px;
+  background-color: rgb(255, 255, 255);
+  overflow: hidden;
+}
+
+.bk-cdraw__oos-banner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 20px 16px;
+  background-color: rgb(255, 223, 223);
+  box-sizing: border-box;
+}
+
+.bk-cdraw__oos-banner-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.bk-cdraw__oos-banner-title {
+  margin: 0;
+  font-family: "Okra-Bold", Okra, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: rgb(231, 56, 56);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bk-cdraw__oos-banner-sub {
+  margin: 4px 0 0;
+  font-family: Okra, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: rgb(102, 102, 102);
+}
+
+.bk-cdraw__oos-review-btn {
+  margin-left: 16px;
+  padding: 10px 26px;
+  border: 0;
+  border-radius: 10px;
+  background-color: rgb(12, 131, 31);
+  font-family: "Okra-Bold", Okra, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: rgb(255, 255, 255);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.bk-cdraw__oos-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: rgb(255, 255, 255);
+}
+
+.bk-cdraw__oos-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 16px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: rgba(0, 0, 0, 0.08) 0px 2px 4px 0px;
+  flex-shrink: 0;
+}
+
+.bk-cdraw__oos-back {
+  padding: 0;
+  margin: 0 10px 0 0;
+  border: 0;
+  background: transparent;
+  font-family: CustomFont;
+  font-size: 26px;
+  line-height: 29.9px;
+  color: rgb(0, 0, 0);
+  cursor: pointer;
+}
+
+.bk-cdraw__oos-nav-title {
+  font-family: "Okra-Bold", Okra, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: rgb(0, 0, 0);
+}
+
+.bk-cdraw__oos-info {
+  padding: 20px 24px;
+  border-bottom: 1px solid rgb(238, 238, 238);
+  background-color: rgb(252, 252, 252);
+}
+
+.bk-cdraw__oos-info p {
+  margin: 0;
+  font-family: Okra, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: rgb(102, 102, 102);
+}
+
+.bk-cdraw__oos-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.bk-cdraw__oos-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  min-height: 118px;
+  border-bottom: 1px solid rgb(238, 238, 238);
+  background-color: rgb(255, 255, 255);
+}
+
+.bk-cdraw__oos-img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
+.bk-cdraw__oos-details {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 16px 16px 12px;
+}
+
+.bk-cdraw__oos-name {
+  font-family: "Okra-Medium", Okra, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: rgb(0, 0, 0);
+}
+
+.bk-cdraw__oos-price {
+  padding-top: 4px;
+  font-family: "Okra-Bold", Okra, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  color: rgb(0, 0, 0);
+}
+
+.bk-cdraw__oos-meta {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 16px;
+}
+
+.bk-cdraw__oos-unit {
+  font-family: "Okra-Medium", Okra, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: rgb(153, 153, 153);
+}
+
+.bk-cdraw__oos-status {
+  font-family: "Okra-Medium", Okra, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: rgb(235, 92, 92);
+}
+
+.bk-cdraw__oos-btn {
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-radius: 0;
+  background-color: rgb(12, 131, 31);
+  font-family: "Okra-Medium", Okra, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+  color: rgb(255, 255, 255);
+  text-align: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}

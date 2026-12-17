@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { BrandLogo } from '@/components/layout/BrandLogo';
 import { addressesService, type Address } from '@/services/addresses.service';
 import { checkoutService, type CheckoutSummary } from '@/services/checkout.service';
 import { ordersService, type PaymentMethod } from '@/services/orders.service';
@@ -12,24 +13,26 @@ import { useAuthStore } from '@/store/authStore';
 import { useCartStore } from '@/store/cartStore';
 import { useUiStore } from '@/store/uiStore';
 import { getApiErrorMessage } from '@/lib/auth';
-import {
-  PAYMENT_METHODS,
-  billRows,
-  formatMoney,
-} from '@/lib/checkout';
 import '@/styles/blinkit-checkout.css';
 
-const ADDR_ICON = {
-  home: 'https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,metadata=none,w=90/layout-engine/v2/2025-02/address_home_icon_v5/address_home_icon_v5_light.png',
-  work: 'https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,metadata=none,w=90/layout-engine/v2/2025-02/address_work_icon_v5/address_work_icon_v5_light.png',
-  other: '/blinkit-parity/icons/account/address.svg',
-} as const;
+type AccordionKey = 'wallets' | 'card' | 'netbanking' | 'upi' | 'upi_new' | 'cod' | 'paylater';
 
-function addrIcon(label: Address['label']) {
-  if (label === 'home') return ADDR_ICON.home;
-  if (label === 'work') return ADDR_ICON.work;
-  return ADDR_ICON.other;
-}
+const CHECKOUT_ADDRESS_KEY = 'bk_checkout_address';
+
+const ACCORDION_ITEMS: Array<{
+  key: AccordionKey;
+  label: string;
+  method: PaymentMethod;
+  mobileOnly?: boolean;
+}> = [
+  { key: 'wallets', label: 'Wallets', method: 'wallet' },
+  { key: 'card', label: 'Add credit or debit cards', method: 'card' },
+  { key: 'netbanking', label: 'Netbanking', method: 'netbanking' },
+  { key: 'upi', label: 'UPI', method: 'upi' },
+  { key: 'upi_new', label: 'Add new UPI ID', method: 'upi', mobileOnly: true },
+  { key: 'cod', label: 'Cash', method: 'cod' },
+  { key: 'paylater', label: 'Pay Later', method: 'wallet' },
+];
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -43,29 +46,38 @@ export default function CheckoutPage() {
 
   const [addresses, setAddresses] = useState<Address[]>([]);
   const [addressId, setAddressId] = useState<string>('');
-  const [pickingAddress, setPickingAddress] = useState(false);
-  const [instructions, setInstructions] = useState('');
+  const [openSection, setOpenSection] = useState<AccordionKey | null>(null);
+  const [selectedKey, setSelectedKey] = useState<AccordionKey | null>(null);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('cod');
-  const [couponInput, setCouponInput] = useState('');
-  const [couponCode, setCouponCode] = useState<string | undefined>();
+  const [upiId, setUpiId] = useState('shopper@upi');
+  const [cardNumber, setCardNumber] = useState('');
+  const [bankName, setBankName] = useState('HDFC Bank');
   const [walletBalance, setWalletBalance] = useState(0);
   const [useWallet, setUseWallet] = useState(false);
   const [summary, setSummary] = useState<CheckoutSummary | null>(null);
-  const [loadingSummary, setLoadingSummary] = useState(false);
+  const [showAllItems, setShowAllItems] = useState(false);
   const [placing, setPlacing] = useState(false);
   const [error, setError] = useState('');
   const [bootLoading, setBootLoading] = useState(true);
+  const [paymentReady, setPaymentReady] = useState(false);
+
+  useEffect(() => {
+    if (bootLoading) return;
+    const id = window.setTimeout(() => setPaymentReady(true), 450);
+    return () => window.clearTimeout(id);
+  }, [bootLoading]);
 
   useEffect(() => {
     if (!hydrated) return;
     if (!user) {
-      setLoginOpen(true);
-      setBootLoading(false);
-      return;
+      const id = window.setTimeout(() => {
+        setLoginOpen(true);
+        setBootLoading(false);
+      }, 0);
+      return () => window.clearTimeout(id);
     }
     let cancelled = false;
     void (async () => {
-      setBootLoading(true);
       try {
         await fetchCart();
         const [addrs, wallet] = await Promise.all([
@@ -74,7 +86,22 @@ export default function CheckoutPage() {
         ]);
         if (cancelled) return;
         setAddresses(addrs);
-        const preferred = addrs.find((a) => a.isDefault) || addrs[0];
+
+        let savedId = '';
+        if (typeof window !== 'undefined') {
+          try {
+            const raw = window.localStorage.getItem(CHECKOUT_ADDRESS_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw) as Partial<Address>;
+              if (parsed?.id && addrs.some((a) => a.id === parsed.id)) {
+                savedId = parsed.id;
+              }
+            }
+          } catch {
+            /* ignore */
+          }
+        }
+        const preferred = (savedId ? addrs.find((a) => a.id === savedId) : null) || addrs.find((a) => a.isDefault) || addrs[0];
         if (preferred) setAddressId(preferred.id);
         setWalletBalance(wallet.balance);
       } finally {
@@ -97,66 +124,54 @@ export default function CheckoutPage() {
     if (!cart?.items.length) return;
 
     let cancelled = false;
-    const run = async () => {
-      setLoadingSummary(true);
-      const appliedWallet = useWallet
-        ? Math.min(walletBalance, cart.bill.grandTotal)
-        : 0;
+    void (async () => {
+      const appliedWallet = useWallet ? Math.min(walletBalance, cart.bill.grandTotal) : 0;
       try {
         const next = await checkoutService.summary({
           addressId: addressId || undefined,
-          couponCode,
           walletAmount: appliedWallet || undefined,
         });
         if (!cancelled) {
           setSummary(next);
           setError('');
         }
-      } catch (err) {
+      } catch {
         if (cancelled) return;
         setSummary({
           bill: cart.bill,
           itemCount: cart.itemCount,
-          couponCode: couponCode || null,
+          couponCode: null,
           couponDiscount: cart.bill.discount,
           walletApplied: appliedWallet,
           payableTotal: Math.max(0, cart.bill.grandTotal - appliedWallet),
           currency: cart.bill.currency,
         });
-        const msg = getApiErrorMessage(err, 'Could not refresh bill');
-        if (couponCode) setError(msg);
-      } finally {
-        if (!cancelled) setLoadingSummary(false);
       }
-    };
-    void run();
+    })();
     return () => {
       cancelled = true;
     };
-  }, [
-    user,
-    bootLoading,
-    cart,
-    addressId,
-    couponCode,
-    useWallet,
-    walletBalance,
-  ]);
+  }, [user, bootLoading, cart, addressId, useWallet, walletBalance]);
 
   const selectedAddress = addresses.find((a) => a.id === addressId) || null;
   const items = cart?.items ?? [];
-  const bill = summary?.bill ?? cart?.bill;
-  const payable =
-    summary?.payableTotal ??
-    Math.max(0, (bill?.grandTotal || 0) - (summary?.walletApplied || walletAmount || 0));
+  const itemCount = cart?.itemCount || items.reduce((n, i) => n + i.quantity, 0);
+  const visibleItems = showAllItems ? items : items.slice(0, 4);
+  const payableTotal = summary?.bill.grandTotal ?? cart?.bill.grandTotal ?? 0;
+  const codDisabled = payableTotal > 2000;
+  const isPayReady = Boolean(selectedKey) && !(selectedKey === 'cod' && codDisabled) && !placing;
 
-  const applyCoupon = async () => {
-    const code = couponInput.trim().toUpperCase();
-    if (!code) return;
-    setCouponCode(code);
+  const handleToggleSection = (item: (typeof ACCORDION_ITEMS)[number]) => {
+    if (item.key === 'cod' && codDisabled) return;
+    const nextOpen = openSection === item.key ? null : item.key;
+    setOpenSection(nextOpen);
+    setSelectedKey(item.key);
+    setPaymentMethod(item.method);
+    setError('');
   };
 
-  const placeOrder = async () => {
+  const handlePayNow = async () => {
+    if (!selectedKey || placing) return;
     if (!addressId) {
       setError('Please select a delivery address');
       return;
@@ -171,25 +186,21 @@ export default function CheckoutPage() {
       const order = await ordersService.place({
         addressId,
         paymentMethod,
-        couponCode,
         walletAmount: useWallet && walletAmount > 0 ? walletAmount : undefined,
-        deliveryInstructions: instructions.trim() || undefined,
       });
 
-      // COD/wallet already marked success on place; UPI/card stubs: initiate → verify
       if (paymentMethod !== 'cod' && paymentMethod !== 'wallet') {
         try {
           const initiated = await paymentsService.initiate(order.id, paymentMethod);
           await paymentsService.verify(
             order.id,
-            initiated.payment.gatewayReference || undefined,
+            initiated.payment.gatewayReference || `PAY-${Date.now()}`,
           );
         } catch {
           await paymentsService.verify(order.id).catch(() => undefined);
         }
       }
 
-      // Backend clears cart on place; refresh local store
       try {
         await fetchCart();
       } catch {
@@ -203,278 +214,238 @@ export default function CheckoutPage() {
     }
   };
 
-  if (!hydrated || bootLoading || cartLoading) {
-    return (
-      <div className="bk-checkout__loading">
-        <p>Loading checkout…</p>
-      </div>
-    );
-  }
-
-  if (!user) {
-    return (
-      <div className="bk-checkout__gate">
-        <h2>Login to checkout</h2>
-        <p>Sign in to place your Tapi Grocery order.</p>
-        <button type="button" className="bk-checkout__gate-btn" onClick={() => setLoginOpen(true)}>
-          Login
-        </button>
-      </div>
-    );
-  }
-
-  if (!items.length) {
-    return (
-      <div className="bk-checkout__gate">
-        <h2>Your cart is empty</h2>
-        <p>Add items before checking out.</p>
-        <Link href="/" className="bk-checkout__gate-btn" style={{ display: 'inline-block' }}>
-          Browse products
-        </Link>
-      </div>
-    );
-  }
-
-  const rows = bill
-    ? billRows(bill, { walletApplied: summary?.walletApplied || walletAmount || 0 })
-    : [];
+  const addressLabel = selectedAddress?.label
+    ? selectedAddress.label.charAt(0).toUpperCase() + selectedAddress.label.slice(1)
+    : 'Home';
 
   return (
-    <div className="bk-checkout">
-      <h1 className="bk-checkout__title">Checkout</h1>
+    <div className="bk-co-page">
+      <header className="bk-co-header">
+        <div className="bk-co-header__logo">
+          <BrandLogo />
+        </div>
+      </header>
 
-      <div className="bk-checkout__main">
-        {error ? <p className="bk-checkout__error">{error}</p> : null}
-
-        <section className="bk-checkout__section" aria-labelledby="ck-address">
-          <div className="bk-checkout__section-head">
-            <h2 id="ck-address" className="bk-checkout__section-title">
-              Delivery address
-            </h2>
-            {addresses.length ? (
-              <button
-                type="button"
-                className="bk-checkout__link"
-                onClick={() => setPickingAddress((v) => !v)}
-              >
-                {pickingAddress ? 'Done' : 'Change'}
-              </button>
-            ) : (
-              <Link href="/account/addresses?add=1" className="bk-checkout__link">
-                Add address
-              </Link>
-            )}
-          </div>
-
-          {!addresses.length ? (
-            <p className="bk-checkout__empty">Add an address to continue.</p>
-          ) : pickingAddress ? (
-            <div className="bk-checkout__addr-list" role="radiogroup" aria-label="Addresses">
-              {addresses.map((addr) => (
-                <button
-                  key={addr.id}
-                  type="button"
-                  className={`bk-checkout__addr-option${addressId === addr.id ? ' is-active' : ''}`}
-                  onClick={() => {
-                    setAddressId(addr.id);
-                    setPickingAddress(false);
-                  }}
-                >
-                  <input
-                    type="radio"
-                    name="address"
-                    checked={addressId === addr.id}
-                    onChange={() => setAddressId(addr.id)}
-                    tabIndex={-1}
-                  />
-                  <span>
-                    <span className="bk-checkout__addr-label">{addr.label}</span>
-                    <span className="bk-checkout__addr-text" style={{ display: 'block' }}>
-                      {addr.fullAddress}
-                    </span>
-                  </span>
-                </button>
-              ))}
-              <Link href="/account/addresses?add=1" className="bk-checkout__link">
-                + Add new address
-              </Link>
-            </div>
-          ) : selectedAddress ? (
-            <div className="bk-checkout__addr">
-              <div className="bk-checkout__addr-icon">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={addrIcon(selectedAddress.label)} alt="" width={28} height={28} />
-              </div>
-              <div>
-                <p className="bk-checkout__addr-label">{selectedAddress.label}</p>
-                <p className="bk-checkout__addr-text">{selectedAddress.fullAddress}</p>
-                {selectedAddress.landmark ? (
-                  <p className="bk-checkout__addr-text">Landmark: {selectedAddress.landmark}</p>
-                ) : null}
-              </div>
-            </div>
-          ) : null}
-        </section>
-
-        <section className="bk-checkout__section" aria-labelledby="ck-instructions">
-          <h2 id="ck-instructions" className="bk-checkout__section-title">
-            Delivery instructions
-          </h2>
-          <textarea
-            className="bk-checkout__instructions"
-            placeholder="e.g. Leave at the door, call on arrival…"
-            value={instructions}
-            onChange={(e) => setInstructions(e.target.value)}
-            maxLength={240}
-          />
-        </section>
-
-        <section className="bk-checkout__section" aria-labelledby="ck-pay">
-          <h2 id="ck-pay" className="bk-checkout__section-title">
-            Payment method
-          </h2>
-          <div className="bk-checkout__pay-list" role="radiogroup" aria-label="Payment methods">
-            {PAYMENT_METHODS.map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                className={`bk-checkout__pay-option${paymentMethod === m.id ? ' is-active' : ''}${
-                  m.stub ? ' is-stub' : ''
-                }`}
-                onClick={() => setPaymentMethod(m.id)}
-              >
-                <input
-                  type="radio"
-                  name="payment"
-                  checked={paymentMethod === m.id}
-                  onChange={() => setPaymentMethod(m.id)}
-                  tabIndex={-1}
-                />
-                <span className="bk-checkout__pay-copy">
-                  <span className="bk-checkout__pay-label">{m.label}</span>
-                  <span className="bk-checkout__pay-hint">{m.hint}</span>
-                </span>
-                {m.primary ? <span className="bk-checkout__pay-badge">Recommended</span> : null}
-                {m.stub ? <span className="bk-checkout__pay-badge">Stub</span> : null}
-              </button>
-            ))}
-          </div>
-        </section>
-
-        <section className="bk-checkout__section" aria-labelledby="ck-coupon">
-          <h2 id="ck-coupon" className="bk-checkout__section-title">
-            Coupon
-          </h2>
-          <div className="bk-checkout__coupon-row">
-            <input
-              className="bk-checkout__coupon-input"
-              placeholder="Enter coupon code"
-              value={couponInput}
-              onChange={(e) => setCouponInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  e.preventDefault();
-                  void applyCoupon();
-                }
-              }}
-            />
-            <button
-              type="button"
-              className="bk-checkout__coupon-btn"
-              disabled={!couponInput.trim() || loadingSummary}
-              onClick={() => void applyCoupon()}
-            >
-              Apply
-            </button>
-          </div>
-          {couponCode ? (
-            <p className="bk-checkout__addr-text" style={{ marginTop: 8 }}>
-              Applied: <strong>{couponCode}</strong>{' '}
-              <button
-                type="button"
-                className="bk-checkout__link"
-                onClick={() => {
-                  setCouponCode(undefined);
-                  setCouponInput('');
-                }}
-              >
-                Remove
-              </button>
-            </p>
-          ) : null}
-        </section>
-
-        {walletBalance > 0 ? (
-          <section className="bk-checkout__section">
-            <div className="bk-checkout__wallet">
-              <label>
-                <input
-                  type="checkbox"
-                  checked={useWallet}
-                  onChange={(e) => setUseWallet(e.target.checked)}
-                />
-                Use Tapi Wallet
-              </label>
-              <span>Balance {formatMoney(walletBalance)}</span>
-            </div>
-          </section>
-        ) : null}
-      </div>
-
-      <aside className="bk-checkout__aside">
-        <section className="bk-checkout__section">
-          <h2 className="bk-checkout__section-title">
-            Items ({cart?.itemCount || items.length})
-          </h2>
-          <div className="bk-checkout__items-preview">
-            {items.map((item) => (
-              <div key={item.id} className="bk-checkout__thumb" title={item.product.name}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.product.imageUrl || ''} alt="" width={40} height={40} />
-              </div>
-            ))}
-          </div>
-          <Link href="/cart" className="bk-checkout__link" style={{ display: 'inline-block', marginTop: 10 }}>
-            Edit cart
-          </Link>
-        </section>
-
-        {bill ? (
-          <section className="bk-checkout__section bk-checkout__bill">
-            <h2>Bill details</h2>
-            {rows.map((row) => (
-              <div
-                key={row.label}
-                className={`bk-checkout__bill-row${row.muted ? ' is-muted' : ''}${
-                  row.total ? ' is-total' : ''
-                }`}
-              >
-                <span>{row.label}</span>
-                <span>{row.value}</span>
-              </div>
-            ))}
-          </section>
-        ) : null}
-
-        <div className="bk-checkout__sticky">
-          <button
-            type="button"
-            className="bk-checkout__place"
-            disabled={placing || !addressId || !items.length}
-            onClick={() => void placeOrder()}
-          >
-            <span className="bk-checkout__place-left">
-              <span className="bk-checkout__place-label">
-                {placing ? 'Placing order…' : 'Place order'}
-              </span>
-              <span className="bk-checkout__place-sub">
-                {PAYMENT_METHODS.find((m) => m.id === paymentMethod)?.label || 'Pay'}
-              </span>
-            </span>
-            <span className="bk-checkout__place-right">{formatMoney(payable)}</span>
+      {!hydrated || bootLoading || cartLoading ? (
+        <div className="bk-checkout__loading">
+          <p>Loading checkout…</p>
+        </div>
+      ) : !user ? (
+        <div className="bk-checkout__gate">
+          <h2>Login to checkout</h2>
+          <p>Sign in to place your Tapi Grocery order.</p>
+          <button type="button" className="bk-checkout__gate-btn" onClick={() => setLoginOpen(true)}>
+            Login
           </button>
         </div>
-      </aside>
+      ) : !items.length ? (
+        <div className="bk-checkout__gate">
+          <h2>Your cart is empty</h2>
+          <p>Add items before checking out.</p>
+          <Link href="/" className="bk-checkout__gate-btn" style={{ display: 'inline-block' }}>
+            Browse products
+          </Link>
+        </div>
+      ) : (
+        <div className="bk-co-wrapper">
+          <div className="bk-co-left">
+            <h1 className="bk-co-heading">Select Payment Method</h1>
+
+            <div className="bk-co-accordion-card">
+              {!paymentReady ? (
+                <div className="bk-co-pay-loader" aria-busy="true" aria-label="Loading payment methods">
+                  <div className="bk-co-pay-spinner" />
+                </div>
+              ) : (
+              ACCORDION_ITEMS.map((item) => {
+                const isOpen = openSection === item.key;
+                const isDisabled = item.key === 'cod' && codDisabled;
+                return (
+                  <div
+                    key={item.key}
+                    className={`bk-co-acc-item${item.mobileOnly ? ' bk-co-acc-item--mobile-only' : ''}`}
+                  >
+                    <button
+                      type="button"
+                      className={`bk-co-acc-btn${isDisabled ? ' bk-co-acc-btn--disabled' : ''}`}
+                      aria-expanded={isOpen}
+                      disabled={isDisabled}
+                      onClick={() => handleToggleSection(item)}
+                    >
+                      <span className="bk-co-acc-label-col">
+                        <span className={item.key === 'upi' ? 'bk-co-acc-label--upi' : undefined}>
+                          {item.label}
+                        </span>
+                        {isDisabled ? (
+                          <span className="bk-co-acc-sub">
+                            Cash on delivery is not available for orders above ₹2,000.
+                          </span>
+                        ) : null}
+                      </span>
+                      <svg
+                        className={`bk-co-acc-chev${isOpen ? ' is-open' : ''}`}
+                        viewBox="0 0 20 20"
+                        width={20}
+                        height={20}
+                        fill="#1C1C1C"
+                        aria-hidden="true"
+                      >
+                        <path d="M4.48 7.38c0.28-0.28 0.76-0.28 1.060 0l4.46 4.48 4.48-4.48c0.28-0.28 0.76-0.28 1.060 0s0.28 0.78 0 1.060l-5 5c-0.3 0.3-0.78 0.3-1.060 0l-5-5c-0.3-0.28-0.3-0.76 0-1.060z" />
+                      </svg>
+                    </button>
+
+                    {isOpen ? (
+                      <div className="bk-co-acc-panel">
+                        {item.key === 'wallets' ? (
+                          <div className="bk-co-wallet-row">
+                            <label className="bk-co-wallet-check">
+                              <input
+                                type="checkbox"
+                                checked={useWallet}
+                                disabled={walletBalance <= 0}
+                                onChange={(e) => setUseWallet(e.target.checked)}
+                              />
+                              <span>Pay via Wallet (Balance: ₹{Math.round(walletBalance)})</span>
+                            </label>
+                          </div>
+                        ) : null}
+
+                        {item.key === 'card' ? (
+                          <div className="bk-co-field-row">
+                            <input
+                              className="bk-co-input"
+                              placeholder="Card number"
+                              value={cardNumber}
+                              onChange={(e) => setCardNumber(e.target.value)}
+                            />
+                            <div className="bk-co-field-grid">
+                              <input className="bk-co-input" placeholder="MM / YY" />
+                              <input className="bk-co-input" placeholder="CVV" />
+                            </div>
+                          </div>
+                        ) : null}
+
+                        {item.key === 'netbanking' ? (
+                          <div className="bk-co-field-row">
+                            <select
+                              className="bk-co-input"
+                              value={bankName}
+                              onChange={(e) => setBankName(e.target.value)}
+                            >
+                              <option value="HDFC Bank">HDFC Bank</option>
+                              <option value="ICICI Bank">ICICI Bank</option>
+                              <option value="State Bank of India">State Bank of India</option>
+                              <option value="Axis Bank">Axis Bank</option>
+                            </select>
+                          </div>
+                        ) : null}
+
+                        {item.key === 'upi' || item.key === 'upi_new' ? (
+                          <div className="bk-co-field-row">
+                            <input
+                              className="bk-co-input"
+                              placeholder="Enter UPI ID (e.g. name@upi)"
+                              value={upiId}
+                              onChange={(e) => setUpiId(e.target.value)}
+                            />
+                          </div>
+                        ) : null}
+
+                        {item.key === 'cod' ? (
+                          <p className="bk-co-acc-note">
+                            Please keep exact change handy to help us serve you better
+                          </p>
+                        ) : null}
+
+                        {item.key === 'paylater' ? (
+                          <p className="bk-co-acc-note">
+                            Pay later using your eligible Simpl / Lazypay / Wallet balance.
+                          </p>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              })
+              )}
+            </div>
+          </div>
+
+          <aside className="bk-co-right">
+            <div className="bk-co-addr-card">
+              <span className="bk-co-addr-title">Delivery Address</span>
+              <p className="bk-co-addr-text">
+                <strong>{addressLabel}: </strong>
+                {selectedAddress?.fullAddress || 'No delivery address selected'}
+              </p>
+            </div>
+
+            <div className="bk-co-cart-box">
+              <div className="bk-co-cart-head">
+                <span className="bk-co-cart-title">My Cart</span>
+                <span className="bk-co-cart-count">
+                  {itemCount} {itemCount === 1 ? 'item' : 'items'}
+                </span>
+              </div>
+
+              {visibleItems.map((item) => {
+                const linePrice = item.lineTotal || item.unitPrice * item.quantity;
+                return (
+                  <div key={item.id} className="bk-co-cart-item">
+                    <div className="bk-co-cart-qty">{item.quantity}</div>
+                    <div className="bk-co-cart-img-wrap">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        className="bk-co-cart-img"
+                        src={item.product.imageUrl || ''}
+                        alt={item.product.name}
+                      />
+                    </div>
+                    <div className="bk-co-cart-info">
+                      <p className="bk-co-cart-name">{item.product.name}</p>
+                      <div className="bk-co-cart-unit">{item.variant.weightOrSize}</div>
+                      <span className="bk-co-cart-price">₹{Math.round(linePrice)}</span>
+                    </div>
+                  </div>
+                );
+              })}
+
+              {items.length > 4 ? (
+                <button
+                  type="button"
+                  className="bk-co-show-more"
+                  onClick={() => setShowAllItems((v) => !v)}
+                >
+                  {showAllItems ? 'Show less' : 'Show more'}
+                </button>
+              ) : null}
+            </div>
+
+            <div className="bk-co-pay-wrap">
+              {error ? <p className="bk-co-error">{error}</p> : null}
+              <button
+                type="button"
+                className={`bk-co-pay-btn${isPayReady ? ' is-ready' : ''}`}
+                disabled={!isPayReady}
+                onClick={() => void handlePayNow()}
+              >
+                {placing ? 'Placing order…' : 'Pay Now'}
+              </button>
+            </div>
+          </aside>
+
+          <div className="bk-co-mobile-pay">
+            <button
+              type="button"
+              className={`bk-co-pay-btn${isPayReady ? ' is-ready' : ''}`}
+              disabled={!isPayReady}
+              onClick={() => void handlePayNow()}
+            >
+              {placing ? 'Placing order…' : 'Pay Now'}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

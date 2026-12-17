@@ -1,5 +1,5 @@
-import { PlaceholderPage } from '@/components/layout/PlaceholderPage';
+import { ReportsView } from '@/components/reports/ReportsView';
 
-export default function Page() {
-  return <PlaceholderPage title="Sales Reports" />;
+export default function SalesReportsPage() {
+  return <ReportsView focus="sales" title="Sales Reports" description="Orders, discounts, taxes, and net sales breakdown." />;
 }

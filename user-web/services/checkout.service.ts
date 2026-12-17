@@ -44,13 +44,19 @@ function normalizeSummary(raw: Record<string, unknown> | null | undefined): Chec
   const bill: CartBill = {
     itemTotal: toNum(summary.subtotal ?? summary.itemTotal),
     deliveryFee: toNum(summary.deliveryFee),
-    packagingFee: toNum(summary.platformFee ?? summary.packagingFee),
+    deliveryFeeBase: toNum(summary.deliveryFeeBase, 35),
+    packagingFee: toNum(summary.packagingFee),
+    platformFee: toNum(summary.platformFee),
     handlingFee: toNum(summary.handlingFee),
     smallOrderFee: toNum(summary.smallOrderFee),
+    smallCartAbove: toNum(summary.smallCartAbove, 99),
+    surgeCharge: toNum(summary.surgeCharge),
+    surgeFreeAbove: toNum(summary.surgeFreeAbove, 499),
+    isHighDemandSurge: Boolean(summary.isHighDemandSurge),
     taxAmount: toNum(summary.taxAmount ?? summary.tax),
     discount: couponDiscount,
     grandTotal: preWalletTotal,
-    freeDeliveryAbove: toNum(summary.freeDeliveryAbove, 199),
+    freeDeliveryAbove: toNum(summary.freeDeliveryAbove, 149),
     currency: String(summary.currency || 'INR'),
   };
 

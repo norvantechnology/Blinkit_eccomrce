@@ -29,8 +29,28 @@ const updatePrivacyPolicy = async (req, res, next) => {
   }
 };
 
+const getFeeSettings = async (_req, res, next) => {
+  try {
+    const data = await service.getFeeSettings();
+    return success(res, data);
+  } catch (err) {
+    next(err);
+  }
+};
+
+const updateFeeSettings = async (req, res, next) => {
+  try {
+    const data = await service.updateFeeSettings(req.body);
+    return success(res, data, 'Fee & surge settings updated');
+  } catch (err) {
+    next(err);
+  }
+};
+
 module.exports = {
   getPublicPrivacyPolicy,
   getAdminPrivacyPolicy,
   updatePrivacyPolicy,
+  getFeeSettings,
+  updateFeeSettings,
 };

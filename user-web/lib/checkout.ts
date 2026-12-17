@@ -127,7 +127,10 @@ export function timelineStepState(
   return 'upcoming';
 }
 
-export function billRows(bill: CartBill, opts?: { walletApplied?: number }) {
+export function billRows(
+  bill: CartBill,
+  opts?: { walletApplied?: number; tip?: number; donation?: number },
+) {
   const rows: { label: string; value: string; muted?: boolean; total?: boolean }[] = [
     { label: 'Item total', value: formatMoney(bill.itemTotal) },
     {
@@ -136,12 +139,22 @@ export function billRows(bill: CartBill, opts?: { walletApplied?: number }) {
       muted: !bill.deliveryFee,
     },
   ];
-  if (bill.handlingFee) rows.push({ label: 'Handling', value: formatMoney(bill.handlingFee) });
+  if (bill.handlingFee) rows.push({ label: 'Handling charge', value: formatMoney(bill.handlingFee) });
+  if (bill.platformFee) rows.push({ label: 'Platform fee', value: formatMoney(bill.platformFee) });
   if (bill.packagingFee) rows.push({ label: 'Packaging', value: formatMoney(bill.packagingFee) });
   if (bill.smallOrderFee) {
-    rows.push({ label: 'Small order fee', value: formatMoney(bill.smallOrderFee) });
+    rows.push({ label: 'Small cart charge', value: formatMoney(bill.smallOrderFee) });
+  }
+  if (bill.surgeCharge) {
+    rows.push({ label: 'High demand surge charge', value: formatMoney(bill.surgeCharge) });
   }
   if (bill.taxAmount) rows.push({ label: 'Tax', value: formatMoney(bill.taxAmount) });
+  if (opts?.tip && opts.tip > 0) {
+    rows.push({ label: 'Delivery tip', value: formatMoney(opts.tip) });
+  }
+  if (opts?.donation && opts.donation > 0) {
+    rows.push({ label: 'Feeding India donation', value: formatMoney(opts.donation) });
+  }
   if (bill.discount) {
     rows.push({ label: 'Discount', value: `−${formatMoney(bill.discount)}`, muted: true });
   }
@@ -152,7 +165,10 @@ export function billRows(bill: CartBill, opts?: { walletApplied?: number }) {
       muted: true,
     });
   }
-  const payable = Math.max(0, bill.grandTotal - (opts?.walletApplied || 0));
+  const payable = Math.max(
+    0,
+    bill.grandTotal + (opts?.tip || 0) + (opts?.donation || 0) - (opts?.walletApplied || 0),
+  );
   rows.push({ label: 'Grand total', value: formatMoney(payable), total: true });
   return rows;
 }

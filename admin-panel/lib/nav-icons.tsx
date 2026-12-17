@@ -83,3 +83,12 @@ const ICON_MAP: Record<string, LucideIcon> = {
 export function getNavIcon(href: string): LucideIcon {
   return ICON_MAP[href] || LayoutDashboard;
 }
+
+export function renderNavIcon(
+  href: string,
+  className: string,
+  strokeWidth = 1.85,
+) {
+  const Icon = ICON_MAP[href] || LayoutDashboard;
+  return <Icon className={className} strokeWidth={strokeWidth} />;
+}

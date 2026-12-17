@@ -12,7 +12,7 @@ const requireStoreId = () => {
 const search = async (q, query, userId) => {
   const storeId = requireStoreId();
   const { page, limit, skip } = parsePagination(query);
-  const { rows, total } = await searchRepository.searchProducts(storeId, q.trim(), skip, limit);
+  const { rows, total } = await searchRepository.searchProducts(storeId, q.trim(), skip, limit, query.sort);
   if (q.trim().length >= 2) {
     try { await searchRepository.recordHistory(userId || null, q.trim()); } catch (_) { /* ignore */ }
   }
@@ -32,6 +32,11 @@ const recent = async (userId) => {
   return rows.map((r) => r.query);
 };
 
+const clearRecent = async (userId) => {
+  await searchRepository.clearRecentForUser(userId);
+  return { cleared: true };
+};
+
 const popular = async () => searchRepository.popular(requireStoreId());
 
-module.exports = { search, suggestions, recent, popular };
+module.exports = { search, suggestions, recent, clearRecent, popular };

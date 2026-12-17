@@ -21,6 +21,10 @@ const buildAuthenticate = (requiredAud = null) => {
         throw new AppError('Invalid token for this resource', 403);
       }
 
+      if (payload.aud === 'user' && (await tokenService.isUserAccessDenied(payload))) {
+        throw new AppError('Session ended — please log in again', 401);
+      }
+
       if (payload.aud === 'admin') {
         const admin = await prisma.adminUser.findFirst({
           where: { id: payload.sub, isActive: true, deletedAt: null },
@@ -68,4 +72,18 @@ const buildAuthenticate = (requiredAud = null) => {
   };
 };
 
+/** Soft auth: attach req.user/req.admin when Bearer token is valid; never 401. */
+const buildOptionalAuthenticate = (requiredAud = null) => {
+  const required = buildAuthenticate(requiredAud);
+  return (req, res, next) => {
+    const header = req.headers.authorization;
+    if (!header?.startsWith('Bearer ')) return next();
+    required(req, res, (err) => {
+      if (err) return next();
+      return next();
+    });
+  };
+};
+
 module.exports = buildAuthenticate;
+module.exports.optional = buildOptionalAuthenticate;

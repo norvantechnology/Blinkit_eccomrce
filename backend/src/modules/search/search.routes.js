@@ -5,10 +5,17 @@ const validateRequest = require('../../middlewares/validateRequest');
 const authenticate = require('../../middlewares/authenticate');
 
 const router = Router();
-router.get('/', validateRequest(searchValidator.searchQuerySchema, 'query'), searchController.search);
+// Optional auth so logged-in users get search history recorded
+router.get(
+  '/',
+  authenticate.optional('user'),
+  validateRequest(searchValidator.searchQuerySchema, 'query'),
+  searchController.search,
+);
 router.get('/suggestions', validateRequest(searchValidator.suggestQuerySchema, 'query'), searchController.suggestions);
 router.get('/popular', searchController.popular);
 router.get('/recent', authenticate('user'), searchController.recent);
-router.post('/voice', searchController.voiceStub);
+router.delete('/recent', authenticate('user'), searchController.clearRecent);
+router.post('/voice', authenticate.optional('user'), searchController.voiceStub);
 router.post('/image', searchController.imageStub);
 module.exports = router;

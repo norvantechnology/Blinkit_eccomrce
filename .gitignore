@@ -43,6 +43,9 @@ build/
 pgdata/
 redisdata/
 
+# User-space local Postgres/Redis (when Docker is unavailable)
+.local-runtime/
+
 # Cursor / local agent
 .cursor/
 agent-transcripts/

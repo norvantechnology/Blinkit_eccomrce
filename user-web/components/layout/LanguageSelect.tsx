@@ -11,15 +11,12 @@ export function LanguageSelect({ className }: { className?: string }) {
   const accountDropdownOpen = useUiStore((s) => s.accountDropdownOpen);
   const locationPickerOpen = useUiStore((s) => s.locationPickerOpen);
   const [open, setOpen] = useState(false);
+  const menuOpen = open && !accountDropdownOpen && !locationPickerOpen;
   const ref = useRef<HTMLDivElement>(null);
   const current = LOCALES.find((l) => l.code === locale) || LOCALES[0];
 
   useEffect(() => {
-    if (accountDropdownOpen || locationPickerOpen) setOpen(false);
-  }, [accountDropdownOpen, locationPickerOpen]);
-
-  useEffect(() => {
-    if (!open) return;
+    if (!menuOpen) return;
     const onDoc = (e: MouseEvent) => {
       if (!ref.current?.contains(e.target as Node)) setOpen(false);
     };
@@ -32,7 +29,7 @@ export function LanguageSelect({ className }: { className?: string }) {
       document.removeEventListener('mousedown', onDoc);
       document.removeEventListener('keydown', onKey);
     };
-  }, [open]);
+  }, [menuOpen]);
 
   const pick = (code: Locale) => {
     setOpen(false);
@@ -43,16 +40,16 @@ export function LanguageSelect({ className }: { className?: string }) {
     <div ref={ref} className={cn('bk-lang', className)}>
       <button
         type="button"
-        className={cn('bk-lang__btn', open && 'is-open')}
-        aria-expanded={open}
+        className={cn('bk-lang__btn', menuOpen && 'is-open')}
+        aria-expanded={menuOpen}
         aria-haspopup="listbox"
         aria-label={t('header.language')}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => setOpen(!menuOpen)}
       >
         <span className="bk-lang__code">{locale === 'hi' ? 'हि' : 'EN'}</span>
-        <span className={cn('bk-lang__caret', open && 'is-open')} aria-hidden />
+        <span className={cn('bk-lang__caret', menuOpen && 'is-open')} aria-hidden />
       </button>
-      {open ? (
+      {menuOpen ? (
         <ul className="bk-lang__menu" role="listbox" aria-label={t('header.language')}>
           {LOCALES.map((lang) => (
             <li key={lang.code}>

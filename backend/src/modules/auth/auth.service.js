@@ -287,6 +287,7 @@ const refreshToken = async (refreshToken, deviceId = 'default') => {
 };
 
 const logout = async (userId, deviceId = 'default') => {
+  await tokenService.denyUserAccessTokens(userId);
   await tokenService.revokeUserRefreshToken(userId, deviceId);
   await authRepository.upsertUserDevice(userId, deviceId, { isRevoked: true });
   return { message: 'Logged out successfully' };
@@ -322,6 +323,7 @@ const deleteAccount = async (userId, otp) => {
   }
 
   await authRepository.markOtpVerified(record.id);
+  await tokenService.denyUserAccessTokens(userId);
   await authRepository.revokeAllUserDevices(userId);
   await tokenService.revokeAllUserRefreshTokens(userId);
   await authRepository.softDeleteUser(userId);

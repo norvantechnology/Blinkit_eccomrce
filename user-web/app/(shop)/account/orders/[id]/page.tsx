@@ -1,356 +1,437 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
-import {
-  ordersService,
-  type Order,
-  type OrderTrack,
-} from '@/services/orders.service';
-import { useCartStore } from '@/store/cartStore';
+import { useEffect, useState } from 'react';
+import { useParams } from 'next/navigation';
+import { ordersService, type Order } from '@/services/orders.service';
+import { useAuthStore } from '@/store/authStore';
 import { getApiErrorMessage } from '@/lib/auth';
-import {
-  ORDER_TIMELINE,
-  billRows,
-  canCancelOrder,
-  formatMoney,
-  formatOrderDate,
-  orderListTitle,
-  paymentMethodLabel,
-  statusLabel,
-  timelineStepState,
-} from '@/lib/checkout';
+import { formatMoney, paymentMethodLabel } from '@/lib/checkout';
+import { findDummyOrder } from '@/lib/dummy-orders';
+import { openTaxInvoiceWindow } from '@/lib/tax-invoice';
 import '@/styles/blinkit-orders.css';
+import '@/styles/blinkit-iconfont.css';
+
+function formatArrivedTime(order: Order): string {
+  const iso = order.deliveredAt || order.createdAt;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return 'Arrived';
+  const time = d
+    .toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true })
+    .toLowerCase();
+  if (order.status === 'cancelled') return 'Cancelled';
+  if (order.status === 'delivered') return `Arrived at ${time}`;
+  return `Placed at ${time}`;
+}
+
+function formatPlacedAt(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const weekday = d.toLocaleDateString('en-IN', { weekday: 'short' });
+  const day = d.toLocaleDateString('en-IN', { day: 'numeric' });
+  const month = d.toLocaleDateString('en-IN', { month: 'short' }).replace('Sept', 'Sep');
+  const year = String(d.getFullYear()).slice(-2);
+  const time = d
+    .toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true })
+    .toUpperCase();
+  return `placed on ${weekday}, ${day} ${month}'${year}, ${time}`;
+}
 
 export default function OrderDetailPage() {
   const params = useParams();
-  const router = useRouter();
   const orderId = String(params.id || '');
-  const fetchCart = useCartStore((s) => s.fetchCart);
+  const user = useAuthStore((s) => s.user);
 
-  const [order, setOrder] = useState<Order | null>(null);
-  const [track, setTrack] = useState<OrderTrack | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [order, setOrder] = useState<Order | null>(() => findDummyOrder(orderId));
+  const [loading, setLoading] = useState(() => !findDummyOrder(orderId));
   const [error, setError] = useState('');
-  const [cancelOpen, setCancelOpen] = useState(false);
-  const [cancelReason, setCancelReason] = useState('');
-  const [busy, setBusy] = useState(false);
-
-  const load = useCallback(async () => {
-    if (!orderId) return;
-    setLoading(true);
-    setError('');
-    try {
-      const [detail, tracking] = await Promise.all([
-        ordersService.get(orderId),
-        ordersService.track(orderId).catch(() => null),
-      ]);
-      setOrder(detail);
-      setTrack(tracking);
-    } catch (err) {
-      setError(getApiErrorMessage(err, 'Could not load order'));
-      setOrder(null);
-    } finally {
-      setLoading(false);
-    }
-  }, [orderId]);
+  const [copied, setCopied] = useState(false);
+  const [invoiceOpen, setInvoiceOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatStarted, setChatStarted] = useState(false);
+  const [chatInput, setChatInput] = useState('');
+  const [chatMessages, setChatMessages] = useState<Array<{ sender: 'bot' | 'user'; text: string }>>([]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    if (!orderId || findDummyOrder(orderId)) return;
 
-  useEffect(() => {
-    if (!orderId) return;
-    let leave = () => undefined as void;
-    void import('@/lib/order-socket').then(({ joinOrderRoom }) => {
-      leave = joinOrderRoom(orderId, (payload) => {
-        const raw = payload as Record<string, unknown>;
-        if (!raw || typeof raw !== 'object') return;
-        // Live status push from Socket.IO order room
-        setOrder((prev) => {
-          if (!prev) return prev;
-          return {
-            ...prev,
-            status: (raw.status as Order['status']) || prev.status,
-            estimatedDeliveryAt:
-              (raw.estimatedDeliveryAt as string) || prev.estimatedDeliveryAt,
-            deliveredAt: (raw.deliveredAt as string) || prev.deliveredAt,
-            cancelledAt: (raw.cancelledAt as string) || prev.cancelledAt,
-            paymentStatus:
-              ((raw.payment as { status?: string } | undefined)?.status as string) ||
-              (raw.paymentStatus as string) ||
-              prev.paymentStatus,
-          };
-        });
-        void ordersService.track(orderId).then(setTrack).catch(() => undefined);
+    let active = true;
+    ordersService
+      .get(orderId)
+      .then((detail) => {
+        if (!active) return;
+        setError('');
+        setOrder(detail);
+      })
+      .catch((err) => {
+        if (!active) return;
+        const fallback = findDummyOrder(orderId);
+        if (fallback) {
+          setOrder(fallback);
+          setError('');
+        } else {
+          setError(getApiErrorMessage(err, 'Could not load order'));
+          setOrder(null);
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
       });
-    });
     return () => {
-      leave();
+      active = false;
     };
   }, [orderId]);
 
-  const historyByStatus = useMemo(() => {
-    const map = new Map<string, string>();
-    for (const h of order?.history || []) {
-      if (h.createdAt) map.set(h.status, h.createdAt);
-    }
-    return map;
-  }, [order?.history]);
-
-  const onCancel = async () => {
-    if (!order) return;
-    setBusy(true);
-    setError('');
-    try {
-      const updated = await ordersService.cancel(order.id, cancelReason.trim() || undefined);
-      setOrder(updated);
-      setCancelOpen(false);
-      setCancelReason('');
-    } catch (err) {
-      setError(getApiErrorMessage(err, 'Could not cancel order'));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const onReorder = async () => {
-    if (!order) return;
-    setBusy(true);
-    setError('');
-    try {
-      await ordersService.reorder(order.id);
-      await fetchCart();
-      router.push('/cart');
-    } catch (err) {
-      setError(getApiErrorMessage(err, 'Could not reorder'));
-      setBusy(false);
-    }
-  };
-
   if (loading) {
     return (
-      <div className="bk-order-detail">
-        <p className="bk-order-detail__loading">Loading order…</p>
-      </div>
-    );
-  }
-
-  if (!order) {
-    return (
-      <div className="bk-order-detail">
-        <Link href="/account/orders" className="bk-order-detail__back">
-          ← Back to orders
-        </Link>
-        <div className="bk-orders__empty">
-          <h2>Order not found</h2>
-          <p>{error || 'This order may have been removed.'}</p>
+      <div className="bk-orders__wrap">
+        <div className="bk-orders__wrap2">
+          <div className="bk-orders">
+            <p className="bk-orders__loading">Loading order…</p>
+          </div>
         </div>
       </div>
     );
   }
 
-  const status = track?.status || order.status;
-  const etaMinutes = track?.etaMinutes;
-  const showTrack =
-    status !== 'delivered' && status !== 'cancelled' && status !== 'returned';
-  const rows = billRows(order.bill, { walletApplied: order.walletAmountUsed });
+  if (error || !order) {
+    return (
+      <div className="bk-orders__wrap">
+        <div className="bk-orders__wrap2">
+          <div className="bk-orders">
+            <div className="bk-orders__empty">
+              <h2>Order unavailable</h2>
+              <p>{error || 'We could not find this order.'}</p>
+              <Link href="/account/orders" className="bk-order-detail__btn">
+                Back to orders
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const itemCount = order.items.reduce((sum, i) => sum + i.quantity, 0);
+  const itemTotal = order.bill?.itemTotal ?? order.items.reduce((s, i) => s + i.totalPrice, 0);
+  const discount = order.bill?.discount ?? 0;
+  const mrpTotal = itemTotal + discount;
+  const handling = order.bill?.handlingFee ?? 0;
+  const deliveryFee = order.bill?.deliveryFee ?? 0;
+  const billTotal = order.bill?.grandTotal ?? order.totalAmount;
+
+  const handleCopyId = () => {
+    const text = order.orderNumber || order.id;
+    void navigator.clipboard?.writeText(text).then(() => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    });
+  };
 
   return (
-    <div className="bk-order-detail">
-      <Link href="/account/orders" className="bk-order-detail__back">
-        ← Back to orders
-      </Link>
+    <div className="bk-os-wrap">
+      <div className="bk-os-container">
+        <Link href="/account/orders" className="bk-os-back" aria-label="Back to My Orders">
+          <span className="bk-os-back-ico" aria-hidden="true">
+            &amp;
+          </span>
+        </Link>
 
-      {error ? <p className="bk-order-detail__error">{error}</p> : null}
-
-      <section className="bk-order-detail__card">
-        <h1 className="bk-order-detail__status">{orderListTitle({ ...order, status })}</h1>
-        <p className="bk-order-detail__meta">
-          Order <strong>#{order.orderNumber}</strong> · {formatOrderDate(order.createdAt)} ·{' '}
-          {formatMoney(order.totalAmount)}
-        </p>
-        <p className="bk-order-detail__meta" style={{ marginTop: 4 }}>
-          Payment: {paymentMethodLabel(order.paymentMethod)}
-          {order.paymentStatus ? ` · ${order.paymentStatus}` : ''}
-        </p>
-      </section>
-
-      {showTrack ? (
-        <section className="bk-order-detail__card" aria-label="Live tracking">
-          <div className="bk-order-track">
-            <div className="bk-order-track__grid" aria-hidden />
-            <div className="bk-order-track__pin" aria-hidden>
-              TG
-            </div>
-            <div className="bk-order-track__eta">
-              <p className="bk-order-track__eta-title">
-                {etaMinutes != null
-                  ? `Arriving in ${etaMinutes} mins`
-                  : statusLabel(status)}
-              </p>
-              <p className="bk-order-track__eta-sub">
-                {track?.rider
-                  ? `Rider ${track.rider.name}${track.rider.phone ? ` · ${track.rider.phone}` : ''}`
-                  : 'Live map connects when rider is assigned (stub map for now)'}
-              </p>
-            </div>
+        {/* Order summary & Arrived subtitle */}
+        <div className="bk-os-head-block">
+          <div className="bk-os-head-inner">
+            <h1 className="bk-os-title">Order summary</h1>
+            <p className="bk-os-subtitle">{formatArrivedTime(order)}</p>
           </div>
-        </section>
-      ) : null}
-
-      <section className="bk-order-detail__card" aria-labelledby="od-timeline">
-        <h2 id="od-timeline" className="bk-order-detail__section-title" style={{ marginBottom: 12 }}>
-          Order status
-        </h2>
-        {status === 'cancelled' || status === 'returned' ? (
-          <p className="bk-order-detail__meta" style={{ marginBottom: 12 }}>
-            {statusLabel(status)}
-            {order.cancelReason ? ` — ${order.cancelReason}` : ''}
-            {order.cancelledAt ? ` · ${formatOrderDate(order.cancelledAt)}` : ''}
-          </p>
-        ) : null}
-        <ol className="bk-order-timeline">
-          {ORDER_TIMELINE.map((step) => {
-            const state = timelineStepState(step, status);
-            const at = historyByStatus.get(step);
-            return (
-              <li key={step} className={`bk-order-timeline__item is-${state}`}>
-                <span className="bk-order-timeline__dot" aria-hidden />
-                <div>
-                  <span className="bk-order-timeline__label">{statusLabel(step)}</span>
-                  {at ? (
-                    <span className="bk-order-timeline__time">
-                      {new Date(at).toLocaleString('en-IN', {
-                        day: 'numeric',
-                        month: 'short',
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })}
-                    </span>
-                  ) : null}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
-
-      {order.address ? (
-        <section className="bk-order-detail__card">
-          <h2 className="bk-order-detail__section-title" style={{ marginBottom: 8 }}>
-            Delivering to
-          </h2>
-          <p className="bk-order-detail__item-name" style={{ textTransform: 'capitalize' }}>
-            {order.address.label}
-          </p>
-          <p className="bk-order-detail__meta">{order.address.fullAddress}</p>
-          {order.deliveryInstructions ? (
-            <p className="bk-order-detail__meta" style={{ marginTop: 6 }}>
-              Note: {order.deliveryInstructions}
-            </p>
-          ) : null}
-        </section>
-      ) : null}
-
-      <section className="bk-order-detail__card">
-        <h2 className="bk-order-detail__section-title" style={{ marginBottom: 8 }}>
-          Items ({order.items.length})
-        </h2>
-        {order.items.map((item) => (
-          <div key={item.id} className="bk-order-detail__item">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              className="bk-order-detail__item-img"
-              src={item.imageUrl || ''}
-              alt=""
-              width={52}
-              height={52}
-            />
-            <div>
-              <p className="bk-order-detail__item-name">{item.productName}</p>
-              <p className="bk-order-detail__item-meta">
-                Qty {item.quantity}
-                {item.weightOrSize ? ` · ${item.weightOrSize}` : ''}
-              </p>
-            </div>
-            <span className="bk-order-detail__item-price">{formatMoney(item.totalPrice)}</span>
-          </div>
-        ))}
-      </section>
-
-      <section className="bk-order-detail__card">
-        <h2 className="bk-order-detail__section-title" style={{ marginBottom: 8 }}>
-          Bill details
-        </h2>
-        {rows.map((row) => (
-          <div
-            key={row.label}
-            className={`bk-order-detail__bill-row${row.muted ? ' is-muted' : ''}${
-              row.total ? ' is-total' : ''
-            }`}
-          >
-            <span>{row.label}</span>
-            <span>{row.value}</span>
-          </div>
-        ))}
-      </section>
-
-      <section className="bk-order-detail__card">
-        <div className="bk-order-detail__actions">
-          <button
-            type="button"
-            className="bk-order-detail__btn bk-order-detail__btn--primary"
-            disabled={busy}
-            onClick={() => void onReorder()}
-          >
-            Reorder
-          </button>
-          {canCancelOrder(status) ? (
-            <button
-              type="button"
-              className="bk-order-detail__btn bk-order-detail__btn--danger"
-              disabled={busy}
-              onClick={() => setCancelOpen((v) => !v)}
-            >
-              Cancel order
-            </button>
-          ) : null}
-          <Link href="/account/orders" className="bk-order-detail__btn bk-order-detail__btn--ghost">
-            All orders
-          </Link>
         </div>
 
-        {cancelOpen ? (
-          <div className="bk-order-detail__cancel-box">
-            <input
-              className="bk-order-detail__cancel-input"
-              placeholder="Reason (optional)"
-              value={cancelReason}
-              onChange={(e) => setCancelReason(e.target.value)}
-            />
-            <div className="bk-order-detail__actions">
-              <button
-                type="button"
-                className="bk-order-detail__btn bk-order-detail__btn--danger"
-                disabled={busy}
-                onClick={() => void onCancel()}
-              >
-                {busy ? 'Cancelling…' : 'Confirm cancel'}
-              </button>
-              <button
-                type="button"
-                className="bk-order-detail__btn bk-order-detail__btn--ghost"
-                disabled={busy}
-                onClick={() => setCancelOpen(false)}
-              >
-                Keep order
-              </button>
+        {/* Download Invoice */}
+        <div className="bk-os-invoice-wrap">
+          <button
+            type="button"
+            className="bk-os-invoice-btn"
+            onClick={() => {
+              if (!openTaxInvoiceWindow(order, user?.name)) {
+                setInvoiceOpen(true);
+              }
+            }}
+          >
+            <span>Download Invoice</span>
+            <span className="icon-download bk-os-invoice-ico" aria-hidden="true" />
+          </button>
+        </div>
+
+        {/* X items in this order */}
+        <div className="bk-os-section-heading">
+          {itemCount} {itemCount === 1 ? 'item' : 'items'} in this order
+        </div>
+
+        {order.items.map((item) => (
+          <div key={item.id} className="bk-os-item-wrap">
+            <div className="bk-os-item-row">
+              <div className="bk-os-item-thumb">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={item.imageUrl || ''} alt={item.productName} />
+              </div>
+              <div className="bk-os-item-info">
+                <div className="bk-os-item-name">{item.productName}</div>
+                <div className="bk-os-item-meta">
+                  <span className="bk-os-item-unit">
+                    {item.weightOrSize ? `${item.weightOrSize} x ${item.quantity}` : `Qty ${item.quantity}`}
+                  </span>
+                  <span className="bk-os-item-price">{formatMoney(item.totalPrice)}</span>
+                </div>
+              </div>
             </div>
           </div>
+        ))}
+
+        {/* Section separator */}
+        <div className="bk-os-sep-band" aria-hidden="true" />
+
+        {/* Bill details */}
+        <div className="bk-os-bill-heading">Bill details</div>
+        <div className="bk-os-thin-divider" aria-hidden="true" />
+
+        <div className="bk-os-bill-row">
+          <span className="bk-os-bill-label">MRP</span>
+          <span className="bk-os-bill-val">{formatMoney(mrpTotal)}</span>
+        </div>
+
+        {discount > 0 ? (
+          <div className="bk-os-bill-row">
+            <span className="bk-os-bill-label is-blue">Product discount</span>
+            <span className="bk-os-bill-val is-blue">-{formatMoney(discount)}</span>
+          </div>
         ) : null}
-      </section>
+
+        <div className="bk-os-bill-row">
+          <span className="bk-os-bill-label">Item total</span>
+          <span className="bk-os-bill-val is-dark">{formatMoney(itemTotal)}</span>
+        </div>
+
+        {handling > 0 ? (
+          <div className="bk-os-bill-row">
+            <span className="bk-os-bill-label">Handling charge</span>
+            <span className="bk-os-bill-val">+{formatMoney(handling)}</span>
+          </div>
+        ) : null}
+
+        <div className="bk-os-bill-row">
+          <span className="bk-os-bill-label">Delivery charges</span>
+          <span className="bk-os-bill-val">{deliveryFee > 0 ? formatMoney(deliveryFee) : 'FREE'}</span>
+        </div>
+
+        <div className="bk-os-bill-total-row">
+          <span>Bill total</span>
+          <span>{formatMoney(billTotal)}</span>
+        </div>
+
+        {/* Thick divider */}
+        <div className="bk-os-thick-divider" aria-hidden="true" />
+
+        {/* Order details */}
+        <div className="bk-os-bill-heading">Order details</div>
+        <div className="bk-os-thin-divider" aria-hidden="true" />
+
+        <div className="bk-os-detail-field">
+          <div className="bk-os-detail-label">Order id</div>
+          <button type="button" className="bk-os-copy-btn" onClick={handleCopyId}>
+            <span>{order.orderNumber || order.id}</span>
+            <span className="icon-copy bk-os-copy-ico" aria-hidden="true" />
+            {copied ? <span className="bk-os-copied-tag">Copied</span> : null}
+          </button>
+        </div>
+
+        <div className="bk-os-detail-field">
+          <div className="bk-os-detail-label">Payment</div>
+          <div className="bk-os-detail-value">Paid via {paymentMethodLabel(order.paymentMethod)}</div>
+        </div>
+
+        <div className="bk-os-detail-field">
+          <div className="bk-os-detail-label">Deliver to</div>
+          <div className="bk-os-detail-value">
+            {order.address?.fullAddress || '204, Shivalik Shilp, Iskcon Cross Rd, Satellite, Ahmedabad'}
+          </div>
+        </div>
+
+        <div className="bk-os-detail-field">
+          <div className="bk-os-detail-label">Order placed</div>
+          <div className="bk-os-detail-value">{formatPlacedAt(order.createdAt)}</div>
+        </div>
+
+        {/* Need help with your order? */}
+        <div className="bk-os-thick-divider" style={{ marginTop: 4 }} aria-hidden="true" />
+
+        <div className="bk-os-bill-heading">Need help with your order?</div>
+        <div className="bk-os-help-divider" aria-hidden="true" />
+
+        <button
+          type="button"
+          className="bk-os-chat-row"
+          onClick={() => {
+            setChatStarted(false);
+            setChatMessages([]);
+            setChatOpen(true);
+          }}
+        >
+          <span className="bk-os-chat-left">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="bk-os-chat-ico"
+              src="https://tapi-grocery.s3.ap-south-1.amazonaws.com/blinkit-parity/icons/account/order-chat-v2.png"
+              alt=""
+            />
+            <span className="bk-os-chat-copy">
+              <span className="bk-os-chat-title">Chat with us</span>
+              <span className="bk-os-chat-sub">About any issues related to your order</span>
+            </span>
+          </span>
+          <span className="icon-chevron-right bk-os-chat-chev" aria-hidden="true" />
+        </button>
+      </div>
+
+      {invoiceOpen ? (
+        <div className="bk-cdraw__fmodal" role="dialog" aria-modal="true" aria-label="Order Invoice">
+          <button
+            type="button"
+            className="bk-cdraw__fmodal-backdrop"
+            aria-label="Close"
+            onClick={() => setInvoiceOpen(false)}
+          />
+          <div className="bk-cdraw__fmodal-wrap bk-cdraw__fmodal-wrap--compact">
+            <div className="bk-cdraw__fmodal-card bk-cdraw__fmodal-card--left" style={{ padding: 20 }}>
+              <h3 style={{ margin: '0 0 8px', fontSize: 16, fontWeight: 700, color: '#1f1f1f' }}>
+                Tax Invoice — {order.orderNumber}
+              </h3>
+              <p style={{ margin: '0 0 12px', fontSize: 12, color: '#696969' }}>
+                {itemCount} items • Total {formatMoney(billTotal)}
+              </p>
+              <div style={{ display: 'flex', gap: 10 }}>
+                <button
+                  type="button"
+                  className="bk-order-detail__btn"
+                  onClick={() => window.print()}
+                >
+                  Print / Save PDF
+                </button>
+                <button
+                  type="button"
+                  className="bk-order-detail__btn ghost"
+                  onClick={() => setInvoiceOpen(false)}
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {chatOpen ? (
+        <div className="bk-os-support" role="dialog" aria-modal="true" aria-label="Chat with us">
+          <button
+            type="button"
+            className="bk-os-support-close"
+            aria-label="Close support chat"
+            onClick={() => setChatOpen(false)}
+          >
+            <span className="bk-os-support-close-ico" aria-hidden="true">
+              p
+            </span>
+          </button>
+
+          {!chatStarted ? (
+            <div className="bk-os-support-confirm">
+              <div className="bk-os-support-card">
+                <p className="bk-os-support-prompt">
+                  Do you want to reach out to support? An agent will be assigned to you in 1-2 minutes.
+                </p>
+                <button
+                  type="button"
+                  className="bk-os-support-cta"
+                  onClick={() => {
+                    setChatStarted(true);
+                    setChatMessages([
+                      {
+                        sender: 'bot',
+                        text: `Hi! How can we help you with order ${order.orderNumber || order.id}?`,
+                      },
+                    ]);
+                  }}
+                >
+                  Reach out to support
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="bk-os-chat-thread">
+              <div className="bk-os-chat-thread-head">
+                <h3>Tapi Grocery Support</h3>
+                <p>Order {order.orderNumber || order.id}</p>
+              </div>
+              <div className="bk-os-chat-messages">
+                {chatMessages.map((m, idx) => (
+                  <div
+                    key={idx}
+                    className={`bk-os-chat-bubble ${m.sender === 'bot' ? 'is-bot' : 'is-user'}`}
+                  >
+                    {m.text}
+                  </div>
+                ))}
+              </div>
+              <div className="bk-os-chat-chips">
+                {['Item missing', 'Wrong item delivered', 'Quality issue', 'Invoice help'].map((chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    className="bk-os-chat-chip"
+                    onClick={() => {
+                      setChatMessages((prev) => [
+                        ...prev,
+                        { sender: 'user', text: chip },
+                        {
+                          sender: 'bot',
+                          text: `Thanks for letting us know about "${chip}". Our support team is reviewing order ${order.orderNumber || order.id} and will update you shortly.`,
+                        },
+                      ]);
+                    }}
+                  >
+                    {chip}
+                  </button>
+                ))}
+              </div>
+              <form
+                className="bk-os-chat-form"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const msg = chatInput.trim();
+                  if (!msg) return;
+                  setChatInput('');
+                  setChatMessages((prev) => [
+                    ...prev,
+                    { sender: 'user', text: msg },
+                    {
+                      sender: 'bot',
+                      text: `We have received your message regarding order ${order.orderNumber || order.id}. An agent will respond in 1-2 minutes.`,
+                    },
+                  ]);
+                }}
+              >
+                <input
+                  className="bk-os-chat-input"
+                  placeholder="Type your message..."
+                  value={chatInput}
+                  onChange={(e) => setChatInput(e.target.value)}
+                />
+                <button type="submit" className="bk-os-chat-send">
+                  Send
+                </button>
+              </form>
+            </div>
+          )}
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -34,4 +34,4 @@ const setSetting = async (key, value) => {
   });
 };
 
-module.exports = { getSetting, setSetting };
+module.exports = { resolveStoreId, getSetting, setSetting };

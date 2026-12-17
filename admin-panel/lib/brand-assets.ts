@@ -1,6 +1,6 @@
 /** Tapi Grocery brand assets hosted on S3 (public `uploads/brand/*`). */
 const S3_BRAND_BASE =
-  'https://tapi-grocery-assets-711266489084.s3.ap-south-1.amazonaws.com/uploads/brand';
+  'https://tapi-grocery.s3.ap-south-1.amazonaws.com/uploads/brand';
 
 export const BRAND_ASSETS = {
   wordmark: `${S3_BRAND_BASE}/tapi-grocery.png`,

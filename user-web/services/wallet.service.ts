@@ -54,4 +54,14 @@ export const walletService = {
       createdAt: row.createdAt,
     }));
   },
+
+  async redeemGiftCard(code: string): Promise<{ code: string; credited: number; wallet: Wallet }> {
+    const { data } = await apiClient.post('/wallet/redeem-gift', { code });
+    return data.data as { code: string; credited: number; wallet: Wallet };
+  },
+
+  async topup(amount: number, note?: string): Promise<{ credited: number; wallet: Wallet }> {
+    const { data } = await apiClient.post('/wallet/topup', { amount, note });
+    return data.data as { credited: number; wallet: Wallet };
+  },
 };

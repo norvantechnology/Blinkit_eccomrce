@@ -9,6 +9,7 @@ const { PERMISSIONS } = require('../../config/constants');
 const publicRouter = Router();
 
 publicRouter.get('/', categoriesController.list);
+publicRouter.get('/slug/:slug/guide', categoriesController.getGuideBySlug);
 publicRouter.get(
   '/:id/subcategories',
   validateRequest(categoriesValidator.idParamSchema, 'params'),
@@ -60,6 +61,20 @@ adminRouter.post(
   validateRequest(categoriesValidator.idParamSchema, 'params'),
   validateRequest(categoriesValidator.createCategorySchema),
   categoriesController.adminCreateSubcategory,
+);
+
+adminRouter.get(
+  '/categories/:id/guide',
+  authorize(PERMISSIONS.CATEGORIES_MANAGE),
+  validateRequest(categoriesValidator.idParamSchema, 'params'),
+  categoriesController.adminGetGuide,
+);
+
+adminRouter.put(
+  '/categories/:id/guide',
+  authorize(PERMISSIONS.CATEGORIES_MANAGE),
+  validateRequest(categoriesValidator.idParamSchema, 'params'),
+  categoriesController.adminSaveGuide,
 );
 
 module.exports = { publicRouter, adminRouter };

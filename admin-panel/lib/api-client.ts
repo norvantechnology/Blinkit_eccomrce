@@ -18,6 +18,10 @@ apiClient.interceptors.request.use((config) => {
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+    const activeStoreId = window.localStorage.getItem('admin_active_store_id');
+    if (activeStoreId) {
+      config.headers['x-store-id'] = activeStoreId;
+    }
   }
   return config;
 });

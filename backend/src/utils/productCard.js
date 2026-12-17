@@ -64,6 +64,9 @@ const formatProductDetail = (product) => {
     shelfLife: product.shelfLife,
     storageInstructions: product.storageInstructions,
     manufacturerDetails: product.manufacturerDetails,
+    dietType: product.dietType || null,
+    attributes: Array.isArray(product.attributes) ? product.attributes : null,
+    shelfPosition: product.shelfPosition ?? null,
     isActive: product.isActive,
     images: (product.images || [])
       .slice()

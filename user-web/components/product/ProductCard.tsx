@@ -4,6 +4,9 @@ import Link from 'next/link';
 import { useMemo } from 'react';
 import type { ProductCard as ProductCardType } from '@/services/products.service';
 import { useCartStore } from '@/store/cartStore';
+import { useLocationStore } from '@/store/locationStore';
+import { blinkitTokens } from '@/lib/design-tokens';
+import { getDeliveryTimerIcon } from '@/lib/eta';
 import { cn } from '@/lib/utils';
 
 function formatInr(n: number | null | undefined) {
@@ -18,7 +21,9 @@ type Props = {
 };
 
 /** Blinkit PLP / shelf product card - image, ETA chip, name, size, price, ADD stepper. */
-export function ProductCard({ product, className, etaMinutes = 8 }: Props) {
+export function ProductCard({ product, className, etaMinutes }: Props) {
+  const storeEta = useLocationStore((s) => s.location?.etaMinutes ?? blinkitTokens.deliveryEtaMinutes);
+  const displayEta = etaMinutes ?? storeEta;
   const cart = useCartStore((s) => s.cart);
   const addItem = useCartStore((s) => s.addItem);
   const updateItem = useCartStore((s) => s.updateItem);
@@ -29,6 +34,7 @@ export function ProductCard({ product, className, etaMinutes = 8 }: Props) {
   const variantId = variant?.id;
   const stock = variant?.stock ?? 0;
   const outOfStock = !variantId || stock <= 0;
+  const isWarmEta = displayEta >= 16;
 
   const line = useMemo(() => {
     if (!variantId || !cart?.items?.length) return null;
@@ -48,8 +54,25 @@ export function ProductCard({ product, className, etaMinutes = 8 }: Props) {
   const onAdd = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (!variantId || outOfStock || mutating) return;
-    await addItem(variantId, 1);
+    if (!variantId || outOfStock || mutating || !variant) return;
+    await addItem(variantId, 1, {
+      product: {
+        id: product.id,
+        name: product.name,
+        slug: product.slug,
+        imageUrl: product.imageUrl,
+        brand: product.brand,
+      },
+      variant: {
+        id: variant.id,
+        sku: variant.sku,
+        weightOrSize: variant.weightOrSize,
+        mrp: variant.mrp,
+        sellingPrice: variant.sellingPrice,
+        discountPercent: variant.discountPercent,
+        stock: variant.stock,
+      },
+    });
   };
 
   const onInc = async (e: React.MouseEvent) => {
@@ -83,21 +106,34 @@ export function ProductCard({ product, className, etaMinutes = 8 }: Props) {
             loading="lazy"
           />
           {discount > 0 ? (
-            <span className="bk-pcard__off">{discount}% OFF</span>
+            <div className="bk-pcard__off" aria-label={`${discount}% OFF`}>
+              <svg width="29" height="28" viewBox="0 0 29 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M28.9499 0C28.3999 0 27.9361 1.44696 27.9361 2.60412V27.9718L24.5708 25.9718L21.2055 27.9718L17.8402 25.9718L14.4749 27.9718L11.1096 25.9718L7.74436 27.9718L4.37907 25.9718L1.01378 27.9718V2.6037C1.01378 1.44655 0.549931 0 0 0H28.9499Z"
+                  fill="#256FEF"
+                />
+              </svg>
+              <span className="bk-pcard__off-text">
+                {discount}%<br />OFF
+              </span>
+            </div>
           ) : null}
         </div>
 
         <div className="bk-pcard__body">
-          <span className="bk-pcard__eta" aria-label={`${etaMinutes} minutes`}>
+          <span
+            className={cn('bk-pcard__eta', isWarmEta && 'is-warm')}
+            aria-label={`${displayEta} minutes`}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className="bk-pcard__eta-icon"
-              src="https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,metadata=none,w=90/assets/eta-icons/15-mins-filled.png"
+              src={getDeliveryTimerIcon(displayEta, 'chip')}
               alt=""
               width={10}
               height={10}
             />
-            {etaMinutes} MINS
+            {displayEta} MINS
           </span>
           <h3 className="bk-pcard__name">{product.name}</h3>
           <p className="bk-pcard__size">{variant?.weightOrSize || '—'}</p>

@@ -1,9 +1,9 @@
 'use client';
 
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useState } from 'react';
 import { useAuthStore } from '@/store/authStore';
 import { usersService } from '@/services/users.service';
-import { getApiErrorMessage, setStoredUser } from '@/lib/auth';
+import { getApiErrorMessage, setStoredUser, type UserProfile } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n/useI18n';
 
 type Props = {
@@ -12,22 +12,31 @@ type Props = {
 
 export function EditProfileForm({ onSaved }: Props) {
   const user = useAuthStore((s) => s.user);
+  if (!user) return null;
+  return (
+    <EditProfileFormInner
+      key={`${user.id}:${user.name ?? ''}:${user.email ?? ''}`}
+      user={user}
+      onSaved={onSaved}
+    />
+  );
+}
+
+function EditProfileFormInner({
+  user,
+  onSaved,
+}: {
+  user: UserProfile;
+  onSaved?: () => void;
+}) {
   const setUser = useAuthStore((s) => s.setUser);
   const { t } = useI18n();
 
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const [name, setName] = useState(user.name || '');
+  const [email, setEmail] = useState(user.email || '');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [saved, setSaved] = useState(false);
-
-  useEffect(() => {
-    if (!user) return;
-    setName(user.name || '');
-    setEmail(user.email || '');
-  }, [user]);
-
-  if (!user) return null;
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();

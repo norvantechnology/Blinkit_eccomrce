@@ -7,6 +7,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type InputHTMLAttributes,
 } from 'react';
 import { createPortal } from 'react-dom';
@@ -184,7 +185,6 @@ export function AddressModal({ open, onClose, editing, onSaved }: Props) {
   const headerLocation = useLocationStore((s) => s.location);
   /** Browser back closes the modal; query params are stripped on open so it won't reopen. */
   const { dismiss } = useCloseOnPopstate(open, onClose);
-  const [mounted, setMounted] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [step, setStep] = useState<'map' | 'form'>('map');
 
@@ -227,7 +227,7 @@ export function AddressModal({ open, onClose, editing, onSaved }: Props) {
     setLocating(false);
   }, []);
 
-  useEffect(() => setMounted(true), []);
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
 
   useEffect(() => {
     if (!open) return;
@@ -249,43 +249,46 @@ export function AddressModal({ open, onClose, editing, onSaved }: Props) {
   /** Reset only when the modal opens or switches address - user/header refreshes must not move a GPS/search pin. */
   useEffect(() => {
     if (!open) return;
-    setError('');
-    setGpsError('');
-    setGpsNote('');
-    setUserFix(null);
-    setMapZoom(16);
-    setRecenterKey((k) => k + 1);
-    setSuggestions([]);
-    setStep('map');
+    const id = window.setTimeout(() => {
+      setError('');
+      setGpsError('');
+      setGpsNote('');
+      setUserFix(null);
+      setMapZoom(16);
+      setRecenterKey((k) => k + 1);
+      setSuggestions([]);
+      setStep('map');
 
-    const fallbackArea = headerLocation?.fullAddress || '';
-    const fallbackLat = headerLocation?.lat ?? null;
-    const fallbackLng = headerLocation?.lng ?? null;
+      const fallbackArea = headerLocation?.fullAddress || '';
+      const fallbackLat = headerLocation?.lat ?? null;
+      const fallbackLng = headerLocation?.lng ?? null;
 
-    if (editing) {
-      const parsed = parseAddress(editing.fullAddress);
-      setTag(editing.label === 'home' || editing.label === 'work' ? editing.label : 'other');
-      setFlat(parsed.flat);
-      setFloor('');
-      setArea(parsed.area || fallbackArea);
-      setLandmark(editing.landmark || '');
-      setLat(editing.lat ?? fallbackLat);
-      setLng(editing.lng ?? fallbackLng);
-      setQuery(editing.fullAddress || parsed.area || fallbackArea);
-      setStep(isMobile ? 'map' : 'form');
-    } else {
-      setTag('home');
-      setFlat('');
-      setFloor('');
-      setArea(fallbackArea);
-      setLandmark('');
-      setLat(fallbackLat);
-      setLng(fallbackLng);
-      setQuery(fallbackArea);
-      setStep(isMobile ? 'map' : 'form');
-    }
-    setName(user?.name || '');
-    setPhone((user?.phone || '').replace(/^\+91/, '') || '');
+      if (editing) {
+        const parsed = parseAddress(editing.fullAddress);
+        setTag(editing.label === 'home' || editing.label === 'work' ? editing.label : 'other');
+        setFlat(parsed.flat);
+        setFloor('');
+        setArea(parsed.area || fallbackArea);
+        setLandmark(editing.landmark || '');
+        setLat(editing.lat ?? fallbackLat);
+        setLng(editing.lng ?? fallbackLng);
+        setQuery(editing.fullAddress || parsed.area || fallbackArea);
+        setStep(isMobile ? 'map' : 'form');
+      } else {
+        setTag('home');
+        setFlat('');
+        setFloor('');
+        setArea(fallbackArea);
+        setLandmark('');
+        setLat(fallbackLat);
+        setLng(fallbackLng);
+        setQuery(fallbackArea);
+        setStep(isMobile ? 'map' : 'form');
+      }
+      setName(user?.name || '');
+      setPhone((user?.phone || '').replace(/^\+91/, '') || '');
+    }, 0);
+    return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- see comment above
   }, [open, editing]);
 
@@ -549,6 +552,7 @@ export function AddressModal({ open, onClose, editing, onSaved }: Props) {
               <input
                 role="combobox"
                 aria-expanded={suggestions.length > 0}
+                aria-controls="bk-addr-search-listbox"
                 aria-autocomplete="list"
                 value={searchFocused || !query ? query : ''}
                 placeholder={query ? '' : 'Search delivery location'}

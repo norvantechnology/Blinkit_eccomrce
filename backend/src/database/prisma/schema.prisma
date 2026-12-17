@@ -399,6 +399,9 @@ model Product {
   shelfLife             String?   @map("shelf_life")
   storageInstructions   String?   @map("storage_instructions")
   manufacturerDetails   String?   @map("manufacturer_details")
+  dietType              String?   @map("diet_type")
+  attributes            Json?
+  shelfPosition         Int?      @map("shelf_position")
   isActive              Boolean   @default(true) @map("is_active")
   deletedAt             DateTime? @map("deleted_at")
   createdAt             DateTime  @default(now()) @map("created_at")
@@ -600,6 +603,8 @@ model Order {
   deliveryFee          Decimal     @default(0) @map("delivery_fee") @db.Decimal(10, 2)
   platformFee          Decimal     @default(0) @map("platform_fee") @db.Decimal(10, 2)
   handlingFee          Decimal     @default(0) @map("handling_fee") @db.Decimal(10, 2)
+  smallOrderFee        Decimal     @default(0) @map("small_order_fee") @db.Decimal(10, 2)
+  surgeCharge          Decimal     @default(0) @map("surge_charge") @db.Decimal(10, 2)
   taxAmount            Decimal     @default(0) @map("tax_amount") @db.Decimal(10, 2)
   discountAmount       Decimal     @default(0) @map("discount_amount") @db.Decimal(10, 2)
   walletAmountUsed     Decimal     @default(0) @map("wallet_amount_used") @db.Decimal(10, 2)

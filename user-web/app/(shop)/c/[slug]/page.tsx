@@ -9,34 +9,138 @@ import {
   type ProductCard,
 } from '@/services/products.service';
 import { ProductCard as Card } from '@/components/product/ProductCard';
+import { CategoryGuideSection } from '@/components/product/CategoryGuideSection';
 import '@/styles/blinkit-catalog.css';
 
 export default function CategoryPage() {
   const params = useParams<{ slug: string }>();
   const slug = params?.slug || '';
   const [categories, setCategories] = useState<Category[]>([]);
+  const [subcats, setSubcats] = useState<Category[]>([]);
+  const [parentSlug, setParentSlug] = useState(slug);
   const [products, setProducts] = useState<ProductCard[]>([]);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const active = useMemo(
-    () => categories.find((c) => c.slug === slug) || null,
-    [categories, slug],
+  const parentCat = useMemo(
+    () => categories.find((c) => c.slug === parentSlug) || null,
+    [categories, parentSlug],
   );
+
+  const activeSubcat = useMemo(
+    () => subcats.find((s) => s.slug === slug) || null,
+    [subcats, slug],
+  );
+
+  const headerTitle = useMemo(() => {
+    if (parentCat) return parentCat.name;
+    if (activeSubcat) return activeSubcat.name;
+    const hit = categories.find((c) => c.slug === slug);
+    return hit?.name || slug.replace(/-/g, ' ');
+  }, [activeSubcat, parentCat, categories, slug]);
+
+  const railItems = useMemo(
+    () => subcats.map((s) => ({ ...s, label: s.name })),
+    [subcats],
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const cats = await productsService.categories();
+        if (!cancelled) setCategories(cats);
+      } catch {
+        if (!cancelled) setCategories([]);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Resolve L1 parent + L2 sub-categories for left rail
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      if (!categories.length) return;
+
+      const topMatch = categories.find((c) => c.slug === slug);
+      if (topMatch) {
+        setParentSlug(slug);
+        if (topMatch.children && topMatch.children.length > 0) {
+          setSubcats(topMatch.children);
+          return;
+        }
+        try {
+          const kids = await productsService.subcategories(slug);
+          if (!cancelled) setSubcats(kids);
+        } catch {
+          if (!cancelled) setSubcats([]);
+        }
+        return;
+      }
+
+      const parentByChild = categories.find((c) => c.children?.some((k) => k.slug === slug));
+      if (parentByChild) {
+        setParentSlug(parentByChild.slug);
+        setSubcats(parentByChild.children || []);
+        return;
+      }
+
+      for (const cat of categories) {
+        try {
+          const kids = await productsService.subcategories(cat.slug);
+          if (cancelled) return;
+          if (kids.some((k) => k.slug === slug)) {
+            setParentSlug(cat.slug);
+            setSubcats(kids);
+            return;
+          }
+        } catch {
+          /* continue */
+        }
+      }
+      if (!cancelled) {
+        setParentSlug(slug);
+        setSubcats([]);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [slug, categories]);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       setLoading(true);
       setError(null);
+      setPage(1);
       try {
-        const cats = await productsService.categories();
-        if (!cancelled) setCategories(cats);
-        const { products: list } = await productsService.list({
+        let { products: list, pagination } = await productsService.list({
           category: slug,
-          limit: 48,
+          sort: 'newest',
+          page: 1,
+          limit: 150,
         });
-        if (!cancelled) setProducts(list);
+        if (!list.length && parentSlug && parentSlug !== slug) {
+          const fallback = await productsService.list({
+            category: parentSlug,
+            sort: 'newest',
+            page: 1,
+            limit: 150,
+          });
+          list = fallback.products;
+          pagination = fallback.pagination;
+        }
+        if (!cancelled) {
+          setProducts(list);
+          setTotal(pagination?.total ?? list.length);
+        }
       } catch (e: unknown) {
         if (!cancelled) setError(e instanceof Error ? e.message : 'Failed to load');
       } finally {
@@ -46,43 +150,88 @@ export default function CategoryPage() {
     return () => {
       cancelled = true;
     };
-  }, [slug]);
+  }, [slug, parentSlug]);
+
+  const loadMore = async () => {
+    if (loadingMore || products.length >= total) return;
+    const nextPage = page + 1;
+    setLoadingMore(true);
+    try {
+      const { products: more } = await productsService.list({
+        category: slug,
+        sort: 'newest',
+        page: nextPage,
+        limit: 150,
+      });
+      setProducts((prev) => [...prev, ...more]);
+      setPage(nextPage);
+    } finally {
+      setLoadingMore(false);
+    }
+  };
 
   return (
-    <div className="bk-plp bk-plp--with-rail">
-      <aside className="bk-plp__rail" aria-label="Categories">
-        {categories.map((cat) => {
-          const isActive = cat.slug === slug;
-          return (
-            <Link
-              key={cat.id}
-              href={`/c/${cat.slug}`}
-              className={`bk-plp__rail-item${isActive ? ' is-active' : ''}`}
-              title={cat.name}
-            >
-              <span className="bk-plp__rail-thumb">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={cat.imageUrl || ''} alt="" />
-              </span>
-              <span className="bk-plp__rail-label">{cat.name}</span>
-            </Link>
-          );
-        })}
-      </aside>
+    <div className="bk-plp--with-rail">
+      <div className="bk-plp__top-bar">
+        <h1 className="bk-plp__title">{headerTitle}</h1>
+      </div>
 
-      <div className="bk-plp__main">
-        <h1 className="bk-plp__title">{active?.name || slug.replace(/-/g, ' ')}</h1>
-        {loading ? <p className="bk-plp__loading">Loading…</p> : null}
-        {error ? <p className="bk-plp__empty">{error}</p> : null}
-        {!loading && !error && products.length === 0 ? (
-          <p className="bk-plp__empty">No products in this category yet.</p>
+      <div className="bk-plp__split">
+        {railItems.length > 0 ? (
+          <aside className="bk-plp__rail" aria-label="Categories">
+            {railItems.map((item, idx) => {
+              const isActive =
+                item.slug === slug || (subcats.length > 0 && slug === parentSlug && idx === 0);
+              return (
+                <Link
+                  key={item.id}
+                  href={`/c/${item.slug}`}
+                  className={`bk-plp__rail-item${isActive ? ' is-active' : ''}`}
+                  title={item.label}
+                >
+                  <span className="bk-plp__rail-thumb">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.imageUrl || '/blinkit-parity/icons/blinkit-app-logo.svg'}
+                      alt=""
+                      referrerPolicy="no-referrer"
+                    />
+                  </span>
+                  <span className="bk-plp__rail-label">{item.label}</span>
+                </Link>
+              );
+            })}
+          </aside>
         ) : null}
-        <div className="bk-plp__grid">
-          {products.map((p) => (
-            <Card key={p.id} product={p} />
-          ))}
+
+        <div className="bk-plp__main">
+          {loading ? <p className="bk-plp__loading">Loading…</p> : null}
+          {error ? <p className="bk-plp__empty">{error}</p> : null}
+          {!loading && !error && products.length === 0 ? (
+            <p className="bk-plp__empty">No products in this category yet.</p>
+          ) : null}
+          <div className="bk-plp__grid">
+            {products.map((p) => (
+              <Card key={p.id} product={p} />
+            ))}
+          </div>
+          {!loading && products.length < total ? (
+            <div style={{ display: 'flex', justifyContent: 'center', margin: '18px 0 8px' }}>
+              <button
+                type="button"
+                className="bk-pcard__add"
+                style={{ width: 132, height: 36 }}
+                onClick={() => void loadMore()}
+                disabled={loadingMore}
+              >
+                {loadingMore ? 'Loading…' : 'Load more'}
+              </button>
+            </div>
+          ) : null}
         </div>
       </div>
+
+      <CategoryGuideSection slug={slug} />
     </div>
   );
 }

@@ -73,13 +73,41 @@ const adminCreateSubcategory = async (req, res, next) => {
   }
 };
 
+const getGuideBySlug = async (req, res, next) => {
+  try {
+    return success(res, await categoriesService.getGuideBySlug(req.params.slug));
+  } catch (err) {
+    next(err);
+  }
+};
+
+const adminGetGuide = async (req, res, next) => {
+  try {
+    return success(res, await categoriesService.adminGetGuide(req.params.id));
+  } catch (err) {
+    next(err);
+  }
+};
+
+const adminSaveGuide = async (req, res, next) => {
+  try {
+    const data = await categoriesService.adminSaveGuide(req.params.id, req.body);
+    return success(res, data, 'Category guide saved');
+  } catch (err) {
+    next(err);
+  }
+};
+
 module.exports = {
   list,
   subcategories,
+  getGuideBySlug,
   adminList,
   adminCreate,
   adminUpdate,
   adminRemove,
   adminListSubcategories,
   adminCreateSubcategory,
+  adminGetGuide,
+  adminSaveGuide,
 };

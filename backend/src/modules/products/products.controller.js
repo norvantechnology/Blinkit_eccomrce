@@ -25,6 +25,10 @@ const adminList = async (req, res, next) => {
   try { return success(res, await productsService.adminList(req.query)); }
   catch (err) { next(err); }
 };
+const adminGetById = async (req, res, next) => {
+  try { return success(res, { product: await productsService.adminGetById(req.params.id) }); }
+  catch (err) { next(err); }
+};
 const adminCreate = async (req, res, next) => {
   try { return success(res, { product: await productsService.adminCreate(req.body) }, 'Product created', 201); }
   catch (err) { next(err); }
@@ -66,7 +70,7 @@ const adminDeleteImage = async (req, res, next) => {
 
 module.exports = {
   list, getById, related, fbt, substitutes,
-  adminList, adminCreate, adminUpdate, adminRemove,
+  adminList, adminGetById, adminCreate, adminUpdate, adminRemove,
   adminCreateVariant, adminUpdateVariant, adminDeleteVariant,
   adminAddImage, adminDeleteImage,
 };

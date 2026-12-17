@@ -11,7 +11,9 @@ export function useCloseOnPopstate(open: boolean, onClose: () => void) {
   const closingViaUi = useRef(false);
   const skipUnwind = useRef(false);
   const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!open) return;

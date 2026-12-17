@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronDown, X } from 'lucide-react';
@@ -9,7 +9,7 @@ import PermissionGate from '@/components/guards/PermissionGate';
 import { useUIStore } from '@/store/uiStore';
 import { useAuthStore } from '@/store/authStore';
 import { NAV_ITEMS, type NavItem } from '@/lib/nav-config';
-import { getNavIcon } from '@/lib/nav-icons';
+import { renderNavIcon } from '@/lib/nav-icons';
 import { hasAnyPermission } from '@/lib/rbac';
 import { cn } from '@/lib/utils';
 
@@ -28,6 +28,18 @@ function filterNavByPermissions(items: NavItem[]): NavItem[] {
   return filtered;
 }
 
+function NavIcon({
+  href,
+  className,
+  strokeWidth,
+}: {
+  href: string;
+  className: string;
+  strokeWidth: number;
+}) {
+  return renderNavIcon(href, className, strokeWidth);
+}
+
 function NavLink({
   item,
   onNavigate,
@@ -41,7 +53,6 @@ function NavLink({
   const [expanded, setExpanded] = useState(
     pathname === item.href || pathname.startsWith(item.href + '/'),
   );
-  const Icon = getNavIcon(item.href);
   const isActive = pathname === item.href;
   const isParentActive = pathname.startsWith(item.href + '/');
   const hasChildren = Boolean(item.children?.length);
@@ -58,7 +69,8 @@ function NavLink({
             : 'text-[var(--muted-foreground)] hover:bg-[var(--surface-muted)]',
         )}
       >
-        <Icon
+        <NavIcon
+          href={item.href}
           className={cn(
             'h-4 w-4 shrink-0',
             isParentActive || isActive ? 'text-[var(--primary)]' : 'text-[var(--muted)]',
@@ -100,7 +112,8 @@ function NavLink({
           : 'text-[var(--muted-foreground)] hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]',
       )}
     >
-      <Icon
+      <NavIcon
+        href={item.href}
         className={cn(
           'h-4 w-4 shrink-0',
           depth > 0 && 'h-3.5 w-3.5',
@@ -125,8 +138,8 @@ function NavLink({
 
 export default function Sidebar() {
   const { sidebarOpen, setSidebarOpen } = useUIStore();
-  const user = useAuthStore((s) => s.user);
-  const visibleNav = useMemo(() => filterNavByPermissions(NAV_ITEMS), [user]);
+  useAuthStore((s) => s.user);
+  const visibleNav = filterNavByPermissions(NAV_ITEMS);
   const closeMobile = () => setSidebarOpen(false);
 
   return (

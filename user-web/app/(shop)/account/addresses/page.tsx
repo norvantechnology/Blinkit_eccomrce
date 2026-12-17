@@ -13,7 +13,7 @@ import type { MessageKey } from '@/lib/i18n/messages';
 const ICON = {
   home: 'https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,metadata=none,w=90/layout-engine/v2/2025-02/address_home_icon_v5/address_home_icon_v5_light.png',
   work: 'https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,metadata=none,w=90/layout-engine/v2/2025-02/address_work_icon_v5/address_work_icon_v5_light.png',
-  other: '/blinkit-parity/icons/address/address-other.png',
+  other: 'https://tapi-grocery.s3.ap-south-1.amazonaws.com/blinkit-parity/icons/address/address-other.png',
 } as const;
 
 function labelKey(label: Address['label']): MessageKey {
@@ -69,10 +69,15 @@ function AddressesPageContent() {
   }, [t]);
 
   useEffect(() => {
-    void load();
+    const id = window.setTimeout(() => {
+      void load();
+    }, 0);
     const onChanged = () => void load();
     window.addEventListener('bk:addresses-changed', onChanged);
-    return () => window.removeEventListener('bk:addresses-changed', onChanged);
+    return () => {
+      window.clearTimeout(id);
+      window.removeEventListener('bk:addresses-changed', onChanged);
+    };
   }, [load]);
 
   /** Deep-link from Change Location edit/add → open modal, then strip query so Back won't reopen it */
@@ -214,7 +219,7 @@ function AddressesPageContent() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             alt={t('addresses.emptyTitle')}
-            src="/blinkit-parity/images/no-saved-addresses.png"
+            src="https://tapi-grocery.s3.ap-south-1.amazonaws.com/blinkit-parity/images/no-saved-addresses.png"
             width={224}
             height={224}
           />

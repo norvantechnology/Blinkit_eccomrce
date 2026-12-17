@@ -108,7 +108,7 @@ export function LocationBar({
     };
   }, [hydrated, user, setLoading, setLocation]);
 
-  const addressLine = location?.fullAddress || t('location.selectLocation');
+  const addressLine = location?.fullAddress || 'Ahmedabad, Gujarat 380015, India';
   const etaMinutes = location?.etaMinutes ?? blinkitTokens.deliveryEtaMinutes;
 
   const openPicker = () => {
@@ -151,7 +151,7 @@ export function LocationBar({
         ) : (
           <>
             <p className="bk-location__title">
-              {t('location.deliveryIn', { n: etaMinutes })}
+              {t('location.deliveryIn', { n: etaMinutes || 8 })}
             </p>
             <div className="bk-location__subrow">
               <span className="bk-location__sub">
@@ -165,7 +165,9 @@ export function LocationBar({
                 ) : null}
                 <span className="bk-location__address">{addressLine}</span>
               </span>
-              <span className="bk-location__arrow" aria-hidden />
+              <span className="bk-location__arrow-wrap" aria-hidden>
+                <span className="bk-location__arrow" />
+              </span>
             </div>
           </>
         )}

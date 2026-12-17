@@ -1,52 +1,39 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n/useI18n';
 import { BRAND_ASSETS } from '@/lib/brand-assets';
+import { productsService, type Category } from '@/services/products.service';
+import apiClient from '@/lib/api-client';
 import '@/styles/blinkit-footer.css';
 
-/** Blinkit Useful Links - 3 nested columns (FooterLinks__List) */
-const USEFUL_LINKS = [
-  ['Blog', 'Privacy', 'Terms', 'FAQs', 'Security', 'Contact'],
-  ['Partner', 'Franchise', 'Seller', 'Warehouse', 'Deliver', 'Resources'],
-  ['Recipes', 'Bistro', 'District', 'Tapi Support', 'Community'],
-];
+interface UsefulLinkItem {
+  slug: string;
+  label: string;
+  column: number;
+}
 
-/** Blinkit mobile Categories - 2-column flow (column-count) */
-const FOOTER_CATEGORIES = [
-  'Bath & Body',
-  'Hair',
-  'Skin & Face',
-  'Beauty & Cosmetics',
-  'Feminine Hygiene',
-  'Baby Care',
-  'Health & Pharma',
-  'Sexual Wellness',
-  'Vegetables & Fruits',
-  'Atta, Rice & Dal',
-  'Oil, Ghee & Masala',
-  'Dairy, Bread & Eggs',
-  'Bakery & Biscuits',
-  'Dry Fruits & Cereals',
-  'Chicken, Meat & Fish',
-  'Kitchenware & Appliances',
-  'Chips & Namkeen',
-  'Sweets & Chocolates',
-  'Drinks & Juices',
-  'Tea, Coffee & Milk Drinks',
-  'Instant Food',
-  'Sauces & Spreads',
-  'Paan Corner',
-  'Ice Creams & More',
-  'Home & Lifestyle',
-  'Cleaners & Repellents',
-  'Electronics',
-  'Stationery & Games',
-  'Print Store',
-  'E-Gift Cards',
-  'Rakhi Gifts',
+/** Fallback columns before initial API hydration */
+const FALLBACK_USEFUL_LINKS: UsefulLinkItem[] = [
+  { slug: 'blog', label: 'Blog', column: 1 },
+  { slug: 'privacy', label: 'Privacy', column: 1 },
+  { slug: 'terms', label: 'Terms', column: 1 },
+  { slug: 'faqs', label: 'FAQs', column: 1 },
+  { slug: 'security', label: 'Security', column: 1 },
+  { slug: 'contact', label: 'Contact', column: 1 },
+  { slug: 'partner', label: 'Partner', column: 2 },
+  { slug: 'franchise', label: 'Franchise', column: 2 },
+  { slug: 'seller', label: 'Seller', column: 2 },
+  { slug: 'warehouse', label: 'Warehouse', column: 2 },
+  { slug: 'deliver', label: 'Deliver', column: 2 },
+  { slug: 'resources', label: 'Resources', column: 2 },
+  { slug: 'recipes', label: 'Recipes', column: 3 },
+  { slug: 'bistro', label: 'Bistro', column: 3 },
+  { slug: 'district', label: 'District', column: 3 },
+  { slug: 'tapi-support', label: 'Tapi Support', column: 3 },
+  { slug: 'community', label: 'Community', column: 3 },
 ];
 
 const SOCIAL = [
@@ -57,15 +44,20 @@ const SOCIAL = [
   { name: 'Threads', src: '/blinkit-parity/icons/footer/threads.svg' },
 ] as const;
 
-function NestedColumns({ columns }: { columns: string[][] }) {
+function NestedColumns({ links }: { links: UsefulLinkItem[] }) {
+  const columns = [1, 2, 3]
+    .map((col) => links.filter((l) => l.column === col))
+    .filter((col) => col.length > 0);
   return (
     <ul className="bk-footer__cols">
-      {columns.map((col) => (
-        <li key={col[0]} className="bk-footer__item">
+      {columns.map((col, idx) => (
+        <li key={idx} className="bk-footer__item">
           <ul className="bk-footer__col">
             {col.map((item) => (
-              <li key={item} className="bk-footer__item">
-                <span className="bk-footer__link">{item}</span>
+              <li key={item.slug} className="bk-footer__item">
+                <Link href={`/info/${item.slug}`} className="bk-footer__link">
+                  {item.label}
+                </Link>
               </li>
             ))}
           </ul>
@@ -77,7 +69,23 @@ function NestedColumns({ columns }: { columns: string[][] }) {
 
 export function Footer() {
   const [open, setOpen] = useState(false);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [usefulLinks, setUsefulLinks] = useState<UsefulLinkItem[]>(FALLBACK_USEFUL_LINKS);
   const { t } = useI18n();
+
+  useEffect(() => {
+    productsService
+      .categories()
+      .then(setCategories)
+      .catch(() => {});
+    apiClient
+      .get('/content/useful-links')
+      .then((res) => {
+        const list = res.data?.data?.links as UsefulLinkItem[] | undefined;
+        if (Array.isArray(list) && list.length) setUsefulLinks(list);
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <div className={cn('bk-footer', open && 'is-open')}>
@@ -89,8 +97,8 @@ export function Footer() {
             <img
               src="/blinkit-parity/icons/footer/heart.svg"
               alt=""
-              width={28}
-              height={28}
+              width={40}
+              height={40}
               data-pf="reset"
               className="spicy-tailwind tw-w-full tw-h-full tw-transition-opacity"
               style={{ transform: 'scale(1)' }}
@@ -103,8 +111,8 @@ export function Footer() {
           <img
             src={BRAND_ASSETS.wordmark}
             alt="tapi grocery"
-            width={149}
-            height={91}
+            width={80}
+            height={20}
             data-pf="reset"
             className="bk-footer__brand-mark-img"
           />
@@ -126,20 +134,22 @@ export function Footer() {
           <div className="bk-footer__links-grid hyzNyz">
             <div>
               <div className="bk-footer__heading aonOx">{t('footer.usefulLinks')}</div>
-              <NestedColumns columns={USEFUL_LINKS} />
+              <NestedColumns links={usefulLinks} />
             </div>
 
             <div>
               <div className="bk-footer__heading-row">
                 <div className="bk-footer__heading aonOx">{t('footer.categories')}</div>
-                <Link href="/" className="bk-footer__see-all">
+                <Link href="/categories" className="bk-footer__see-all">
                   {t('footer.seeAll')}
                 </Link>
               </div>
               <ul className="bk-footer__cats">
-                {FOOTER_CATEGORIES.map((item) => (
-                  <li key={item} className="bk-footer__item">
-                    <span className="bk-footer__link">{item}</span>
+                {categories.map((cat) => (
+                  <li key={cat.id} className="bk-footer__item">
+                    <Link href={`/c/${cat.slug}`} className="bk-footer__link">
+                      {cat.name}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -159,7 +169,7 @@ export function Footer() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   className="bk-footer__badge"
-                  src="/blinkit-parity/icons/footer/app-store.svg"
+                  src="https://tapi-grocery.s3.ap-south-1.amazonaws.com/blinkit-parity/icons/footer/app-store.webp"
                   alt="App Store"
                   width={92}
                   height={30}
@@ -167,7 +177,7 @@ export function Footer() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   className="bk-footer__badge"
-                  src="/blinkit-parity/icons/footer/google-play.svg"
+                  src="https://blinkit.com/8ed033800ea38f24c4f0.png"
                   alt="Google Play"
                   width={92}
                   height={30}

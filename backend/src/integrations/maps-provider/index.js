@@ -6,21 +6,60 @@ const logger = require('../../utils/logger');
 const PLACES_AUTOCOMPLETE_URL = 'https://places.googleapis.com/v1/places:autocomplete';
 const placeDetailsUrl = (placeId) =>
   `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}`;
+const NOMINATIM_SEARCH_URL = 'https://nominatim.openstreetmap.org/search';
 
 /** Default bias: Bangalore (Blinkit-style single store) */
 const DEFAULT_BIAS = { lat: 12.9352, lng: 77.6245 };
 
 /**
- * Google Places Autocomplete (New) - requires MAPS_API_KEY with Places API (New) enabled.
+ * OSM Nominatim fallback when Google Places is missing/denied (Blinkit-like always-works search).
+ */
+const searchAddressesViaNominatim = async (query, options = {}) => {
+  const country = (options.country || 'in').toLowerCase();
+  const url = new URL(NOMINATIM_SEARCH_URL);
+  url.searchParams.set('q', query);
+  url.searchParams.set('format', 'json');
+  url.searchParams.set('addressdetails', '1');
+  url.searchParams.set('limit', '6');
+  url.searchParams.set('countrycodes', country);
+
+  const res = await fetch(url, {
+    headers: {
+      Accept: 'application/json',
+      'Accept-Language': options.language || 'en',
+      'User-Agent': 'TapiGrocery/1.0 (address search)',
+    },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) {
+    throw new AppError('Address search failed', 502);
+  }
+  const rows = await res.json();
+  return (rows || []).map((row, i) => {
+    const fullAddress = row.display_name || query;
+    const mainText = row.name || fullAddress.split(',')[0] || query;
+    return {
+      placeId: `osm:${row.place_id || i}`,
+      description: fullAddress,
+      mainText,
+      secondaryText: fullAddress.replace(mainText, '').replace(/^,\s*/, ''),
+      fullAddress,
+      lat: row.lat != null ? Number(row.lat) : null,
+      lng: row.lon != null ? Number(row.lon) : null,
+      source: 'osm',
+    };
+  }).filter((r) => r.lat != null && r.lng != null);
+};
+
+/**
+ * Google Places Autocomplete (New) with OSM fallback when key missing/denied.
  */
 const searchAddresses = async (query, options = {}) => {
   const apiKey = env.mapsApiKey;
 
   if (!apiKey) {
-    throw new AppError(
-      'Maps API is not configured. Set MAPS_API_KEY (Places API New must be enabled).',
-      503,
-    );
+    logger.warn('MAPS_API_KEY missing - using OpenStreetMap Nominatim for place search');
+    return searchAddressesViaNominatim(query, options);
   }
 
   const country = (options.country || 'in').toLowerCase();
@@ -38,7 +77,6 @@ const searchAddresses = async (query, options = {}) => {
     languageCode: options.language || 'en',
   };
 
-  let autocompleteData;
   try {
     const autocompleteRes = await fetch(PLACES_AUTOCOMPLETE_URL, {
       method: 'POST',
@@ -50,53 +88,58 @@ const searchAddresses = async (query, options = {}) => {
       },
       body: JSON.stringify(body),
     });
-    autocompleteData = await autocompleteRes.json();
+    const autocompleteData = await autocompleteRes.json();
 
     if (!autocompleteRes.ok) {
       const msg =
         autocompleteData?.error?.message ||
         autocompleteData?.message ||
         `HTTP ${autocompleteRes.status}`;
-      logger.error('Google Places API (New) denied', { error: msg });
-      throw new AppError(msg || 'Maps API request denied. Check MAPS_API_KEY.', 502);
+      logger.error('Google Places API (New) denied — falling back to OSM', { error: msg });
+      return searchAddressesViaNominatim(query, options);
     }
+
+    const suggestions = autocompleteData.suggestions || [];
+    if (suggestions.length === 0) {
+      return searchAddressesViaNominatim(query, options);
+    }
+
+    const results = await Promise.all(
+      suggestions.slice(0, 6).map(async (suggestion) => {
+        const prediction = suggestion.placePrediction;
+        if (!prediction?.placeId) return null;
+
+        const mainText =
+          prediction.structuredFormat?.mainText?.text ||
+          prediction.text?.text ||
+          '';
+        const secondaryText = prediction.structuredFormat?.secondaryText?.text || '';
+        const description = prediction.text?.text || mainText;
+
+        const details = await fetchPlaceDetails(prediction.placeId, apiKey);
+        return {
+          placeId: prediction.placeId,
+          description,
+          mainText: mainText || description,
+          secondaryText,
+          fullAddress: details?.formattedAddress || description,
+          lat: details?.lat ?? null,
+          lng: details?.lng ?? null,
+          source: 'google',
+        };
+      }),
+    );
+
+    const filtered = results.filter((r) => r && r.lat != null && r.lng != null);
+    if (!filtered.length) {
+      return searchAddressesViaNominatim(query, options);
+    }
+    return filtered;
   } catch (err) {
     if (err instanceof AppError) throw err;
-    logger.error('Google Places autocomplete failed', { error: err.message });
-    throw new AppError('Maps search failed', 502);
+    logger.error('Google Places autocomplete failed — falling back to OSM', { error: err.message });
+    return searchAddressesViaNominatim(query, options);
   }
-
-  const suggestions = autocompleteData.suggestions || [];
-  if (suggestions.length === 0) {
-    return [];
-  }
-
-  const results = await Promise.all(
-    suggestions.slice(0, 6).map(async (suggestion) => {
-      const prediction = suggestion.placePrediction;
-      if (!prediction?.placeId) return null;
-
-      const mainText =
-        prediction.structuredFormat?.mainText?.text ||
-        prediction.text?.text ||
-        '';
-      const secondaryText = prediction.structuredFormat?.secondaryText?.text || '';
-      const description = prediction.text?.text || mainText;
-
-      const details = await fetchPlaceDetails(prediction.placeId, apiKey);
-      return {
-        placeId: prediction.placeId,
-        description,
-        mainText: mainText || description,
-        secondaryText,
-        fullAddress: details?.formattedAddress || description,
-        lat: details?.lat ?? null,
-        lng: details?.lng ?? null,
-      };
-    }),
-  );
-
-  return results.filter((r) => r && r.lat != null && r.lng != null);
 };
 
 const fetchPlaceDetails = async (placeId, apiKey) => {

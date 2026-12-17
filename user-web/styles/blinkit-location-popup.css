@@ -33,13 +33,14 @@
   box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.28);
   color: #333333;
   width: 500px;
+  margin-left: 0.2vw;
   position: relative;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: Okra, Helvetica;
   z-index: 2003;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  max-height: min(640px, calc(100vh - 96px));
+  max-height: min(600.3px, calc(100vh - 120px + 3.5vh));
 }
 
 .ChangeLocationV1__LocationContainer-sc-1sww6op-1,
@@ -49,7 +50,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-height: min(640px, calc(100vh - 96px));
+  max-height: min(600.3px, calc(100vh - 120px + 3.5vh));
 }
 
 .LocationSelectorDesktopV1__DetectLocationContainer-sc-19zschz-2,
@@ -68,31 +69,44 @@
 }
 
 .welcome-to-grofers.weight--semibold {
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: Okra, Helvetica;
   font-weight: 500 !important;
   font-size: 14px;
+  line-height: 20px;
   color: #333333;
+}
+
+.icon-cross {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 13.8px;
+  line-height: 13.8px;
+  transform: translateY(-0.3vh);
 }
 
 .icon-cross::before {
   content: "j";
-  font-family: IconFont, sans-serif;
+  font-family: IconFont;
   font-style: normal;
-  font-size: 16px;
-  color: #666;
+  font-size: 12px;
+  line-height: 13.8px;
+  color: #000000;
 }
 
 /* Detect + OR + search row */
 .bk-loc-desktop-search-row {
   display: flex;
   align-items: center;
-  height: 36px;
+  height: 41px;
   width: 100%;
+  margin-top: -0.5vh;
 }
 
 .btn.location-box.mask-button {
-  width: auto;
-  min-width: 148px;
+  width: 130px;
+  min-width: 130px;
   height: 36px;
   border-radius: 4px;
   background-color: #0c831f;
@@ -101,15 +115,16 @@
   align-items: center;
   gap: 0;
   font-size: 12px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: Okra, Helvetica;
   font-weight: 500;
-  color: #fff;
+  color: rgba(255, 255, 255, 0.92) !important;
   border: none;
   cursor: pointer;
-  padding: 0 14px;
+  padding: 0 8px 0.4vh;
   box-shadow: none;
   flex-shrink: 0;
   white-space: nowrap;
+  transform: translateY(0.1vh);
 }
 
 .bk-loc-detect-pin {
@@ -131,22 +146,39 @@
 }
 
 .bk-loc-desktop-search-ico {
-  position: absolute;
-  left: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 16px;
-  height: 16px;
-  pointer-events: none;
-  background: no-repeat center / 16px 16px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23999' stroke-width='1.7'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l3.5 3.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  display: none;
 }
 
 .bk-loc-desktop .LocationSearchBox__InputSelect-sc-1k8u6a6-0,
 .bk-loc-desktop .fZCGlI,
 .bk-loc-desktop .location-search-input-v1-native {
-  padding-left: 36px;
-  height: 36px;
+  width: 220px;
+  height: 41px;
+  padding: 10px;
+  border-radius: 12px;
+  background-color: rgb(255, 255, 255);
+  border: 1px solid rgb(204, 204, 204);
+  color: rgb(51, 51, 51);
+  cursor: default;
+  outline: none;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+  font-family: 'Okra', Helvetica;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  box-shadow: none;
+  transform: translateY(0.4vh);
+}
+
+.bk-loc-desktop .LocationSearchBox__InputSelect-sc-1k8u6a6-0::placeholder,
+.bk-loc-desktop .fZCGlI::placeholder,
+.bk-loc-desktop .location-search-input-v1-native::placeholder {
+  font-family: 'Okra', Helvetica;
+  font-size: 14px;
+  font-weight: 400;
+  color: rgb(117, 117, 117);
 }
 
 .btn.location-box.mask-button:hover {
@@ -164,11 +196,12 @@
   justify-content: center;
   align-items: center;
   flex-shrink: 0;
+  transform: translateY(0.1vh);
 }
 
 .oval {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border: solid 1px #ccc;
   background-color: #f9f9f9;
   border-radius: 50%;
@@ -205,7 +238,7 @@
 .oval .or {
   width: 16px;
   height: 13px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: Okra, Helvetica;
   font-size: 10px;
   font-weight: 500;
   color: #bbb;
@@ -224,7 +257,7 @@
   border-radius: 8px;
   box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.08);
   padding: 0 12px 0 12px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: Okra, Helvetica;
   font-size: 13px;
   font-weight: 400;
   line-height: 18px;
@@ -286,9 +319,11 @@
 .iHPeDK {
   font-size: 13px;
   font-weight: 500;
+  line-height: 18px;
   margin-top: 5px;
+  margin-bottom: 12px;
   color: #333;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: Okra, Helvetica;
 }
 
 .address-container-v1 {
@@ -310,7 +345,7 @@
   gap: 12px;
   align-items: flex-start;
   border-radius: 12px;
-  margin: 12px 0;
+  margin: 0 0 12px;
   cursor: pointer;
   box-sizing: border-box;
 }
@@ -331,10 +366,13 @@
 .AddressListItem__AddressDetails-sc-wi2msz-3,
 .hppBoz {
   font-size: 12px;
-  color: #828282;
+  line-height: 16px;
+  color: #666666;
   flex: 1;
   min-width: 0;
-  font-family: Okra, Helvetica, sans-serif;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-family: Okra, Helvetica;
 }
 
 .AddressListItem__AddressLabel-sc-wi2msz-4,
@@ -343,7 +381,7 @@
   font-weight: 600;
   color: #1c1c1c;
   margin-bottom: 2px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: Okra, Helvetica;
 }
 
 .AddressListItem__AddressEditIcon-sc-wi2msz-5,
@@ -370,7 +408,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: CustomFont, wasabicons, Wasabicons, sans-serif;
+  font-family: CustomFont, wasabicons, Wasabicons;
   padding: 0;
   overflow: visible;
 }
@@ -378,29 +416,18 @@
 .AddressListItem__EditIcon-sc-wi2msz-7::after,
 .eiUMmD::after {
   content: "\e98f";
-  font-family: CustomFont, wasabicons, Wasabicons, sans-serif;
+  font-family: wasabicons, Wasabicons;
   font-size: 11px;
   color: #0c831f;
   line-height: 1;
 }
 
-/* Desktop pencil / trash SVGs - hide font glyph */
+/* Desktop pencil / trash Wasabicons glyphs */
 .bk-loc-desktop-ico {
   border: 1px solid rgba(214, 214, 214, 0.9);
   background: #fff;
-  width: 22px;
-  height: 22px;
-}
-
-.bk-loc-desktop-ico::after {
-  content: none !important;
-}
-
-.bk-loc-desktop-ico img {
-  width: 12px;
-  height: 12px;
-  display: block;
-  pointer-events: none;
+  width: 19px;
+  height: 19px;
 }
 
 /* Mobile ⋯ - SVG dots (no font glyph) */
@@ -430,8 +457,10 @@
 .AddressListItem__DeleteIcon-sc-wi2msz-9::after,
 .fxKGaj::after {
   content: "\e8ac";
-  font-family: CustomFont, wasabicons, Wasabicons, sans-serif;
+  font-family: wasabicons, Wasabicons;
+  font-size: 11px;
   color: #ef4f5f;
+  line-height: 1;
 }
 
 /* Search suggestions inside panel */
@@ -454,7 +483,7 @@
   border-left: 0;
   border-right: 0;
   border-top: 0;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: Okra, Helvetica;
 }
 
 .LocationSearchList__LocationListContainer:last-child {
@@ -483,7 +512,7 @@
   padding: 8px 24px 0;
   font-size: 12px;
   color: #d23333;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: Okra, Helvetica;
 }
 
 /* -- Mobile LocationModal (Blinkit DOM / CSS parity) -- */
@@ -515,12 +544,13 @@
     bottom: 0;
     top: auto;
     width: 100%;
-    height: 70vh;
-    max-height: 70vh;
+    height: 70vh !important;
+    min-height: 70vh !important;
+    max-height: 70vh !important;
     transform: none;
     border-radius: 0;
-    border-top-left-radius: 16px;
-    border-top-right-radius: 16px;
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
     box-shadow: none;
     overflow: visible;
     box-sizing: border-box;
@@ -530,7 +560,7 @@
     color: #666;
     font-size: 12px;
     z-index: 2003;
-    font-family: Okra, Helvetica, sans-serif;
+    font-family: Okra, Helvetica;
     outline: none;
     animation: bk-sheet-in var(--bk-anim-sheet, 0.22s) var(--bk-anim-ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
   }
@@ -543,47 +573,47 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    height: 100%;
-    max-height: 70vh;
+    height: 600px !important;
+    max-height: 600px !important;
     min-height: 0;
     overflow: hidden;
     background-color: #f4f6fc;
-    border-top-left-radius: 16px;
-    border-top-right-radius: 16px;
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
   }
 
-  .bk-loc-mobile-root > .LocationModal > div:not(.eNYZkv) {
+  .bk-loc-mobile-root>.LocationModal>div:not(.eNYZkv) {
     width: 100%;
-    height: 100%;
+    height: 100% !important;
     min-height: 0;
     overflow: hidden;
     background-color: #f4f6fc;
-    border-top-left-radius: 16px;
-    border-top-right-radius: 16px;
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
   }
 
   /* Top block - Blinkit mobile (#f4f6fc sheet) */
   .LocationMobileTopV1__Container-sc-iandd-0,
   .bOYZpk {
     background-color: #f4f6fc;
-    padding: 16px 0 8px;
+    padding: 0;
     position: relative;
     flex-shrink: 0;
   }
 
   .LocationMobileTopV1__LocationCityTitle-sc-iandd-1,
   .jhpDgF {
-    margin-bottom: 12px;
-    padding: 0 12px;
+    margin-bottom: 0;
+    padding: 0;
     box-sizing: border-box;
   }
 
-  /* Close sits just above sheet (Blinkit - ~8px gap, fully outside) */
-  .bk-loc-mobile-root .LocationModal > .LocationMobileTopV1__BackButtonIcon-sc-iandd-2,
-  .bk-loc-mobile-root .LocationModal > .eNYZkv {
+  /* Close sits just above sheet (Blinkit - ~14px gap, fully outside) */
+  .bk-loc-mobile-root .LocationModal>.LocationMobileTopV1__BackButtonIcon-sc-iandd-2,
+  .bk-loc-mobile-root .LocationModal>.eNYZkv {
     position: absolute;
     left: 50%;
-    top: -44px;
+    top: -50px;
     transform: translateX(-50%);
     width: 36px;
     height: 36px;
@@ -592,7 +622,7 @@
     line-height: 0;
   }
 
-  .bk-loc-mobile-root .LocationModal > .eNYZkv img {
+  .bk-loc-mobile-root .LocationModal>.eNYZkv img {
     width: 36px;
     height: 36px;
     display: block;
@@ -600,11 +630,13 @@
 
   .LocationMobileTopV1__LocationHeading-sc-iandd-3,
   .eWmruh {
-    font-family: Okra, Helvetica, sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 20px;
-    color: #1c1c1c;
+    font-family: Okra, Helvetica;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 22px;
+    color: rgb(28, 28, 28);
+    margin: 0;
+    padding: 12px;
   }
 
   /* Blinkit .etGOdo */
@@ -637,43 +669,50 @@
 
   .bk-loc-mobile-root .btn.search__btn-v1 {
     position: absolute;
-    left: 12px;
+    left: calc(12px - 0.5vw);
     top: 50%;
     transform: translateY(-50%);
     z-index: 1;
-    width: 14px;
-    height: 14px;
+    width: 19px;
+    height: 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     padding: 0;
     margin: 0;
     border: 0;
     background-color: transparent;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23999' stroke-width='1.5'%3E%3Ccircle cx='6.5' cy='6.5' r='4.5'/%3E%3Cpath d='M10 10l2.8 2.8' stroke-linecap='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 14px 14px;
     cursor: default;
     pointer-events: none;
   }
 
+  .bk-loc-mobile-root .btn.search__btn-v1::before {
+    content: "R";
+    font-family: IconFont;
+    font-style: normal;
+    font-size: 19px;
+    line-height: 1;
+    color: #1c1c1c;
+  }
+
   .bk-loc-mobile-root .LocationSearchBox__InputSelect-sc-1k8u6a6-0,
   .bk-loc-mobile-root .fZCGlI {
-    height: 40px;
-    padding-left: 36px;
-    padding-right: 12px;
-    border: 1px solid #cccccc;
-    border-radius: 8px;
+    height: 41px;
+    padding: 10px 10px 10px 35px;
+    border: 1px solid rgb(204, 204, 204);
+    border-radius: 12px;
     box-shadow: none;
-    font-family: Okra, Helvetica, sans-serif;
+    font-family: Okra, Helvetica;
     font-size: 14px;
     font-weight: 400;
-    line-height: 18px;
-    color: #666;
+    line-height: 20px;
+    color: rgb(51, 51, 51);
     background: #fff;
   }
 
   .bk-loc-mobile-root .LocationSearchBox__InputSelect-sc-1k8u6a6-0::placeholder,
   .bk-loc-mobile-root .fZCGlI::placeholder {
-    color: #999;
+    color: rgb(102, 102, 102);
     font-weight: 400;
     font-size: 14px;
   }
@@ -697,25 +736,26 @@
     border: none;
     box-shadow: none;
     cursor: pointer;
-    font-family: Okra, Helvetica, sans-serif;
+    font-family: Okra, Helvetica;
   }
 
   .LocationInputV1__LocationDetectButton-sc-vt691u-2 img,
   .ghSsRI img {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     display: block;
     flex-shrink: 0;
   }
 
   .bk-loc-more-dots {
-    width: 16px;
-    height: 16px;
+    width: 21px;
+    height: 21px;
   }
 
   .eiMFKo {
-    width: 16px;
-    height: 16px;
+    width: 21px;
+    height: 21px;
+    margin-top: 6px;
   }
 
   .bk-loc-mobile-root .ChangeLocationV1__LocationBottom-sc-1sww6op-2,
@@ -741,10 +781,11 @@
   .bk-loc-mobile-root .iHPeDK {
     font-size: 13px;
     font-weight: 500;
-    margin-top: 8px;
+    line-height: 14.95px;
+    margin-top: 5px;
     margin-bottom: 0;
-    color: #333;
-    font-family: Okra, Helvetica, sans-serif;
+    color: rgb(102, 102, 102);
+    font-family: Okra, Helvetica;
   }
 
   .bk-loc-mobile-root .AddressListItem__AddressItemWrapper-sc-wi2msz-1,
@@ -770,9 +811,10 @@
 
   .bk-loc-mobile-root .AddressListItem__AddressLabel-sc-wi2msz-4,
   .bk-loc-mobile-root .kmfNid {
+    font-family: Okra, Helvetica;
     font-size: 15px;
-    font-weight: 600;
-    color: #1c1c1c;
+    font-weight: 700;
+    color: rgb(28, 28, 28);
     margin-bottom: 2px;
     line-height: 18px;
   }
@@ -780,9 +822,9 @@
   .bk-loc-mobile-root .AddressListItem__AddressDetails-sc-wi2msz-3,
   .bk-loc-mobile-root .hppBoz {
     font-size: 12px;
-    color: #828282;
+    color: rgb(102, 102, 102);
     line-height: 16px;
-    font-family: Okra, Helvetica, sans-serif;
+    font-family: Okra, Helvetica;
   }
 
   .bk-loc-mobile-root .bk-loc-suggestions {
@@ -836,17 +878,20 @@
   position: relative;
   z-index: 2;
   pointer-events: auto;
-  padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  padding: 0 12px calc(10px + 0.25vh + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  font-family: Okra, Helvetica, sans-serif;
+  align-items: center;
+  gap: 0;
+  font-family: Okra, Helvetica;
 }
 
 .bk-loc-action__group {
-  background: #fff;
-  border-radius: 14px;
-  overflow: hidden;
+  width: 100%;
+  max-width: 416px;
+  background: transparent;
+  border-radius: 12px;
+  overflow: visible;
 }
 
 .bk-loc-action__btn {
@@ -854,28 +899,46 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 42px;
-  padding: 10px 12px;
+  height: 44.69px;
+  min-height: 44.69px;
+  padding: 12px;
   border: 0;
-  background: #fff;
-  font-family: Okra, Helvetica, sans-serif;
-  font-size: 15px;
+  background: #ffffff;
+  font-family: Okra, Helvetica;
+  font-size: 18px;
   font-weight: 500;
   line-height: 20px;
   cursor: pointer;
 }
 
-.bk-loc-action__btn + .bk-loc-action__btn {
-  border-top: 0.5px solid #e5e5e5;
+.bk-loc-action__btn+.bk-loc-action__btn {
+  border-top: 1px solid #efefef;
 }
 
 .bk-loc-action__btn--delete {
-  color: #e53935;
+  height: 45.69px;
+  min-height: 45.69px;
+  padding: 12px;
+  border-radius: 12px 12px 0 0;
+  color: #ef4f5f;
+  font-weight: 500;
 }
 
-.bk-loc-action__btn--edit,
-.bk-loc-action__btn--cancel {
+.bk-loc-action__btn--edit {
+  height: 44.69px;
+  min-height: 44.69px;
+  margin: 0 0 12px;
+  border-radius: 0 0 12px 12px;
   color: #007aff;
+  font-weight: 600;
+}
+
+.bk-loc-action__btn--cancel {
+  height: 44.69px;
+  min-height: 44.69px;
+  border-radius: 12px;
+  color: #007aff;
+  font-weight: 500;
 }
 
 /* Centered delete confirm (desktop + mobile) */
@@ -934,7 +997,7 @@
   min-height: 44px;
   border: 0;
   background: #fff;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: Okra, Helvetica;
   font-size: 15px;
   font-weight: 500;
   color: #1c1c1c;
@@ -942,7 +1005,7 @@
   padding: 10px 8px;
 }
 
-.bk-loc-confirm__btn + .bk-loc-confirm__btn {
+.bk-loc-confirm__btn+.bk-loc-confirm__btn {
   border-left: 0.5px solid #e5e5e5;
 }
 
@@ -1036,11 +1099,13 @@
 }
 
 @keyframes bk-loc-preparing-blink {
+
   0%,
   80%,
   100% {
     opacity: 0.35;
   }
+
   40% {
     opacity: 1;
   }
@@ -1050,6 +1115,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }

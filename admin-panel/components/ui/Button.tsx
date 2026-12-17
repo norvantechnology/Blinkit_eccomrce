@@ -55,7 +55,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cn(
-        'inline-flex items-center justify-center gap-2 font-semibold transition-all duration-150',
+        'inline-flex items-center justify-center gap-2 whitespace-nowrap font-semibold transition-all duration-150',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
         'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-55',
         variants[variant],
@@ -69,7 +69,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       ) : (
         leftIcon
       )}
-      <span>{children}</span>
+      <span className="inline-flex items-center justify-center whitespace-nowrap">{children}</span>
       {!loading && rightIcon}
     </button>
   ),
