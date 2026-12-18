@@ -7,6 +7,7 @@ import { useAuthStore } from '@/store/authStore';
 import { useLocaleStore } from '@/store/localeStore';
 import { useLocationStore } from '@/store/locationStore';
 import { usersService } from '@/services/users.service';
+import apiClient from '@/lib/api-client';
 import { normalizeLocale } from '@/lib/i18n/messages';
 import { getStoredLocale, hasStoredLocale, setStoredLocale } from '@/lib/i18n/useI18n';
 
@@ -31,7 +32,28 @@ export function AuthHydration({ children }: { children: React.ReactNode }) {
     (async () => {
       try {
         const stored = getStoredUser();
-        if (stored) {
+        let storeDefaultLocale: ReturnType<typeof normalizeLocale> | null = null;
+        try {
+          const langRes = await apiClient.get('/content/languages');
+          const rawDefault = langRes?.data?.data?.defaultLocale;
+          if (rawDefault) {
+            storeDefaultLocale = normalizeLocale(rawDefault);
+          }
+        } catch {
+          /* fallback to local/user preference */
+        }
+
+        const prevStoreDefault =
+          typeof window !== 'undefined' ? window.localStorage.getItem('tapi_store_default_lang') : null;
+        const storeDefaultChanged = Boolean(storeDefaultLocale && storeDefaultLocale !== prevStoreDefault);
+        if (storeDefaultLocale && typeof window !== 'undefined') {
+          window.localStorage.setItem('tapi_store_default_lang', storeDefaultLocale);
+        }
+
+        if (storeDefaultLocale && (storeDefaultChanged || !hasStoredLocale())) {
+          setStoredLocale(storeDefaultLocale);
+          setLocale(storeDefaultLocale);
+        } else if (stored) {
           setUser(stored);
           if (!hasStoredLocale() && stored.languagePref) {
             const loc = normalizeLocale(stored.languagePref);
@@ -46,6 +68,10 @@ export function AuthHydration({ children }: { children: React.ReactNode }) {
           const loc = getStoredLocale();
           setStoredLocale(loc);
           setLocale(loc);
+        }
+
+        if (stored) {
+          setUser(stored);
         }
 
         if (isAuthenticated()) {

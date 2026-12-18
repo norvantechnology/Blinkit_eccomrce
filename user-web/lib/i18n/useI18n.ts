@@ -52,7 +52,9 @@ export function useI18n() {
   const setLocaleState = useLocaleStore((s) => s.setLocale);
 
   useEffect(() => {
-    setStoredLocale(locale);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = locale;
+    }
   }, [locale]);
 
   const setLanguage = useCallback(

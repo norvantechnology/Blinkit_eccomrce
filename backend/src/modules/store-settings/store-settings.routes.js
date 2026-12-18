@@ -1,6 +1,7 @@
 const { Router } = require('express');
 const controller = require('./store-settings.controller');
 const usefulLinksService = require('./useful-links.service');
+const adminOpsService = require('../admin-ops/admin-ops.service');
 const { success } = require('../../utils/response');
 const validator = require('./store-settings.validator');
 const validateRequest = require('../../middlewares/validateRequest');
@@ -20,6 +21,16 @@ publicRouter.get('/useful-links', async (_req, res, next) => {
 publicRouter.get('/useful-links/:slug', async (req, res, next) => {
   try {
     return success(res, { page: await usefulLinksService.getPublicPageBySlug(req.params.slug) });
+  } catch (err) {
+    next(err);
+  }
+});
+publicRouter.get('/languages', async (_req, res, next) => {
+  try {
+    const languages = await adminOpsService.getLanguages();
+    const active = languages.filter((l) => l.isActive);
+    const def = active.find((l) => l.isDefault) || active[0] || { code: 'en' };
+    return success(res, { languages: active, defaultLocale: def.code || 'en' });
   } catch (err) {
     next(err);
   }
