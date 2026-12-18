@@ -7,6 +7,7 @@ import { useCartStore } from '@/store/cartStore';
 import { useLocationStore } from '@/store/locationStore';
 import { blinkitTokens } from '@/lib/design-tokens';
 import { getDeliveryTimerIcon } from '@/lib/eta';
+import { useI18n } from '@/lib/i18n/useI18n';
 import { cn } from '@/lib/utils';
 
 function formatInr(n: number | null | undefined) {
@@ -22,6 +23,7 @@ type Props = {
 
 /** Blinkit PLP / shelf product card - image, ETA chip, name, size, price, ADD stepper. */
 export function ProductCard({ product, className, etaMinutes }: Props) {
+  const { t } = useI18n();
   const storeEta = useLocationStore((s) => s.location?.etaMinutes ?? blinkitTokens.deliveryEtaMinutes);
   const displayEta = etaMinutes ?? storeEta;
   const cart = useCartStore((s) => s.cart);
@@ -114,7 +116,7 @@ export function ProductCard({ product, className, etaMinutes }: Props) {
                 />
               </svg>
               <span className="bk-pcard__off-text">
-                {discount}%<br />OFF
+                {discount}%<br />{t('product.off')}
               </span>
             </div>
           ) : null}
@@ -133,7 +135,7 @@ export function ProductCard({ product, className, etaMinutes }: Props) {
               width={10}
               height={10}
             />
-            {displayEta} MINS
+            {t('product.mins', { n: displayEta })}
           </span>
           <h3 className="bk-pcard__name">{product.name}</h3>
           <p className="bk-pcard__size">{variant?.weightOrSize || '—'}</p>
@@ -146,7 +148,7 @@ export function ProductCard({ product, className, etaMinutes }: Props) {
             </div>
 
             {outOfStock ? (
-              <span className="bk-pcard__oos">Out of stock</span>
+              <span className="bk-pcard__oos">{t('product.outOfStock')}</span>
             ) : qty > 0 ? (
               <div className="bk-pcard__stepper" role="group" aria-label="Quantity">
                 <button type="button" className="bk-pcard__step" onClick={onDec} aria-label="Decrease">
@@ -159,7 +161,7 @@ export function ProductCard({ product, className, etaMinutes }: Props) {
               </div>
             ) : (
               <button type="button" className="bk-pcard__add" onClick={onAdd} disabled={mutating}>
-                ADD
+                {t('product.add')}
               </button>
             )}
           </div>

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n/useI18n';
+import type { MessageKey } from '@/lib/i18n/messages';
 import { BRAND_ASSETS } from '@/lib/brand-assets';
 import { productsService, type Category } from '@/services/products.service';
 import apiClient from '@/lib/api-client';
@@ -145,13 +146,18 @@ export function Footer() {
                 </Link>
               </div>
               <ul className="bk-footer__cats">
-                {categories.map((cat) => (
-                  <li key={cat.id} className="bk-footer__item">
-                    <Link href={`/c/${cat.slug}`} className="bk-footer__link">
-                      {cat.name}
-                    </Link>
-                  </li>
-                ))}
+                {categories.map((cat) => {
+                  const catKey = `cat.${cat.slug}` as MessageKey;
+                  const translated = t(catKey);
+                  const label = translated !== catKey ? translated : cat.name;
+                  return (
+                    <li key={cat.id} className="bk-footer__item">
+                      <Link href={`/c/${cat.slug}`} className="bk-footer__link">
+                        {label}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </div>

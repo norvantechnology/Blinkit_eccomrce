@@ -9,6 +9,7 @@ import { ProfileButton } from '@/components/layout/ProfileButton';
 import { CartButton, MobileCartBar } from '@/components/layout/CartButton';
 import { useAuthStore } from '@/store/authStore';
 import { useUiStore } from '@/store/uiStore';
+import { useI18n } from '@/lib/i18n/useI18n';
 import { cn } from '@/lib/utils';
 import '@/styles/blinkit-chrome.css';
 
@@ -17,6 +18,7 @@ import '@/styles/blinkit-chrome.css';
  * with .bk-header__row { display:flex } or both layouts render).
  */
 export function Header() {
+  const { t } = useI18n();
   const pathname = usePathname();
   const router = useRouter();
   const isFaq = pathname === '/faq';
@@ -85,7 +87,7 @@ export function Header() {
             </span>
           </button>
           {pathname === '/cart' ? (
-            <span className="bk-mobile-compact-title">My Cart</span>
+            <span className="bk-mobile-compact-title">{t('header.cart')}</span>
           ) : (
             <div className="bk-mobile-compact-loc">
               <LocationBar />

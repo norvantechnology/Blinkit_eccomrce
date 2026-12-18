@@ -3,14 +3,15 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useI18n } from '@/lib/i18n/useI18n';
+import type { MessageKey } from '@/lib/i18n/messages';
 import { homeService, productsService, type HomeFeed, type ProductCard } from '@/services/products.service';
 import { ProductShelf } from '@/components/product/ProductShelf';
 import { RECIPES } from '@/lib/recipes';
 import '@/styles/blinkit-catalog.css';
 
-const MOBILE_CATEGORY_GROUPS: ReadonlyArray<{ title: string; slugs: string[] }> = [
+const MOBILE_CATEGORY_GROUPS: ReadonlyArray<{ titleKey: MessageKey; slugs: string[] }> = [
   {
-    title: 'Grocery & Kitchen',
+    titleKey: 'home.group.grocery',
     slugs: [
       'fruits-vegetables',
       'dairy-bread-eggs',
@@ -23,7 +24,7 @@ const MOBILE_CATEGORY_GROUPS: ReadonlyArray<{ title: string; slugs: string[] }> 
     ],
   },
   {
-    title: 'Snacks & Drinks',
+    titleKey: 'home.group.snacks',
     slugs: [
       'cold-drinks-juices',
       'snacks-munchies',
@@ -36,7 +37,7 @@ const MOBILE_CATEGORY_GROUPS: ReadonlyArray<{ title: string; slugs: string[] }> 
     ],
   },
   {
-    title: 'Beauty & Personal Care',
+    titleKey: 'home.group.beauty',
     slugs: [
       'personal-care',
       'baby-care',
@@ -45,7 +46,7 @@ const MOBILE_CATEGORY_GROUPS: ReadonlyArray<{ title: string; slugs: string[] }> 
     ],
   },
   {
-    title: 'Household Essentials',
+    titleKey: 'home.group.household',
     slugs: [
       'cleaning-essentials',
       'home-office',
@@ -57,13 +58,13 @@ const MOBILE_CATEGORY_GROUPS: ReadonlyArray<{ title: string; slugs: string[] }> 
 
 const S3_CATALOG_BASE = 'https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog';
 
-const MOBILE_STORES: ReadonlyArray<{ title: string; href: string; img: string; bg: string }> = [
-  { title: 'Pet Store', href: '/c/pet-care', img: `${S3_CATALOG_BASE}/c-pet-care.png`, bg: '#fff3d6' },
-  { title: 'Beauty Store', href: '/c/personal-care', img: `${S3_CATALOG_BASE}/c-personal-care.png`, bg: '#fce8f3' },
-  { title: 'Print Store', href: '/c/print-store', img: `${S3_CATALOG_BASE}/c-print-store.jpg`, bg: '#e8f1ff' },
-  { title: 'Pharma Store', href: '/c/pharma-wellness', img: `${S3_CATALOG_BASE}/c-pharma-wellness.png`, bg: '#e6f9ef' },
-  { title: 'Baby Store', href: '/c/baby-care', img: `${S3_CATALOG_BASE}/c-baby-care.png`, bg: '#eaf6ff' },
-  { title: 'Home Store', href: '/c/home-office', img: `${S3_CATALOG_BASE}/c-home-office.png`, bg: '#f3efff' },
+const MOBILE_STORES: ReadonlyArray<{ titleKey: MessageKey; href: string; img: string; bg: string }> = [
+  { titleKey: 'home.store.pet', href: '/c/pet-care', img: `${S3_CATALOG_BASE}/c-pet-care.png`, bg: '#fff3d6' },
+  { titleKey: 'home.store.beauty', href: '/c/personal-care', img: `${S3_CATALOG_BASE}/c-personal-care.png`, bg: '#fce8f3' },
+  { titleKey: 'home.store.print', href: '/c/print-store', img: `${S3_CATALOG_BASE}/c-print-store.jpg`, bg: '#e8f1ff' },
+  { titleKey: 'home.store.pharma', href: '/c/pharma-wellness', img: `${S3_CATALOG_BASE}/c-pharma-wellness.png`, bg: '#e6f9ef' },
+  { titleKey: 'home.store.baby', href: '/c/baby-care', img: `${S3_CATALOG_BASE}/c-baby-care.png`, bg: '#eaf6ff' },
+  { titleKey: 'home.store.home', href: '/c/home-office', img: `${S3_CATALOG_BASE}/c-home-office.png`, bg: '#f3efff' },
 ];
 
 const COOKING_IDEAS = RECIPES.map((r) => ({
@@ -72,11 +73,11 @@ const COOKING_IDEAS = RECIPES.map((r) => ({
   href: `/recipe/${r.slug}`,
 }));
 
-const CLEAN_HOME_CARDS: ReadonlyArray<{ title: string; img: string; href: string }> = [
-  { title: 'Surface Cleaners', img: `${S3_CATALOG_BASE}/clean-surface.png`, href: '/c/cleaning-essentials' },
-  { title: 'Cleaning Tools', img: `${S3_CATALOG_BASE}/clean-tools.png`, href: '/c/cleaning-essentials' },
-  { title: 'Trash Disposal', img: `${S3_CATALOG_BASE}/clean-trash.png`, href: '/c/cleaning-essentials' },
-  { title: 'Cleaning Gadgets', img: `${S3_CATALOG_BASE}/clean-gadgets.png`, href: '/c/cleaning-essentials' },
+const CLEAN_HOME_CARDS: ReadonlyArray<{ titleKey: MessageKey; img: string; href: string }> = [
+  { titleKey: 'home.clean.surface', img: `${S3_CATALOG_BASE}/clean-surface.png`, href: '/c/cleaning-essentials' },
+  { titleKey: 'home.clean.tools', img: `${S3_CATALOG_BASE}/clean-tools.png`, href: '/c/cleaning-essentials' },
+  { titleKey: 'home.clean.trash', img: `${S3_CATALOG_BASE}/clean-trash.png`, href: '/c/cleaning-essentials' },
+  { titleKey: 'home.clean.gadgets', img: `${S3_CATALOG_BASE}/clean-gadgets.png`, href: '/c/cleaning-essentials' },
 ];
 
 function resolveLocalPromoImage(url: string): string {
@@ -191,27 +192,32 @@ export function HomeContent() {
       ) : null}
 
       <section id="categories" className="bk-home__cats scroll-mt-24">
-        {categories.map((cat) => (
-          <Link
-            key={cat.id}
-            href={`/c/${cat.slug}`}
-            className="bk-home__cat"
-            title={cat.name}
-          >
-            <span className="bk-home__cat-tile">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={
-                  cat.imageUrl?.startsWith('/catalog/') && !cat.imageUrl.includes('?')
-                    ? `${cat.imageUrl}?v=2`
-                    : cat.imageUrl || ''
-                }
-                alt=""
-              />
-            </span>
-            <span className="bk-home__cat-label">{formatCategoryTwoLines(cat.slug, cat.name)}</span>
-          </Link>
-        ))}
+        {categories.map((cat) => {
+          const catKey = `cat.${cat.slug}` as MessageKey;
+          const translated = t(catKey);
+          const catName = translated !== catKey ? translated : cat.name;
+          return (
+            <Link
+              key={cat.id}
+              href={`/c/${cat.slug}`}
+              className="bk-home__cat"
+              title={catName}
+            >
+              <span className="bk-home__cat-tile">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={
+                    cat.imageUrl?.startsWith('/catalog/') && !cat.imageUrl.includes('?')
+                      ? `${cat.imageUrl}?v=2`
+                      : cat.imageUrl || ''
+                  }
+                  alt=""
+                />
+              </span>
+              <span className="bk-home__cat-label">{formatCategoryTwoLines(cat.slug, catName)}</span>
+            </Link>
+          );
+        })}
       </section>
 
       {/* Mobile iPhone-16 grouped categories (Grocery & Kitchen, Snacks & Drinks, Beauty & Household) */}
@@ -223,48 +229,57 @@ export function HomeContent() {
               .map((slug) => bySlug.get(slug))
               .filter((c): c is NonNullable<typeof c> => Boolean(c));
             if (!groupCats.length) return null;
+            const grpTitle = t(grp.titleKey);
             return (
-              <section key={grp.title} className="bk-home__mgroup">
-                <h2 className="bk-home__mgroup-title">{grp.title}</h2>
+              <section key={grp.titleKey} className="bk-home__mgroup">
+                <h2 className="bk-home__mgroup-title">{grpTitle}</h2>
                 <div className="bk-home__mgroup-grid">
-                  {groupCats.map((cat) => (
-                    <Link key={cat.id} href={`/c/${cat.slug}`} className="bk-home__cat" title={cat.name}>
-                      <span className="bk-home__cat-tile">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={
-                            cat.imageUrl?.startsWith('/catalog/') && !cat.imageUrl.includes('?')
-                              ? `${cat.imageUrl}?v=2`
-                              : cat.imageUrl || ''
-                          }
-                          alt=""
-                        />
-                      </span>
-                      <span className="bk-home__cat-label">
-                        {formatCategoryTwoLines(cat.slug, cat.name)}
-                      </span>
-                    </Link>
-                  ))}
+                  {groupCats.map((cat) => {
+                    const catKey = `cat.${cat.slug}` as MessageKey;
+                    const translated = t(catKey);
+                    const catName = translated !== catKey ? translated : cat.name;
+                    return (
+                      <Link key={cat.id} href={`/c/${cat.slug}`} className="bk-home__cat" title={catName}>
+                        <span className="bk-home__cat-tile">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={
+                              cat.imageUrl?.startsWith('/catalog/') && !cat.imageUrl.includes('?')
+                                ? `${cat.imageUrl}?v=2`
+                                : cat.imageUrl || ''
+                            }
+                            alt=""
+                          />
+                        </span>
+                        <span className="bk-home__cat-label">
+                          {formatCategoryTwoLines(cat.slug, catName)}
+                        </span>
+                      </Link>
+                    );
+                  })}
                 </div>
               </section>
             );
           })}
-          <section className="bk-home__mgroup" aria-label="Shop by store">
-            <h2 className="bk-home__mgroup-title">Shop by store</h2>
+          <section className="bk-home__mgroup" aria-label={t('home.shopByStore')}>
+            <h2 className="bk-home__mgroup-title">{t('home.shopByStore')}</h2>
             <div className="bk-home__mstore-row no-scrollbar">
-              {MOBILE_STORES.map((st) => (
-                <Link
-                  key={st.title}
-                  href={st.href}
-                  className="bk-home__mstore-card"
-                >
-                  <span className="bk-home__mstore-box" style={{ backgroundColor: st.bg }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={st.img} alt="" className="bk-home__mstore-img" />
-                  </span>
-                  <span className="bk-home__mstore-title">{st.title}</span>
-                </Link>
-              ))}
+              {MOBILE_STORES.map((st) => {
+                const stTitle = t(st.titleKey);
+                return (
+                  <Link
+                    key={st.titleKey}
+                    href={st.href}
+                    className="bk-home__mstore-card"
+                  >
+                    <span className="bk-home__mstore-box" style={{ backgroundColor: st.bg }}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={st.img} alt="" className="bk-home__mstore-img" />
+                    </span>
+                    <span className="bk-home__mstore-title">{stTitle}</span>
+                  </Link>
+                );
+              })}
             </div>
           </section>
         </div>
@@ -272,13 +287,13 @@ export function HomeContent() {
 
       {error ? <p className="bk-plp__empty">{error}</p> : null}
 
-      {!feed && !error ? <p className="bk-plp__loading">Loading products…</p> : null}
+      {!feed && !error ? <p className="bk-plp__loading">{t('home.loadingProducts')}</p> : null}
 
       <div className="bk-home__mobile-shelves">
         {hotDeals.length ? (
           <ProductShelf
             id="mobile-hot-deals"
-            title="Hot deals"
+            title={t('home.hotDeals')}
             seeAllHref="/c/fruits-vegetables"
             products={hotDeals}
           />
@@ -286,7 +301,7 @@ export function HomeContent() {
         {freshNeeds.length ? (
           <ProductShelf
             id="mobile-fresh-needs"
-            title="Your daily fresh needs"
+            title={t('home.dailyFresh')}
             seeAllHref="/c/fruits-vegetables"
             products={freshNeeds}
           />
@@ -294,7 +309,7 @@ export function HomeContent() {
         {snackAway.length ? (
           <ProductShelf
             id="mobile-snack-it-away"
-            title="Snack it away"
+            title={t('home.snackAway')}
             seeAllHref="/c/snacks-munchies"
             products={snackAway}
           />
@@ -302,29 +317,34 @@ export function HomeContent() {
         {dailyProducts.length ? (
           <ProductShelf
             id="mobile-daily-products"
-            title="Dairy products for you"
+            title={t('home.dailyProducts')}
             seeAllHref="/c/dairy-bread-eggs"
             products={dailyProducts}
           />
         ) : null}
       </div>
 
-      {shelves.map((shelf) => (
-        <ProductShelf
-          key={shelf.id}
-          id={shelf.id}
-          title={shelf.title}
-          products={shelf.products}
-          seeAllHref={`/c/${shelf.id}`}
-        />
-      ))}
+      {shelves.map((shelf) => {
+        const shelfKey = `cat.${shelf.id}` as MessageKey;
+        const translatedShelf = t(shelfKey);
+        const shelfTitle = translatedShelf !== shelfKey ? translatedShelf : shelf.title;
+        return (
+          <ProductShelf
+            key={shelf.id}
+            id={shelf.id}
+            title={shelfTitle}
+            products={shelf.products}
+            seeAllHref={`/c/${shelf.id}`}
+          />
+        );
+      })}
 
       <div className="bk-home__mobile-shelves">
-        <section className="bk-home__cooking" aria-label="Cooking ideas">
+        <section className="bk-home__cooking" aria-label={t('home.cookingIdeas')}>
           <div className="bk-home__cooking-head">
-            <h2 className="bk-home__cooking-title">Cooking ideas</h2>
+            <h2 className="bk-home__cooking-title">{t('home.cookingIdeas')}</h2>
             <Link href="/cooking-ideas" className="bk-home__cooking-seeall">
-              see all
+              {t('shelf.seeAll')}
             </Link>
           </div>
           <div className="bk-home__cooking-row no-scrollbar">
@@ -348,13 +368,16 @@ export function HomeContent() {
             />
           </Link>
           <div className="bk-home__clean-grid">
-            {CLEAN_HOME_CARDS.map((card) => (
-              <Link key={card.title} href={card.href} className="bk-home__clean-card">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={card.img} alt={card.title} className="bk-home__clean-img" />
-                <span className="bk-home__clean-label">{card.title}</span>
-              </Link>
-            ))}
+            {CLEAN_HOME_CARDS.map((card) => {
+              const cardTitle = t(card.titleKey);
+              return (
+                <Link key={card.titleKey} href={card.href} className="bk-home__clean-card">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={card.img} alt={cardTitle} className="bk-home__clean-img" />
+                  <span className="bk-home__clean-label">{cardTitle}</span>
+                </Link>
+              );
+            })}
           </div>
         </section>
       </div>

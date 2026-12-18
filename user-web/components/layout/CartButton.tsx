@@ -58,6 +58,7 @@ export function CartButton({ className }: { className?: string }) {
 
 /** MobileCartBar - Blinkit floating bottom green cart bar (<=1020px). */
 export function MobileCartBar() {
+  const { t } = useI18n();
   const pathname = usePathname();
   const cart = useCartStore((s) => s.cart);
   const cartDrawerOpen = useUiStore((s) => s.cartDrawerOpen);
@@ -125,7 +126,7 @@ export function MobileCartBar() {
           {enabled ? (
             <>
               <span className="bk-mobile-cartbar__count">
-                {count} item{count === 1 ? '' : 's'}
+                {count === 1 ? t('cart.item', { n: count }) : t('cart.items', { n: count })}
               </span>
               <span className="bk-mobile-cartbar__total">
                 <span className="bk-mobile-cartbar__rupee">₹</span>
@@ -133,12 +134,12 @@ export function MobileCartBar() {
               </span>
             </>
           ) : (
-            <span className="bk-mobile-cartbar__total">My Cart</span>
+            <span className="bk-mobile-cartbar__total">{t('header.cart')}</span>
           )}
         </span>
       </span>
       <span className="bk-mobile-cartbar__cta">
-        View Cart
+        {t('cart.viewCart')}
         <span className="bk-mobile-cartbar__arrow" aria-hidden />
       </span>
     </button>

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ProductCard as ProductCardType } from '@/services/products.service';
 import { ProductCard } from '@/components/product/ProductCard';
+import { useI18n } from '@/lib/i18n/useI18n';
 
 type Props = {
   id?: string;
@@ -13,6 +14,7 @@ type Props = {
 };
 
 export function ProductShelf({ id, title, products, seeAllHref }: Props) {
+  const { t } = useI18n();
   const railRef = useRef<HTMLDivElement | null>(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
@@ -49,7 +51,7 @@ export function ProductShelf({ id, title, products, seeAllHref }: Props) {
         <h2 className="bk-shelf__title">{title}</h2>
         {seeAllHref ? (
           <Link href={seeAllHref} className="bk-shelf__see">
-            see all
+            {t('shelf.seeAll')}
           </Link>
         ) : null}
       </div>
