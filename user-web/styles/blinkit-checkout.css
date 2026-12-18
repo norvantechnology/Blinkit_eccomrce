@@ -567,7 +567,7 @@
     height: auto;
     min-height: 61.59px;
     padding: 20px 24px;
-    font-family: Okra, Helvetica, sans-serif;
+    font-family: var(--bk-font);
     font-size: 18px;
     font-weight: 400;
     line-height: 21.6px;

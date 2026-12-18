@@ -116,7 +116,7 @@
 /* -- Login layout -- */
 .login {
   margin: auto;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 @media screen and (min-width: 1020px) {
@@ -247,7 +247,7 @@
 /* -- Typography -- */
 .login-help {
   display: block;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 16px;
   line-height: 1.6;
   color: #333;
@@ -262,7 +262,7 @@
 .login-head__text,
 .modal-content--login h2.login-head__text {
   color: #333;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 24px;
   line-height: normal;
   margin: 0;
@@ -309,7 +309,7 @@
   border-radius: 8px;
   background: transparent;
   color: #666;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -367,7 +367,7 @@
   background: transparent;
   box-shadow: none;
   color: #1f1f1f;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 14px;
   font-weight: 600;
   line-height: normal;
@@ -400,7 +400,7 @@
   border-radius: 6px;
   background: transparent;
   color: #333;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 14px;
   font-weight: 600;
   cursor: default;
@@ -448,7 +448,7 @@
   border-radius: 12px;
   background: #fff;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 .login-country__search {
@@ -544,7 +544,7 @@
   font-size: 14px;
   outline: 0;
   padding: 12px 10px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 /* Name / non-phone fields: same chrome, no +91 gutter */
@@ -561,7 +561,7 @@
   background: #fff;
   color: #333;
   font-weight: 600;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   height: auto !important;
   min-height: 0 !important;
   line-height: normal !important;
@@ -585,7 +585,7 @@
   color: #fff;
   border-radius: 12px;
   outline: none;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 14px !important;
   text-align: center;
   padding: 16px !important;
@@ -646,7 +646,7 @@
   color: #696969;
   font-size: 12px;
   line-height: 1.5;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 .PhoneNumberLogin__Links {
@@ -704,7 +704,7 @@
   color: #0c831f;
   font-size: 14px;
   font-weight: 600;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   cursor: pointer;
   text-align: center;
 }
@@ -724,7 +724,7 @@
   line-height: 1.6;
   color: #333333;
   text-align: center;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 .otp-msg__phone {
@@ -742,7 +742,7 @@
   padding: 0;
   color: #0c831f;
   font-size: inherit;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
@@ -763,7 +763,7 @@
   margin: 12px 0 0;
   padding: 0 16px;
   text-align: center;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 13px;
   font-weight: 500;
   line-height: 18px;
@@ -804,7 +804,7 @@
   cursor: text;
   font-size: 16px;
   font-weight: 600;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   text-align: center;
   width: 42px;
   flex: 0 0 42px;
@@ -854,7 +854,7 @@
   text-align: center;
   width: 100%;
   margin: 0;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   background: none;
   border: 0;
   font-weight: 500;
@@ -1015,7 +1015,7 @@
   text-align: center;
   width: 100%;
   z-index: 1;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 @media screen and (min-width: 1020px) {
@@ -1095,7 +1095,7 @@
 
 .login-success__text {
   margin-top: 24px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 14px;
   font-weight: 500;
   line-height: 18px;

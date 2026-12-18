@@ -974,7 +974,7 @@
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 .bk-loc-confirm__text {
@@ -1035,7 +1035,7 @@
   background: #fff;
   box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.28);
   box-sizing: border-box;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 /* Laptop: same spot and width as the Change Location popup it replaces */

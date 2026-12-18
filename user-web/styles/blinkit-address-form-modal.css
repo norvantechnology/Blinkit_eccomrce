@@ -25,7 +25,7 @@
   height: 600px;
   display: flex;
   overflow: hidden;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   outline: none;
 }
 
@@ -253,7 +253,7 @@
   color: #4f4f4f;
   font-size: 15px;
   font-weight: 500;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -277,7 +277,7 @@
   outline: none;
   background: transparent;
   width: 100%;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   box-sizing: border-box;
 }
 
@@ -331,7 +331,7 @@
   border: 0;
   background: #fff;
   cursor: pointer;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 .bk-addr-suggestions button:hover {
@@ -388,7 +388,7 @@
   left: 12px;
   height: 30px;
   box-sizing: border-box;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 @media (max-width: 1020px) {
@@ -534,7 +534,7 @@
   background-color: white;
   top: 0;
   z-index: 1;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 .AddressForm__AddressFormWrapper-sc-12jjkjl-5,
@@ -598,7 +598,7 @@
   text-align: center;
   font-size: 12px;
   font-weight: 500;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 .AddressForm__LocationTag-sc-12jjkjl-4.is-selected,
@@ -657,7 +657,7 @@
   display: block;
   width: 100%;
   box-sizing: border-box;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   background: none;
   border: 1px solid #b8b8b8;
   border-radius: 10px;
@@ -703,7 +703,7 @@
   top: 13px;
   transition: 300ms ease all;
   -webkit-transition: 300ms ease all;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 .TextInput__StyledTextInput-sc-abdg41-0 > input:focus ~ .TextInput__Label-sc-abdg41-1,
@@ -802,7 +802,7 @@
   cursor: pointer;
   border: 0;
   width: 100%;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 .StickyFooterComponent__SaveAddressButton-sc-13bkdgz-1:disabled,
@@ -828,7 +828,7 @@
   justify-content: center;
   padding: 0;
   box-sizing: border-box;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   background: transparent;
 }
 
@@ -904,7 +904,7 @@
   font-weight: 700;
   line-height: 20px;
   padding-right: 24px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 .bk-addr-mobile-map .styles__MapContainer-sc-cc1wzf-13,
@@ -1487,7 +1487,7 @@
   color: #4a4a4a;
   font-size: 12px;
   line-height: 16px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 .bk-addr-gps-msg.is-error {
@@ -1539,7 +1539,7 @@
   border-radius: 8px;
   background: #1c1c1c;
   color: #fff;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 11px;
   line-height: 14px;
   white-space: nowrap;
@@ -1615,7 +1615,7 @@
   border-radius: 8px;
   background: #1c1c1c;
   color: #fff;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 11px;
   line-height: 14px;
   white-space: nowrap;

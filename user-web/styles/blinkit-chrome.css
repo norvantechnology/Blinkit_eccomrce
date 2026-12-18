@@ -8,7 +8,7 @@
   top: 0;
   width: 100%;
   z-index: 1000;
-  font-family: var(--bk-font, Okra, sans-serif);
+  font-family: var(--bk-font);
 }
 
 /* Location picker open - header drops under full-page overlay (z 2002) */
@@ -348,7 +348,7 @@
 
 /* LocationBar__Title (gccyuD) — 18px Okra 800, #000000, 6px bottom margin */
 .bk-location__title {
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 18px;
   font-weight: 800;
   color: rgb(0, 0, 0);
@@ -380,7 +380,7 @@
 /* LocationBar__Subtitle (bdWwbr) — 13px Okra 400, #000000, line-height 14.95px */
 .bk-location__sub {
   color: rgb(0, 0, 0);
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-weight: 400;
   clear: both;
   display: inline-block;
@@ -761,7 +761,7 @@
   .bk-header--search .bk-search__input {
     padding: 1px 2px;
     background: #ffffff;
-    font-family: Okra, Helvetica, sans-serif;
+    font-family: var(--bk-font);
     font-size: 14px;
     line-height: 18px;
     color: #000000;
@@ -852,7 +852,7 @@
   text-decoration: none;
   border: 0;
   background: transparent;
-  font-family: Okra-Regular, var(--bk-font, Okra, sans-serif);
+  font-family: Okra-Regular, var(--bk-font);
   font-size: 18px;
   font-weight: 400;
   color: #363636;
@@ -892,7 +892,7 @@
   font-size: var(--bk-fs-profile, 18px);
   font-weight: 400;
   color: #363636;
-  font-family: Okra-Regular, Okra, var(--bk-font, sans-serif);
+  font-family: Okra-Regular, Okra, var(--bk-font);
   line-height: 1.2;
   transform: translateY(1px);
 }
@@ -1229,7 +1229,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-family: Okra, Helvetica, sans-serif;
+    font-family: Okra, Helvetica;
     box-sizing: border-box;
     cursor: pointer;
   }
@@ -1269,7 +1269,7 @@
   }
 
   .bk-mobile-cartbar__count {
-    font-family: Okra-Regular, Okra, Helvetica, sans-serif;
+    font-family: Okra-Regular, Okra, Helvetica;
     font-size: 12px;
     font-weight: 500;
     line-height: 14px;
@@ -1278,7 +1278,7 @@
   }
 
   .bk-mobile-cartbar__total {
-    font-family: Okra-Regular, Okra, Helvetica, sans-serif;
+    font-family: Okra-Regular, Okra, Helvetica;
     font-size: 15px;
     font-weight: 500;
     line-height: 20px;
@@ -1295,7 +1295,7 @@
     display: inline-flex;
     align-items: center;
     height: 36px;
-    font-family: Okra-Regular, Okra, Helvetica, sans-serif;
+    font-family: Okra-Regular, Okra, Helvetica;
     font-size: 17px;
     font-weight: 400;
     line-height: 22px;
@@ -1389,7 +1389,7 @@
 
   .bk-mobile-compact-title {
     flex: 1;
-    font-family: 'Okra', Helvetica, sans-serif;
+    font-family: 'Okra', Helvetica;
     font-size: 16px;
     font-weight: 700;
     color: #1f1f1f;
@@ -1462,7 +1462,7 @@
   border: 0;
   background: transparent;
   color: #1f1f1f;
-  font-family: Okra, Okra-Bold, var(--bk-font, sans-serif);
+  font-family: Okra, Okra-Bold, var(--bk-font);
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -1509,7 +1509,7 @@
   border: 0;
   background: #fff;
   text-align: left;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 13px;
   font-weight: 400;
   color: #1c1c1c;

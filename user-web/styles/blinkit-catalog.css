@@ -19,7 +19,7 @@
 
 .bk-shelf__title {
   margin: 0;
-  font-family: Okra, var(--bk-font, sans-serif);
+  font-family: Okra, var(--bk-font);
   font-size: 20px;
   font-weight: 700;
   line-height: 1.25;
@@ -54,7 +54,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 16px;
   font-weight: 500;
   line-height: 24px;
@@ -255,7 +255,7 @@
   border-radius: 4px;
   background: rgb(248, 248, 248);
   color: rgb(54, 54, 54);
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 9px;
   font-weight: 700;
   line-height: 10.35px;
@@ -297,7 +297,7 @@
   position: relative;
   z-index: 1;
   padding-bottom: 3px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 9px;
   font-weight: 800;
   line-height: 10px;
@@ -353,7 +353,7 @@
   margin: 0 0 6px;
   min-height: 36px;
   height: 36px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 13px;
   font-weight: 600;
   line-height: 18px;
@@ -366,7 +366,7 @@
 
 .bk-pcard__size {
   margin: 0;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 12px;
   font-weight: 400;
   color: rgb(102, 102, 102);
@@ -393,7 +393,7 @@
 }
 
 .bk-pcard__price {
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 12px;
   font-weight: 600;
   color: rgb(31, 31, 31);
@@ -401,7 +401,7 @@
 }
 
 .bk-pcard__mrp {
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 12px;
   font-weight: 400;
   color: rgb(130, 130, 130);
@@ -420,7 +420,7 @@
   border: 1px solid rgb(49, 134, 22);
   background: rgb(247, 255, 249);
   color: rgb(49, 134, 22);
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 13px;
   font-weight: 600;
   line-height: 14.95px;
@@ -664,7 +664,7 @@
 
 .bk-plp__rail-label {
   width: 80%;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 11px;
   font-weight: 400;
   line-height: 12.65px;
@@ -711,7 +711,7 @@
 
 .bk-plp__title {
   margin: 0;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 13px;
   font-weight: 700;
   line-height: 14.95px;
@@ -722,7 +722,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 12px;
   font-weight: 500;
   color: rgb(105, 105, 105);
@@ -734,7 +734,7 @@
   border: 1px solid rgb(232, 232, 232);
   background: rgb(255, 255, 255);
   padding: 0 8px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 12px;
   font-weight: 600;
   color: rgb(49, 134, 22);
@@ -857,7 +857,7 @@
 
 .bk-plp__seo h2 {
   margin: 0;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 18px;
   font-weight: 700;
   line-height: 21px;
@@ -866,7 +866,7 @@
 
 .bk-plp__seo p {
   margin: 0;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 12px;
   font-weight: 400;
   line-height: 18px;
@@ -890,7 +890,7 @@
   }
 
   .bk-plp__title {
-    font-family: Okra, Helvetica, sans-serif;
+    font-family: Okra, Helvetica;
     font-size: 13px;
     font-weight: 700;
     line-height: 14.95px;
@@ -1261,7 +1261,7 @@
     box-sizing: border-box;
     background: #ffffff;
     border-radius: 12px 12px 0 0;
-    font-family: Okra, Helvetica, sans-serif;
+    font-family: Okra, Helvetica;
     font-size: 11px;
     line-height: 14px;
   }
@@ -1431,7 +1431,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-family: Okra, Helvetica, sans-serif;
+    font-family: Okra, Helvetica;
     font-size: 14px;
     font-weight: 700;
     color: rgb(31, 31, 31);
@@ -1447,7 +1447,7 @@
   }
 
   .bk-pdp__brand-name {
-    font-family: Okra, Helvetica, sans-serif;
+    font-family: Okra, Helvetica;
     font-size: 15px;
     font-weight: 700;
     line-height: 17.25px;
@@ -1455,7 +1455,7 @@
   }
 
   .bk-pdp__brand-sub {
-    font-family: Okra, Helvetica, sans-serif;
+    font-family: Okra, Helvetica;
     font-size: 12px;
     font-weight: 400;
     line-height: 13.8px;
@@ -1756,7 +1756,7 @@
 .bk-pdp__details-heading {
   margin: 0;
   padding: 15px 0 11px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 17px;
   font-weight: 800;
   line-height: 19.55px;
@@ -1778,7 +1778,7 @@
 }
 
 .bk-pdp__detail-label {
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 13px;
   font-weight: 500;
   line-height: 14.95px;
@@ -1786,7 +1786,7 @@
 }
 
 .bk-pdp__detail-value {
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 12px;
   font-weight: 400;
   line-height: 13.8px;
@@ -1802,7 +1802,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 13px;
   font-weight: 500;
   line-height: 14.95px;
@@ -1843,7 +1843,7 @@
 
 .bk-pdp__breadcrumb {
   padding: 12px 12px 0;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;
@@ -1954,7 +1954,7 @@
 
 .bk-pdp__unit-head {
   padding: 8px 12px 6px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 13px;
   font-weight: 600;
   line-height: 14.95px;
@@ -1991,7 +1991,7 @@
 }
 
 .bk-pdp__variant-unit {
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 12px;
   font-weight: 500;
   line-height: 13.8px;
@@ -1999,7 +1999,7 @@
 }
 
 .bk-pdp__variant-price {
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 13px;
   font-weight: 800;
   line-height: 14.95px;
@@ -2042,7 +2042,7 @@
 
 .bk-pdp__size {
   margin: 0;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 13px;
   font-weight: 600;
   line-height: 14.95px;
@@ -2057,7 +2057,7 @@
 }
 
 .bk-pdp__price {
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 15px;
   font-weight: 700;
   line-height: 17.25px;
@@ -2065,7 +2065,7 @@
 }
 
 .bk-pdp__mrp {
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 13px;
   font-weight: 500;
   line-height: 14.95px;
@@ -2085,7 +2085,7 @@
 
 .bk-pdp__tax {
   margin: 0;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 9px;
   font-weight: 500;
   line-height: 10.35px;
@@ -2104,7 +2104,7 @@
   border: 1px solid rgb(49, 134, 22);
   background: rgb(49, 134, 22);
   color: rgb(255, 255, 255);
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 15px;
   font-weight: 700;
   line-height: 17.25px;
@@ -2197,7 +2197,7 @@
   flex: 1;
   text-align: center;
   color: rgb(255, 255, 255);
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 15px;
   font-weight: 700;
   line-height: 17.25px;
@@ -2210,7 +2210,7 @@
 
 .bk-pdp__promises h2 {
   margin: 24px 0 0;
-  font-family: Okra-Bold, Okra, Helvetica, sans-serif;
+  font-family: Okra-Bold, var(--bk-font);
   font-size: 16px;
   font-weight: 500;
   line-height: 18.4px;
@@ -2229,7 +2229,7 @@
 
 .bk-pdp__promise-title {
   margin: 0 0 4px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 12px;
   font-weight: 400;
   line-height: 13.8px;
@@ -2238,7 +2238,7 @@
 
 .bk-pdp__promise-desc {
   margin: 0;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 12px;
   font-weight: 400;
   line-height: 13.8px;
@@ -2264,7 +2264,7 @@
 }
 
 .bk-pdp-shelves .bk-shelf__title {
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 17px;
   font-weight: 800;
   line-height: 19.55px;

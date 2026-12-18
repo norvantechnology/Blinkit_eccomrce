@@ -47,7 +47,7 @@
 /* Category / section titles (Category__Title) */
 .bk-title-lg {
   color: rgb(28, 28, 28);
-  font-family: Okra, Okra-Medium, var(--bk-font, sans-serif);
+  font-family: Okra, Okra-Medium, var(--bk-font);
   font-size: 24px;
   font-weight: 600;
   line-height: 32px;
@@ -55,7 +55,7 @@
 }
 
 .bk-title-md {
-  font-family: Okra, var(--bk-font, sans-serif);
+  font-family: Okra, var(--bk-font);
   font-size: 18px;
   font-weight: 600;
   color: #000;
@@ -64,7 +64,7 @@
 }
 
 .bk-title-page {
-  font-family: Okra, var(--bk-font, sans-serif);
+  font-family: Okra, var(--bk-font);
   font-size: 22px;
   font-weight: 800;
   color: #1f1f1f;
@@ -162,7 +162,7 @@
   .bk-home__mgroup-title {
     margin: 0;
     padding: 16px 4px 12px;
-    font-family: 'Okra', Helvetica, sans-serif;
+    font-family: 'Okra', Helvetica;
     font-size: 17px;
     font-weight: 800;
     line-height: 19.55px;
@@ -284,7 +284,7 @@
 
   .bk-home__cooking-title {
     margin: 0;
-    font-family: 'Okra', Helvetica, sans-serif;
+    font-family: 'Okra', Helvetica;
     font-size: 17px;
     font-weight: 800;
     line-height: 19.55px;
@@ -292,7 +292,7 @@
   }
 
   .bk-home__cooking-seeall {
-    font-family: 'Okra', Helvetica, sans-serif;
+    font-family: 'Okra', Helvetica;
     font-size: 13px;
     font-weight: 600;
     line-height: 18px;
@@ -331,7 +331,7 @@
 
   .bk-home__cooking-name {
     margin-top: 6px;
-    font-family: 'Okra', Helvetica, sans-serif;
+    font-family: 'Okra', Helvetica;
     font-size: 12px;
     font-weight: 500;
     line-height: 15px;
@@ -390,7 +390,7 @@
 
   .bk-home__clean-label {
     margin-top: 5px;
-    font-family: 'Okra', Helvetica, sans-serif;
+    font-family: 'Okra', Helvetica;
     font-size: 12px;
     font-weight: 600;
     line-height: 14px;
@@ -744,7 +744,7 @@
   background: transparent;
   cursor: pointer;
   font-size: 14px;
-  font-family: Okra, var(--bk-font, sans-serif);
+  font-family: Okra, var(--bk-font);
   font-weight: 400;
   color: #666;
   text-decoration: none;
@@ -891,7 +891,7 @@
   border: 1px solid #ccc;
   border-radius: 8px;
   font-size: 14px;
-  font-family: Okra, var(--bk-font, sans-serif);
+  font-family: Okra, var(--bk-font);
   color: #1f1f1f;
   box-sizing: border-box;
   background: #fff;
@@ -915,7 +915,7 @@
   color: #fff;
   font-size: 14px;
   font-weight: 600;
-  font-family: Okra, var(--bk-font, sans-serif);
+  font-family: Okra, var(--bk-font);
   cursor: pointer;
 }
 
@@ -1114,6 +1114,15 @@
 
   .bk-cats-page__title {
     margin-top: 0;
+    font-family: Okra, Okra-Medium, Helvetica, Arial;
+  }
+
+  .bk-cats-dir__link {
+    font-family: Okra, Helvetica, Arial;
+  }
+
+  .bk-cats-dir__link--parent {
+    font-family: Okra, Okra-Bold, Helvetica, Arial;
   }
 }
 

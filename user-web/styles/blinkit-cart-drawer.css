@@ -1986,7 +1986,7 @@
 
 .bk-cdraw__oos-banner-title {
   margin: 0;
-  font-family: "Okra-Bold", Okra, Helvetica, sans-serif;
+  font-family: "Okra-Bold", var(--bk-font);
   font-size: 16px;
   font-weight: 400;
   line-height: 20px;
@@ -1998,7 +1998,7 @@
 
 .bk-cdraw__oos-banner-sub {
   margin: 4px 0 0;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 12px;
   font-weight: 400;
   line-height: 16px;
@@ -2011,7 +2011,7 @@
   border: 0;
   border-radius: 10px;
   background-color: rgb(12, 131, 31);
-  font-family: "Okra-Bold", Okra, Helvetica, sans-serif;
+  font-family: "Okra-Bold", var(--bk-font);
   font-size: 12px;
   font-weight: 400;
   line-height: 16px;
@@ -2050,7 +2050,7 @@
 }
 
 .bk-cdraw__oos-nav-title {
-  font-family: "Okra-Bold", Okra, Helvetica, sans-serif;
+  font-family: "Okra-Bold", var(--bk-font);
   font-size: 16px;
   font-weight: 400;
   line-height: 20px;
@@ -2065,7 +2065,7 @@
 
 .bk-cdraw__oos-info p {
   margin: 0;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 12px;
   font-weight: 400;
   line-height: 16px;
@@ -2101,7 +2101,7 @@
 }
 
 .bk-cdraw__oos-name {
-  font-family: "Okra-Medium", Okra, Helvetica, sans-serif;
+  font-family: "Okra-Medium", var(--bk-font);
   font-size: 12px;
   font-weight: 400;
   line-height: 16px;
@@ -2110,7 +2110,7 @@
 
 .bk-cdraw__oos-price {
   padding-top: 4px;
-  font-family: "Okra-Bold", Okra, Helvetica, sans-serif;
+  font-family: "Okra-Bold", var(--bk-font);
   font-size: 14px;
   font-weight: 400;
   line-height: 18px;
@@ -2124,7 +2124,7 @@
 }
 
 .bk-cdraw__oos-unit {
-  font-family: "Okra-Medium", Okra, Helvetica, sans-serif;
+  font-family: "Okra-Medium", var(--bk-font);
   font-size: 12px;
   font-weight: 400;
   line-height: 16px;
@@ -2132,7 +2132,7 @@
 }
 
 .bk-cdraw__oos-status {
-  font-family: "Okra-Medium", Okra, Helvetica, sans-serif;
+  font-family: "Okra-Medium", var(--bk-font);
   font-size: 12px;
   font-weight: 400;
   line-height: 16px;
@@ -2145,7 +2145,7 @@
   border: 0;
   border-radius: 0;
   background-color: rgb(12, 131, 31);
-  font-family: "Okra-Medium", Okra, Helvetica, sans-serif;
+  font-family: "Okra-Medium", var(--bk-font);
   font-size: 14px;
   font-weight: 400;
   line-height: 18px;

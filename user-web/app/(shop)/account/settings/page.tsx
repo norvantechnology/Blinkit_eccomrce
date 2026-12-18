@@ -35,7 +35,7 @@ export default function PrivacyPage() {
             <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 2 }}>
               <div
                 style={{
-                  fontFamily: 'Okra, Helvetica, sans-serif',
+                  fontFamily: 'var(--bk-font, Okra, Helvetica, sans-serif)',
                   fontSize: 17,
                   fontWeight: 800,
                   lineHeight: '19.55px',
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
               <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 2 }}>
                 <div
                   style={{
-                    fontFamily: 'Okra, Helvetica, sans-serif',
+                    fontFamily: 'var(--bk-font, Okra, Helvetica, sans-serif)',
                     fontSize: 12,
                     fontWeight: 400,
                     lineHeight: '13.8px',
@@ -145,7 +145,7 @@ export default function PrivacyPage() {
               <div style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: 2 }}>
                 <div
                   style={{
-                    fontFamily: 'Okra, Helvetica, sans-serif',
+                    fontFamily: 'var(--bk-font, Okra, Helvetica, sans-serif)',
                     fontSize: 12,
                     fontWeight: 400,
                     lineHeight: '13.8px',
@@ -243,7 +243,7 @@ export default function PrivacyPage() {
                 >
                   <div
                     style={{
-                      fontFamily: 'Okra, Helvetica, sans-serif',
+                      fontFamily: 'var(--bk-font, Okra, Helvetica, sans-serif)',
                       fontSize: 13,
                       fontWeight: 700,
                       lineHeight: '14.95px',
@@ -254,7 +254,7 @@ export default function PrivacyPage() {
                   </div>
                   <div
                     style={{
-                      fontFamily: 'Okra, Helvetica, sans-serif',
+                      fontFamily: 'var(--bk-font, Okra, Helvetica, sans-serif)',
                       fontSize: 11,
                       fontWeight: 400,
                       lineHeight: '12.65px',

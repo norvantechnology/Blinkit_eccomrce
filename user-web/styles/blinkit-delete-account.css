@@ -4,7 +4,7 @@
 
 .bk-privacy {
   padding: 0;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   background: #fff;
   min-height: 567px;
   width: 100%;
@@ -96,7 +96,7 @@
   color: #0c831f;
   font-size: 13px;
   font-weight: 500;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   cursor: pointer;
 }
 
@@ -131,7 +131,7 @@
   text-decoration: none;
   color: inherit;
   text-align: left;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   cursor: pointer;
 }
 
@@ -193,7 +193,7 @@
 .bk-del {
   background: #fff;
   min-height: 60vh;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 .bk-del__intro {
@@ -248,7 +248,7 @@
   border-bottom: 1px solid #eeeeee;
   background: #fff;
   text-align: left;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 13px;
   font-weight: 400;
   color: #1c1c1c;
@@ -301,7 +301,7 @@
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   resize: vertical;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 13px;
   font-weight: 400;
   color: #1c1c1c;
@@ -327,7 +327,7 @@
   border-radius: 8px;
   background: #0c831f;
   color: #fff;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
@@ -472,7 +472,7 @@
   border: 0;
   background: #fff;
   color: #0c831f;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -521,7 +521,7 @@
   color: #333333;
   font-size: 18px;
   font-weight: 600;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   text-align: center;
   outline: 0;
 }
@@ -560,7 +560,7 @@
 
 .bk-del__otp-title {
   margin: 0;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 20px;
   font-weight: 700;
   line-height: 1.3;
@@ -608,7 +608,7 @@
   padding: 0;
   border: 0;
   background: none;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;

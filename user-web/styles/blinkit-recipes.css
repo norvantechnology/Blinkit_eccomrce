@@ -4,7 +4,7 @@
   background: #ffffff;
   min-height: 100vh;
   padding-bottom: 84px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 .bk-cooking-hero {
@@ -126,7 +126,7 @@
   background: #ffffff;
   min-height: 100vh;
   padding-bottom: 92px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 .bk-recipe-wrap {

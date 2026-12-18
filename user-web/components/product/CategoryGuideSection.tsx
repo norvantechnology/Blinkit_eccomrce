@@ -61,7 +61,7 @@ export function CategoryGuideSection({ slug }: { slug: string }) {
           fontWeight: 700,
           lineHeight: '21px',
           color: '#000000',
-          fontFamily: 'Okra, Helvetica, sans-serif',
+          fontFamily: 'var(--bk-font, Okra, Helvetica, sans-serif)',
           margin: '0 0 12px',
         }}
       >

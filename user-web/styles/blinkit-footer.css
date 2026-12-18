@@ -8,7 +8,7 @@
   max-width: 1280px;
   margin: 48px auto 0;
   transition: 0.4s;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   color: #666666;
   font-size: 12px;
   box-sizing: border-box;
@@ -29,7 +29,7 @@
 .bk-footer__inner {
   width: auto;
   margin: 20px auto 40px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 @media (max-width: 1280px) {
@@ -64,7 +64,7 @@
 /* FooterLinks__ListHeading / .aonOx */
 .bk-footer__heading,
 .aonOx {
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-weight: 600;
   color: rgb(0, 0, 0);
   font-size: 18px;
@@ -97,7 +97,7 @@
   cursor: pointer;
   background: none;
   border: 0;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 .bk-footer__see-all:hover {
@@ -187,7 +187,7 @@
   display: inline-block;
   font-size: 14px;
   line-height: 1.15;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   color: #666666;
 }
 
@@ -198,7 +198,7 @@
   font-size: 14px;
   font-weight: 400;
   line-height: 1.15;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   cursor: pointer;
 }
 
@@ -363,7 +363,7 @@
 .bk-footer__disclaimer {
   font-size: 14px;
   color: rgb(102, 102, 102);
-  font-family: OKRA-REGULAR, Okra, Helvetica, sans-serif;
+  font-family: OKRA-REGULAR, var(--bk-font);
   font-weight: 400;
   line-height: 18px;
   margin: 12px;
@@ -402,7 +402,7 @@
 
   .bk-footer__brand-title {
     display: block;
-    font-family: Okra, Helvetica, sans-serif;
+    font-family: Okra, Helvetica;
     font-size: clamp(36px, 10.4vw, 52px);
     font-weight: 800;
     line-height: 1.12;
@@ -508,7 +508,7 @@
     border: 0;
     border-top: 1px solid #eeeeee;
     background: #fff;
-    font-family: Okra, Helvetica, sans-serif;
+    font-family: Okra, Helvetica;
     font-size: 16px;
     font-weight: 600;
     line-height: 18.4px;
@@ -566,7 +566,7 @@
 
   /* Keep Blinkit tokens - heading 18px / #000, see all 16px / #0c831f, links 14px / #666 */
   .bk-footer__heading {
-    font-family: Okra, Helvetica, sans-serif;
+    font-family: Okra, Helvetica;
     font-size: 18px;
     font-weight: 600;
     color: rgb(0, 0, 0);
@@ -588,7 +588,7 @@
     color: #0c831f;
     font-weight: 400;
     line-height: 1.15;
-    font-family: Okra, Helvetica, sans-serif;
+    font-family: Okra, Helvetica;
   }
 
   .bk-footer__col {
@@ -606,7 +606,7 @@
     font-size: 14px;
     line-height: 1.15;
     font-weight: 400;
-    font-family: Okra, Helvetica, sans-serif;
+    font-family: Okra, Helvetica;
   }
 
   .bk-footer__toggle {

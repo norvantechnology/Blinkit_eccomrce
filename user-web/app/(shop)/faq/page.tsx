@@ -118,7 +118,7 @@ export default function FaqPage() {
       style={{
         minHeight: '100vh',
         backgroundColor: 'rgb(245, 245, 245)',
-        fontFamily: 'Okra, Helvetica, sans-serif',
+        fontFamily: 'var(--bk-font, Okra, Helvetica, sans-serif)',
       }}
     >
       {/* Blinkit FAQ corporate yellow header (header#navbar: 51px, #f8cb46) */}
@@ -171,7 +171,7 @@ export default function FaqPage() {
                   href={item.href}
                   style={{
                     display: 'block',
-                    fontFamily: 'Okra, Helvetica, sans-serif',
+                    fontFamily: 'var(--bk-font, Okra, Helvetica, sans-serif)',
                     fontSize: 14,
                     fontWeight: 500,
                     lineHeight: '16px',
@@ -310,7 +310,7 @@ export default function FaqPage() {
                   <span
                     className="bk-faq-cat-title"
                     style={{
-                      fontFamily: 'Okra, Helvetica, sans-serif',
+                      fontFamily: 'var(--bk-font, Okra, Helvetica, sans-serif)',
                       fontSize: 28,
                       fontWeight: 700,
                       lineHeight: '33px',

@@ -67,6 +67,24 @@ h1, h2, h3, .font-extrabold {
   letter-spacing: -0.015em;
 }
 
+@media (max-width: 1020px) {
+  :root {
+    --font-sans: Okra, Helvetica;
+  }
+
+  body,
+  button,
+  input,
+  textarea,
+  select,
+  h1,
+  h2,
+  h3,
+  .font-extrabold {
+    font-family: Okra, Helvetica;
+  }
+}
+
 @keyframes shimmer {
   0% { background-position: -1200px 0; }
   100% { background-position: 1200px 0; }

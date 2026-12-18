@@ -39,7 +39,7 @@
 .UserAddressesV2__MyAddressTitle-sc-bnlqpe-5,
 .bVQOWk,
 .UserAddressesV2__MyAddressTitle {
-  font-family: Okra, Okra-SemiBold, Helvetica, sans-serif;
+  font-family: Okra, Okra-SemiBold, var(--bk-font);
   font-weight: 600;
   font-size: 21px;
   line-height: 28px;
@@ -73,7 +73,7 @@
   color: #267e3e;
   font-size: 15px;
   font-weight: 500;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   border: 0;
   padding: 0;
   width: auto;
@@ -184,7 +184,7 @@
   font-style: normal;
   font-weight: 600;
   line-height: normal;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 .AddressCard__DisplayAddress-sc-1v9p7y9-8,
@@ -195,7 +195,7 @@
   font-style: normal;
   font-weight: 500;
   line-height: normal;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 .AddressCard__TooltipContainer-sc-1v9p7y9-0,
@@ -273,7 +273,7 @@
   background: transparent;
   text-align: left;
   font-size: 13px;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   color: #0c831f;
   cursor: pointer;
 }
@@ -323,7 +323,7 @@
   border-radius: 3px;
   box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.31);
   color: #666;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 14px;
   text-align: center;
 }
@@ -383,7 +383,7 @@
   text-align: center;
   box-sizing: border-box;
   width: 100%;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
 }
 
 .no-address img {
@@ -419,7 +419,7 @@
   border-radius: 6px;
   color: #fff;
   cursor: pointer;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   font-size: 14px;
   font-weight: 500;
   line-height: 1.15;

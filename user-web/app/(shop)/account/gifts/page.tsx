@@ -51,7 +51,7 @@ export default function GiftsPage() {
                     width: '80%',
                     padding: '0 0 8px',
                     textAlign: 'center',
-                    fontFamily: 'Okra, Helvetica, sans-serif',
+                    fontFamily: 'var(--bk-font, Okra, Helvetica, sans-serif)',
                     fontSize: 15,
                     fontWeight: 500,
                     lineHeight: '17.25px',

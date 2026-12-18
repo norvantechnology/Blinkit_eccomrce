@@ -12,7 +12,7 @@
   position: relative;
   width: 100%;
   background: #fff;
-  font-family: Okra, Helvetica, var(--bk-font, sans-serif);
+  font-family: Okra, Helvetica, var(--bk-font);
   padding-top: 0;
   box-sizing: border-box;
 }
@@ -189,7 +189,7 @@ a.profile-nav__list-item,
   background: transparent;
   width: 100%;
   text-align: left;
-  font-family: Okra, Helvetica, var(--bk-font, sans-serif);
+  font-family: Okra, Helvetica, var(--bk-font);
   font-weight: 400;
   padding: 0;
   box-sizing: border-box;
@@ -357,7 +357,7 @@ a.profile-nav__list-item:first-child,
     text-decoration: none;
     white-space: nowrap;
     border-bottom: 2px solid transparent;
-    font-family: Okra, Helvetica, sans-serif;
+    font-family: var(--bk-font);
   }
 
   .bk-account-mobile-nav a.is-active {
@@ -392,7 +392,7 @@ a.profile-nav__list-item:first-child,
   overflow-x: hidden;
   overflow-y: scroll;
   background: rgb(244, 246, 251);
-  font-family: Okra-Regular, Okra, Helvetica, var(--bk-font, sans-serif);
+  font-family: Okra-Regular, Okra, Helvetica, var(--bk-font);
 }
 
 .bk-orders__wrap::-webkit-scrollbar,
@@ -623,7 +623,7 @@ a.profile-nav__list-item:first-child,
 .ua-hub {
   width: 100%;
   background: #fff;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   box-sizing: border-box;
   padding-bottom: 24px;
 }
@@ -749,7 +749,7 @@ a.profile-nav__list-item:first-child,
   text-align: center;
   font-size: 15px;
   color: #666;
-  font-family: Okra, Helvetica, sans-serif;
+  font-family: var(--bk-font);
   background: #fff;
   min-height: 240px;
 }
