@@ -1283,3 +1283,33 @@
   font-weight: 600;
   cursor: pointer;
 }
+
+.bk-os-chat-closed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  background-color: rgb(255, 255, 255);
+  border-top: 1px solid rgb(238, 238, 238);
+  text-align: center;
+}
+
+.bk-os-chat-closed-text {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgb(105, 105, 105);
+}
+
+.bk-os-chat-reopen {
+  padding: 7px 14px;
+  border: 1px solid rgb(12, 131, 31);
+  border-radius: 8px;
+  background-color: rgb(255, 255, 255);
+  color: rgb(12, 131, 31);
+  font-family: Okra, Helvetica;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}

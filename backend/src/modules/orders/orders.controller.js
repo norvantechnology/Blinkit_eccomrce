@@ -69,6 +69,29 @@ const reportIssue = async (req, res, next) => {
   }
 };
 
+const listIssues = async (req, res, next) => {
+  try {
+    const issues = await ordersService.listOrderIssues(req.user.id, req.params.id);
+    return success(res, { issues });
+  } catch (err) {
+    next(err);
+  }
+};
+
+const addIssueMessage = async (req, res, next) => {
+  try {
+    const message = await ordersService.addCustomerMessage(
+      req.user.id,
+      req.params.id,
+      req.params.issueId,
+      req.body?.message,
+    );
+    return success(res, { message }, 'Message sent', 201);
+  } catch (err) {
+    next(err);
+  }
+};
+
 module.exports = {
   checkoutSummary,
   placeOrder,
@@ -78,4 +101,6 @@ module.exports = {
   cancel,
   reorder,
   reportIssue,
+  listIssues,
+  addIssueMessage,
 };

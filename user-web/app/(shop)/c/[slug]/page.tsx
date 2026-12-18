@@ -1,7 +1,6 @@
 'use client';
 
-import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import {
   productsService,
@@ -17,16 +16,43 @@ import '@/styles/blinkit-catalog.css';
 export default function CategoryPage() {
   const { t } = useI18n();
   const params = useParams<{ slug: string }>();
-  const slug = params?.slug || '';
+  const routeSlug = params?.slug || '';
+  const [slug, setSlug] = useState(routeSlug);
   const [categories, setCategories] = useState<Category[]>([]);
   const [subcats, setSubcats] = useState<Category[]>([]);
-  const [parentSlug, setParentSlug] = useState(slug);
+  const [parentSlug, setParentSlug] = useState(routeSlug);
   const [products, setProducts] = useState<ProductCard[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [loadingMore, setLoadingMore] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const cacheRef = useRef<Record<string, { products: ProductCard[]; total: number }>>({});
+  const mainRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setSlug(routeSlug);
+  }, [routeSlug]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const match = window.location.pathname.match(/^\/c\/([^/]+)/);
+      if (match?.[1]) {
+        setSlug(decodeURIComponent(match[1]));
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const selectSubcategory = (nextSlug: string) => {
+    if (!nextSlug || nextSlug === slug) return;
+    setSlug(nextSlug);
+    mainRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', `/c/${encodeURIComponent(nextSlug)}`);
+    }
+  };
 
   const parentCat = useMemo(
     () => categories.find((c) => c.slug === parentSlug) || null,
@@ -73,6 +99,7 @@ export default function CategoryPage() {
     let cancelled = false;
     (async () => {
       if (!categories.length) return;
+      if (subcats.some((s) => s.slug === slug)) return;
 
       const topMatch = categories.find((c) => c.slug === slug);
       if (topMatch) {
@@ -122,32 +149,52 @@ export default function CategoryPage() {
 
   useEffect(() => {
     let cancelled = false;
+    setLoading(true);
+    setError(null);
+    setPage(1);
     (async () => {
-      setLoading(true);
-      setError(null);
-      setPage(1);
+      const minDelay = new Promise<void>((resolve) => {
+        window.setTimeout(resolve, 400);
+      });
+      const cached = cacheRef.current[slug];
+      if (cached) {
+        await minDelay;
+        if (!cancelled) {
+          setProducts(cached.products);
+          setTotal(cached.total);
+          setLoading(false);
+        }
+        return;
+      }
       try {
-        let { products: list, pagination } = await productsService.list({
-          category: slug,
-          sort: 'newest',
-          page: 1,
-          limit: 150,
-        });
-        if (!list.length && parentSlug && parentSlug !== slug) {
-          const fallback = await productsService.list({
-            category: parentSlug,
+        const fetchTask = (async () => {
+          let { products: list, pagination } = await productsService.list({
+            category: slug,
             sort: 'newest',
             page: 1,
             limit: 150,
           });
-          list = fallback.products;
-          pagination = fallback.pagination;
-        }
+          if (!list.length && parentSlug && parentSlug !== slug) {
+            const fallback = await productsService.list({
+              category: parentSlug,
+              sort: 'newest',
+              page: 1,
+              limit: 150,
+            });
+            list = fallback.products;
+            pagination = fallback.pagination;
+          }
+          return { list, pagination };
+        })();
+        const [{ list, pagination }] = await Promise.all([fetchTask, minDelay]);
         if (!cancelled) {
+          const nextTotal = pagination?.total ?? list.length;
+          cacheRef.current[slug] = { products: list, total: nextTotal };
           setProducts(list);
-          setTotal(pagination?.total ?? list.length);
+          setTotal(nextTotal);
         }
       } catch (e: unknown) {
+        await minDelay;
         if (!cancelled) setError(e instanceof Error ? e.message : 'Failed to load');
       } finally {
         if (!cancelled) setLoading(false);
@@ -189,11 +236,13 @@ export default function CategoryPage() {
               const isActive =
                 item.slug === slug || (subcats.length > 0 && slug === parentSlug && idx === 0);
               return (
-                <Link
+                <button
                   key={item.id}
-                  href={`/c/${item.slug}`}
+                  type="button"
+                  onClick={() => selectSubcategory(item.slug)}
                   className={`bk-plp__rail-item${isActive ? ' is-active' : ''}`}
                   title={item.label}
+                  style={{ border: 0, cursor: 'pointer' }}
                 >
                   <span className="bk-plp__rail-thumb">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -204,23 +253,31 @@ export default function CategoryPage() {
                     />
                   </span>
                   <span className="bk-plp__rail-label">{item.label}</span>
-                </Link>
+                </button>
               );
             })}
           </aside>
         ) : null}
 
-        <div className="bk-plp__main">
-          {loading ? <p className="bk-plp__loading">{t('plp.loading')}</p> : null}
-          {error ? <p className="bk-plp__empty">{error}</p> : null}
+        <div ref={mainRef} className="bk-plp__main">
+          {loading ? (
+            <div className="bk-plp__skeleton-wrap" aria-label="Loading products">
+              {Array.from({ length: 30 }).map((_, idx) => (
+                <div key={idx} className="bk-plp__skeleton" />
+              ))}
+            </div>
+          ) : null}
+          {!loading && error ? <p className="bk-plp__empty">{error}</p> : null}
           {!loading && !error && products.length === 0 ? (
             <p className="bk-plp__empty">{t('plp.empty')}</p>
           ) : null}
-          <div className="bk-plp__grid">
-            {products.map((p) => (
-              <Card key={p.id} product={p} />
-            ))}
-          </div>
+          {!loading ? (
+            <div className="bk-plp__grid">
+              {products.map((p) => (
+                <Card key={p.id} product={p} />
+              ))}
+            </div>
+          ) : null}
           {!loading && products.length < total ? (
             <div style={{ display: 'flex', justifyContent: 'center', margin: '18px 0 8px' }}>
               <button

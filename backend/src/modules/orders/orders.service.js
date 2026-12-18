@@ -406,6 +406,15 @@ const reorder = async (userId, id) => {
   return cartService.getCart(userId);
 };
 
+const emitSupportMessage = (orderId, msg) => {
+  try {
+    const { getIo } = require('../../sockets');
+    getIo().to(`order:${orderId}`).emit('support:message', msg);
+  } catch (_) {
+    /* ignore if sockets not initialized */
+  }
+};
+
 const reportIssue = async (userId, id, body) => {
   const order = await ordersRepository.findByIdForUser(id, userId);
   if (!order) throw new AppError('Order not found', 404);
@@ -417,7 +426,34 @@ const reportIssue = async (userId, id, body) => {
     description: body.description,
     images: body.images || null,
   });
+  if (issue.messages?.[0]) {
+    emitSupportMessage(id, issue.messages[0]);
+  }
   return issue;
+};
+
+const listOrderIssues = async (userId, id) => {
+  const order = await ordersRepository.findByIdForUser(id, userId);
+  if (!order) throw new AppError('Order not found', 404);
+  return ordersRepository.findIssuesByOrderForUser(id, userId);
+};
+
+const addCustomerMessage = async (userId, orderId, issueId, message) => {
+  const text = String(message || '').trim();
+  if (!text) throw new AppError('Message is required', 400);
+  const issue = await ordersRepository.findIssueByIdForUser(issueId, orderId, userId);
+  if (!issue) throw new AppError('Support ticket not found', 404);
+  if (issue.status === 'resolved' || issue.status === 'rejected') {
+    throw new AppError('This support ticket is closed', 400);
+  }
+  const created = await ordersRepository.createSupportMessage({
+    issueId,
+    senderType: 'customer',
+    senderId: userId,
+    message: text.slice(0, 1000),
+  });
+  emitSupportMessage(orderId, created);
+  return created;
 };
 
 module.exports = {
@@ -429,6 +465,9 @@ module.exports = {
   cancelOrder,
   reorder,
   reportIssue,
+  listOrderIssues,
+  addCustomerMessage,
+  emitSupportMessage,
   formatOrder,
   emitOrderUpdate,
 };

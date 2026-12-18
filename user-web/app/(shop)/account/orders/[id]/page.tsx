@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
+import { io } from 'socket.io-client';
 import { ordersService, type Order } from '@/services/orders.service';
 import { useAuthStore } from '@/store/authStore';
 import { getApiErrorMessage } from '@/lib/auth';
@@ -50,7 +51,12 @@ export default function OrderDetailPage() {
   const [chatOpen, setChatOpen] = useState(false);
   const [chatStarted, setChatStarted] = useState(false);
   const [chatInput, setChatInput] = useState('');
-  const [chatMessages, setChatMessages] = useState<Array<{ sender: 'bot' | 'user'; text: string }>>([]);
+  const [activeIssueId, setActiveIssueId] = useState<string | null>(null);
+  const [latestTicketCode, setLatestTicketCode] = useState<string | null>(null);
+  const [activeIssueStatus, setActiveIssueStatus] = useState<string | null>(null);
+  const [startingNewChat, setStartingNewChat] = useState(false);
+  const [chatSending, setChatSending] = useState(false);
+  const [chatMessages, setChatMessages] = useState<Array<{ id?: string; sender: 'bot' | 'user'; text: string }>>([]);
 
   useEffect(() => {
     if (!orderId || findDummyOrder(orderId)) return;
@@ -81,6 +87,89 @@ export default function OrderDetailPage() {
       active = false;
     };
   }, [orderId]);
+
+  const syncOrderIssues = useCallback(async (oid: string, orderNum?: string) => {
+    if (startingNewChat) return;
+    try {
+      const list = await ordersService.listIssues(oid);
+      if (list.length > 0) {
+        const latest = list[0];
+        const isClosed = latest.status === 'resolved' || latest.status === 'rejected';
+        setLatestTicketCode(latest.id.slice(0, 8).toUpperCase());
+        setActiveIssueStatus(latest.status);
+        setActiveIssueId(isClosed ? null : latest.id);
+        setChatStarted(true);
+        const mapped: Array<{ id?: string; sender: 'bot' | 'user'; text: string }> = (latest.messages || []).map(
+          (m) => ({
+            id: m.id,
+            sender: m.senderType === 'customer' ? 'user' : 'bot',
+            text: m.message,
+          }),
+        );
+        if (isClosed) {
+          const closedNotice = {
+            id: `closed-${latest.id}`,
+            sender: 'bot' as const,
+            text:
+              latest.status === 'resolved'
+                ? `Your issue (#${latest.id.slice(0, 8)}) has been resolved. This conversation is now closed.`
+                : `Ticket #${latest.id.slice(0, 8)} has been closed.`,
+          };
+          setChatMessages(
+            mapped.length
+              ? [...mapped, closedNotice]
+              : [
+                  {
+                    sender: 'bot',
+                    text: `Ticket #${latest.id.slice(0, 8)} (${latest.status}) for order ${orderNum || oid}.`,
+                  },
+                  closedNotice,
+                ],
+          );
+        } else {
+          setChatMessages(
+            mapped.length
+              ? mapped
+              : [
+                  {
+                    sender: 'bot',
+                    text: `Ticket #${latest.id.slice(0, 8)} (${latest.status}) for order ${orderNum || oid}.`,
+                  },
+                ],
+          );
+        }
+      }
+    } catch {
+      /* ignore for dummy orders */
+    }
+  }, [startingNewChat]);
+
+  useEffect(() => {
+    if (!chatOpen || !order?.id) return;
+    const initId = window.setTimeout(() => {
+      void syncOrderIssues(order.id, order.orderNumber);
+    }, 0);
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+    const socketUrl = apiBase.replace(/\/api\/v1\/?$/, '');
+    const sock = io(socketUrl, { path: '/socket.io', transports: ['websocket', 'polling'] });
+    sock.emit('order:join', order.id);
+    sock.on('support:message', (msg: { id: string; senderType: string; message: string }) => {
+      setChatMessages((prev) => {
+        if (prev.some((p) => p.id === msg.id)) return prev;
+        return [
+          ...prev,
+          { id: msg.id, sender: msg.senderType === 'customer' ? 'user' : 'bot', text: msg.message },
+        ];
+      });
+    });
+    const poll = window.setInterval(() => void syncOrderIssues(order.id, order.orderNumber), 4000);
+    return () => {
+      window.clearTimeout(initId);
+      window.clearInterval(poll);
+      sock.emit('order:leave', order.id);
+      sock.disconnect();
+    };
+  }, [chatOpen, order?.id, order?.orderNumber, syncOrderIssues]);
 
   if (loading) {
     return (
@@ -271,6 +360,10 @@ export default function OrderDetailPage() {
           className="bk-os-chat-row"
           onClick={() => {
             setChatStarted(false);
+            setStartingNewChat(false);
+            setActiveIssueId(null);
+            setLatestTicketCode(null);
+            setActiveIssueStatus(null);
             setChatMessages([]);
             setChatOpen(true);
           }}
@@ -368,7 +461,12 @@ export default function OrderDetailPage() {
             <div className="bk-os-chat-thread">
               <div className="bk-os-chat-thread-head">
                 <h3>Tapi Grocery Support</h3>
-                <p>Order {order.orderNumber || order.id}</p>
+                <p>
+                  Order {order.orderNumber || order.id}
+                  {latestTicketCode
+                    ? ` · #${latestTicketCode} (${(activeIssueStatus || 'open').replace(/_/g, ' ')})`
+                    : ''}
+                </p>
               </div>
               <div className="bk-os-chat-messages">
                 {chatMessages.map((m, idx) => (
@@ -380,54 +478,156 @@ export default function OrderDetailPage() {
                   </div>
                 ))}
               </div>
-              <div className="bk-os-chat-chips">
-                {['Item missing', 'Wrong item delivered', 'Quality issue', 'Invoice help'].map((chip) => (
+              {(activeIssueStatus === 'resolved' || activeIssueStatus === 'rejected') && !startingNewChat ? (
+                <div className="bk-os-chat-closed">
+                  <p className="bk-os-chat-closed-text">
+                    {activeIssueStatus === 'resolved'
+                      ? 'This issue has been resolved · Chat closed'
+                      : 'This conversation has been closed'}
+                  </p>
                   <button
-                    key={chip}
                     type="button"
-                    className="bk-os-chat-chip"
+                    className="bk-os-chat-reopen"
                     onClick={() => {
-                      setChatMessages((prev) => [
-                        ...prev,
-                        { sender: 'user', text: chip },
+                      setStartingNewChat(true);
+                      setActiveIssueId(null);
+                      setLatestTicketCode(null);
+                      setActiveIssueStatus(null);
+                      setChatMessages([
                         {
                           sender: 'bot',
-                          text: `Thanks for letting us know about "${chip}". Our support team is reviewing order ${order.orderNumber || order.id} and will update you shortly.`,
+                          text: `Hi! How can we help you with order ${order.orderNumber || order.id}?`,
                         },
                       ]);
                     }}
                   >
-                    {chip}
+                    Start a new chat
                   </button>
-                ))}
-              </div>
-              <form
-                className="bk-os-chat-form"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const msg = chatInput.trim();
-                  if (!msg) return;
-                  setChatInput('');
-                  setChatMessages((prev) => [
-                    ...prev,
-                    { sender: 'user', text: msg },
-                    {
-                      sender: 'bot',
-                      text: `We have received your message regarding order ${order.orderNumber || order.id}. An agent will respond in 1-2 minutes.`,
-                    },
-                  ]);
-                }}
-              >
-                <input
-                  className="bk-os-chat-input"
-                  placeholder="Type your message..."
-                  value={chatInput}
-                  onChange={(e) => setChatInput(e.target.value)}
-                />
-                <button type="submit" className="bk-os-chat-send">
-                  Send
-                </button>
-              </form>
+                </div>
+              ) : (
+                <>
+                  <div className="bk-os-chat-chips">
+                    {['Item missing', 'Wrong item delivered', 'Quality issue', 'Invoice help'].map((chip) => (
+                      <button
+                        key={chip}
+                        type="button"
+                        className="bk-os-chat-chip"
+                        disabled={chatSending}
+                        onClick={async () => {
+                          if (chatSending) return;
+                          setChatSending(true);
+                          const issueType =
+                            chip === 'Item missing'
+                              ? 'missing'
+                              : chip === 'Quality issue'
+                                ? 'damaged'
+                                : 'other';
+                          setChatMessages((prev) => [...prev, { sender: 'user', text: chip }]);
+                          try {
+                            if (activeIssueId && activeIssueStatus !== 'resolved' && activeIssueStatus !== 'rejected') {
+                              const sent = await ordersService.sendIssueMessage(order.id, activeIssueId, chip);
+                              setChatMessages((prev) =>
+                                prev.map((m, i) => (i === prev.length - 1 ? { ...m, id: sent.id } : m)),
+                              );
+                            } else {
+                              const created = await ordersService.reportIssue(order.id, {
+                                type: issueType,
+                                description: `${chip} reported for order ${order.orderNumber || order.id}`,
+                              });
+                              setStartingNewChat(false);
+                              setActiveIssueId(created.id);
+                              setLatestTicketCode(created.id.slice(0, 8).toUpperCase());
+                              setActiveIssueStatus(created.status || 'open');
+                              setChatMessages((prev) => [
+                                ...prev,
+                                {
+                                  sender: 'bot',
+                                  text: `Ticket #${created.id.slice(0, 8)} raised for "${chip}". Our support team is reviewing order ${order.orderNumber || order.id} and will update you shortly.`,
+                                },
+                              ]);
+                            }
+                          } catch {
+                            setActiveIssueId(null);
+                            setChatMessages((prev) => [
+                              ...prev,
+                              {
+                                sender: 'bot',
+                                text: `Thanks for letting us know about "${chip}". Our support team is reviewing order ${order.orderNumber || order.id} and will update you shortly.`,
+                              },
+                            ]);
+                          } finally {
+                            setChatSending(false);
+                          }
+                        }}
+                      >
+                        {chip}
+                      </button>
+                    ))}
+                  </div>
+                  <form
+                    className="bk-os-chat-form"
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      const msg = chatInput.trim();
+                      if (!msg || chatSending) return;
+                      setChatSending(true);
+                      setChatInput('');
+                      setChatMessages((prev) => [...prev, { sender: 'user', text: msg }]);
+                      const lower = msg.toLowerCase();
+                      const issueType = lower.includes('missing')
+                        ? 'missing'
+                        : lower.includes('damag') || lower.includes('quality') || lower.includes('broken')
+                          ? 'damaged'
+                          : 'other';
+                      try {
+                        if (activeIssueId && activeIssueStatus !== 'resolved' && activeIssueStatus !== 'rejected') {
+                          const sent = await ordersService.sendIssueMessage(order.id, activeIssueId, msg);
+                          setChatMessages((prev) =>
+                            prev.map((m, i) => (i === prev.length - 1 ? { ...m, id: sent.id } : m)),
+                          );
+                        } else {
+                          const created = await ordersService.reportIssue(order.id, {
+                            type: issueType,
+                            description: msg.length >= 3 ? msg : `Support request: ${msg}`,
+                          });
+                          setStartingNewChat(false);
+                          setActiveIssueId(created.id);
+                          setLatestTicketCode(created.id.slice(0, 8).toUpperCase());
+                          setActiveIssueStatus(created.status || 'open');
+                          setChatMessages((prev) => [
+                            ...prev,
+                            {
+                              sender: 'bot',
+                              text: `Ticket #${created.id.slice(0, 8)} raised for order ${order.orderNumber || order.id}. An agent will respond in 1-2 minutes.`,
+                            },
+                          ]);
+                        }
+                      } catch {
+                        setActiveIssueId(null);
+                        setChatMessages((prev) => [
+                          ...prev,
+                          {
+                            sender: 'bot',
+                            text: `We have received your message regarding order ${order.orderNumber || order.id}. An agent will respond in 1-2 minutes.`,
+                          },
+                        ]);
+                      } finally {
+                        setChatSending(false);
+                      }
+                    }}
+                  >
+                    <input
+                      className="bk-os-chat-input"
+                      placeholder="Type your message..."
+                      value={chatInput}
+                      onChange={(e) => setChatInput(e.target.value)}
+                    />
+                    <button type="submit" className="bk-os-chat-send">
+                      Send
+                    </button>
+                  </form>
+                </>
+              )}
             </div>
           )}
         </div>

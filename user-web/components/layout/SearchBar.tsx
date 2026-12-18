@@ -7,6 +7,9 @@ import { useI18n } from '@/lib/i18n/useI18n';
 import type { MessageKey } from '@/lib/i18n/messages';
 import { searchService } from '@/services/products.service';
 import { useAuthStore } from '@/store/authStore';
+import { useVoiceSearch } from '@/lib/use-voice-search';
+import { saveLocalRecent } from '@/lib/recent-searches';
+import { VoiceSearchModal } from './VoiceSearchModal';
 
 const PLACEHOLDER_KEYS: MessageKey[] = [
   'search.p0',
@@ -23,7 +26,7 @@ type Suggestion = { id: string; text: string; slug: string };
 
 /** SearchBar — Blinkit desktop: thin muted magnifier only (no mic / image search). */
 export function SearchBar({ className }: { className?: string }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const pathname = usePathname();
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
@@ -33,6 +36,19 @@ export function SearchBar({ className }: { className?: string }) {
   const [tick, setTick] = useState(0);
   const [focused, setFocused] = useState(false);
   const [open, setOpen] = useState(false);
+  const [voiceOpen, setVoiceOpen] = useState(false);
+
+  const voice = useVoiceSearch({
+    locale,
+    onInterim: (text) => setQ(text),
+    onResult: (text) => {
+      setQ(text);
+      setOpen(false);
+      setVoiceOpen(false);
+      saveLocalRecent(text);
+      router.push(`/search?q=${encodeURIComponent(text)}`);
+    },
+  });
   const [q, setQ] = useState('');
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [popular, setPopular] = useState<string[]>([]);
@@ -60,7 +76,7 @@ export function SearchBar({ className }: { className?: string }) {
     const currentUrlQ = new URLSearchParams(window.location.search).get('q') || '';
     if (trimmed === currentUrlQ.trim()) return;
     const timer = window.setTimeout(() => {
-      router.replace(trimmed ? `/search?q=${encodeURIComponent(trimmed)}` : '/search');
+      router.replace(trimmed ? `/search?q=${encodeURIComponent(trimmed)}&live=1` : '/search');
     }, 200);
     return () => window.clearTimeout(timer);
   }, [isSearchPage, q, router]);
@@ -146,6 +162,7 @@ export function SearchBar({ className }: { className?: string }) {
       return;
     }
     setQ(query);
+    saveLocalRecent(query);
     router.push(`/search?q=${encodeURIComponent(query)}`);
   };
 
@@ -237,7 +254,43 @@ export function SearchBar({ className }: { className?: string }) {
             p
           </button>
         ) : null}
+        <button
+          type="button"
+          className={cn('bk-search__mic', voice.listening && 'is-listening')}
+          aria-label={voice.listening ? 'Stop voice search' : 'Voice search'}
+          title={voice.listening ? 'Listening… click to stop' : 'Search by voice'}
+          onMouseDown={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+          }}
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setVoiceOpen(true);
+            voice.start();
+          }}
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" x2="12" y1="19" y2="22" />
+          </svg>
+        </button>
       </form>
+
+      <VoiceSearchModal
+        open={voiceOpen}
+        listening={voice.listening}
+        speaking={voice.speaking}
+        transcript={voice.transcript}
+        error={voice.error}
+        onRetry={() => voice.start()}
+        onClose={() => {
+          voice.stop();
+          voice.clearError();
+          setVoiceOpen(false);
+        }}
+      />
 
       {showIdle || showSuggest ? (
         <div id="bk-search-panel" className="bk-search__panel" role="listbox">

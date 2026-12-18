@@ -123,15 +123,21 @@ export const productsService = {
 };
 
 export const searchService = {
-  async search(q: string, page = 1, limit = 24, sort?: string) {
+  async search(q: string, page = 1, limit = 24, sort?: string, recordHistory = true) {
     const { data } = await apiClient.get('/search', {
-      params: { q, page, limit, ...(sort && sort !== 'relevance' ? { sort } : {}) },
+      params: {
+        q,
+        page,
+        limit,
+        ...(sort && sort !== 'relevance' ? { sort } : {}),
+        ...(recordHistory ? {} : { recordHistory: false }),
+      },
     });
-    return data.data as { products: ProductCard[]; pagination: Pagination };
+    return data.data as { products: ProductCard[]; pagination: Pagination; correctedQuery?: string | null };
   },
   async suggestions(q: string) {
     const { data } = await apiClient.get('/search/suggestions', { params: { q } });
-    return (data.data.suggestions || []) as { id: string; text: string; slug: string }[];
+    return (data.data.suggestions || []) as { id: string; text: string; slug: string; image?: string | null }[];
   },
   async popular() {
     const { data } = await apiClient.get('/search/popular');
