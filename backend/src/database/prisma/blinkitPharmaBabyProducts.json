@@ -10,7 +10,7 @@
     "dietType": "veg",
     "shelfOrder": 0,
     "images": [
-      "/catalog/pharma-baby/happy-cultures-5mg-melatonin-with-probiotics.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/happy-cultures-5mg-melatonin-with-probiotics.png"
     ]
   },
   {
@@ -24,7 +24,7 @@
     "dietType": "veg",
     "shelfOrder": 1,
     "images": [
-      "/catalog/pharma-baby/supply6-360-all-in-one-multivitamin-digestive-supplement.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/supply6-360-all-in-one-multivitamin-digestive-supplement.png"
     ]
   },
   {
@@ -38,7 +38,7 @@
     "dietType": "veg",
     "shelfOrder": 2,
     "images": [
-      "/catalog/pharma-baby/what-s-up-wellness-melatonin-sleep-supplement.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/what-s-up-wellness-melatonin-sleep-supplement.png"
     ]
   },
   {
@@ -52,7 +52,7 @@
     "dietType": "veg",
     "shelfOrder": 3,
     "images": [
-      "/catalog/pharma-baby/herb-essential-amla-powder.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/herb-essential-amla-powder.png"
     ]
   },
   {
@@ -66,7 +66,7 @@
     "dietType": "veg",
     "shelfOrder": 4,
     "images": [
-      "/catalog/pharma-baby/ace-blend-4x-outshine-fish-oil.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/ace-blend-4x-outshine-fish-oil.png"
     ]
   },
   {
@@ -80,7 +80,7 @@
     "dietType": "veg",
     "shelfOrder": 5,
     "images": [
-      "/catalog/pharma-baby/hack-daily-focus-caffeine-l-theanine-mouth-melt-powder.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/hack-daily-focus-caffeine-l-theanine-mouth-melt-powder.png"
     ]
   },
   {
@@ -94,7 +94,7 @@
     "dietType": "veg",
     "shelfOrder": 6,
     "images": [
-      "/catalog/pharma-baby/mylo-lactomama-lactation-supplement-granules-chocolate.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/mylo-lactomama-lactation-supplement-granules-chocolate.png"
     ]
   },
   {
@@ -108,7 +108,7 @@
     "dietType": "veg",
     "shelfOrder": 7,
     "images": [
-      "/catalog/pharma-baby/ace-blend-max-magnesium-for-muscle-recovery-deep-sleep.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/ace-blend-max-magnesium-for-muscle-recovery-deep-sleep.png"
     ]
   },
   {
@@ -122,7 +122,7 @@
     "dietType": "veg",
     "shelfOrder": 8,
     "images": [
-      "/catalog/pharma-baby/himalaya-wellness-shilajit-gold-capsules.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/himalaya-wellness-shilajit-gold-capsules.png"
     ]
   },
   {
@@ -136,7 +136,7 @@
     "dietType": "veg",
     "shelfOrder": 9,
     "images": [
-      "/catalog/pharma-baby/dabur-shilajit-gold-capsules.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/dabur-shilajit-gold-capsules.png"
     ]
   },
   {
@@ -150,7 +150,7 @@
     "dietType": "veg",
     "shelfOrder": 10,
     "images": [
-      "/catalog/pharma-baby/fast-up-reload-electrolyte-drink-orange.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/fast-up-reload-electrolyte-drink-orange.png"
     ]
   },
   {
@@ -164,7 +164,7 @@
     "dietType": "veg",
     "shelfOrder": 11,
     "images": [
-      "/catalog/pharma-baby/hoop-magnesium-sleep-body-lotion.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/hoop-magnesium-sleep-body-lotion.png"
     ]
   },
   {
@@ -178,7 +178,7 @@
     "dietType": "veg",
     "shelfOrder": 12,
     "images": [
-      "/catalog/pharma-baby/pampers-premium-care-baby-diaper-72-pcs.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/pampers-premium-care-baby-diaper-72-pcs.png"
     ]
   },
   {
@@ -192,7 +192,7 @@
     "dietType": "veg",
     "shelfOrder": 13,
     "images": [
-      "/catalog/pharma-baby/teddyy-easy-super-absorbent-baby-diaper-74-pcs.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/teddyy-easy-super-absorbent-baby-diaper-74-pcs.png"
     ]
   },
   {
@@ -206,7 +206,7 @@
     "dietType": "veg",
     "shelfOrder": 14,
     "images": [
-      "/catalog/pharma-baby/huggies-comfy-pants-pant-style-baby-diaper-32-pcs.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/huggies-comfy-pants-pant-style-baby-diaper-32-pcs.png"
     ]
   },
   {
@@ -220,7 +220,7 @@
     "dietType": "veg",
     "shelfOrder": 15,
     "images": [
-      "/catalog/pharma-baby/r-for-rabbit-baby-diaper.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/r-for-rabbit-baby-diaper.png"
     ]
   },
   {
@@ -234,7 +234,7 @@
     "dietType": "veg",
     "shelfOrder": 16,
     "images": [
-      "/catalog/pharma-baby/pampers-premium-care-baby-diaper-44-pcs.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/pampers-premium-care-baby-diaper-44-pcs.png"
     ]
   },
   {
@@ -248,7 +248,7 @@
     "dietType": "veg",
     "shelfOrder": 17,
     "images": [
-      "/catalog/pharma-baby/teddyy-easy-super-absorbent-baby-diaper-62-pcs.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/teddyy-easy-super-absorbent-baby-diaper-62-pcs.png"
     ]
   },
   {
@@ -262,7 +262,7 @@
     "dietType": "veg",
     "shelfOrder": 18,
     "images": [
-      "/catalog/pharma-baby/mamypoko-pants-all-night-absorb-baby-diaper.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/mamypoko-pants-all-night-absorb-baby-diaper.png"
     ]
   },
   {
@@ -276,7 +276,7 @@
     "dietType": "veg",
     "shelfOrder": 19,
     "images": [
-      "/catalog/pharma-baby/mamypoko-pants-all-night-absorb-baby-diaper-premium-quality.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/mamypoko-pants-all-night-absorb-baby-diaper-premium-quality.png"
     ]
   },
   {
@@ -290,7 +290,7 @@
     "dietType": "veg",
     "shelfOrder": 20,
     "images": [
-      "/catalog/pharma-baby/pampers-complete-skin-comfort-baby-diaper.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/pampers-complete-skin-comfort-baby-diaper.png"
     ]
   },
   {
@@ -304,7 +304,7 @@
     "dietType": "veg",
     "shelfOrder": 21,
     "images": [
-      "/catalog/pharma-baby/mamypoko-pants-premium-all-night-absorb-baby-diaper.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/mamypoko-pants-premium-all-night-absorb-baby-diaper.png"
     ]
   },
   {
@@ -318,7 +318,7 @@
     "dietType": "veg",
     "shelfOrder": 22,
     "images": [
-      "/catalog/pharma-baby/mamypoko-pants-extra-absorb-baby-diaper.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/mamypoko-pants-extra-absorb-baby-diaper.png"
     ]
   },
   {
@@ -332,7 +332,7 @@
     "dietType": "veg",
     "shelfOrder": 23,
     "images": [
-      "/catalog/pharma-baby/huggies-comfy-pants-pant-style-baby-diaper-24-pcs.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pharma-baby/huggies-comfy-pants-pant-style-baby-diaper-24-pcs.png"
     ]
   }
 ]

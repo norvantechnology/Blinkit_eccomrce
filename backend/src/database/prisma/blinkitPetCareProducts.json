@@ -10,7 +10,7 @@
     "slug": "drools-chicken-chunks-in-gravy-adult-wet-dog-food",
     "shelfOrder": 0,
     "images": [
-      "/catalog/pet-care/drools-chicken-chunks-in-gravy-adult-wet-dog-food.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/drools-chicken-chunks-in-gravy-adult-wet-dog-food.png"
     ]
   },
   {
@@ -24,7 +24,7 @@
     "slug": "purepet-meat-rice-adult-dry-dog-food",
     "shelfOrder": 1,
     "images": [
-      "/catalog/pet-care/purepet-meat-rice-adult-dry-dog-food.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/purepet-meat-rice-adult-dry-dog-food.png"
     ]
   },
   {
@@ -38,7 +38,7 @@
     "slug": "pedigree-adult-dry-dog-food",
     "shelfOrder": 2,
     "images": [
-      "/catalog/pet-care/pedigree-adult-dry-dog-food.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/pedigree-adult-dry-dog-food.png"
     ]
   },
   {
@@ -52,7 +52,7 @@
     "slug": "pedigree-adult-dry-dog-food-chicken-vegetable",
     "shelfOrder": 3,
     "images": [
-      "/catalog/pet-care/pedigree-adult-dry-dog-food-chicken-vegetable.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/pedigree-adult-dry-dog-food-chicken-vegetable.png"
     ]
   },
   {
@@ -66,7 +66,7 @@
     "slug": "purepet-mutton-biryani-fresh-dog-food",
     "shelfOrder": 4,
     "images": [
-      "/catalog/pet-care/purepet-mutton-biryani-fresh-dog-food.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/purepet-mutton-biryani-fresh-dog-food.png"
     ]
   },
   {
@@ -80,7 +80,7 @@
     "slug": "drools-adult-veg-chunks-in-gravy-wet-dog-food",
     "shelfOrder": 5,
     "images": [
-      "/catalog/pet-care/drools-adult-veg-chunks-in-gravy-wet-dog-food.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/drools-adult-veg-chunks-in-gravy-wet-dog-food.png"
     ]
   },
   {
@@ -94,7 +94,7 @@
     "slug": "drools-chicken-egg-adult-dry-dog-food-inside-container",
     "shelfOrder": 6,
     "images": [
-      "/catalog/pet-care/drools-chicken-egg-adult-dry-dog-food-inside-container.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/drools-chicken-egg-adult-dry-dog-food-inside-container.png"
     ]
   },
   {
@@ -108,7 +108,7 @@
     "slug": "drools-adult-lamb-rice-dry-dog-food",
     "shelfOrder": 7,
     "images": [
-      "/catalog/pet-care/drools-adult-lamb-rice-dry-dog-food.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/drools-adult-lamb-rice-dry-dog-food.png"
     ]
   },
   {
@@ -122,7 +122,7 @@
     "slug": "purepet-chicken-vegetable-fresh-dog-food",
     "shelfOrder": 8,
     "images": [
-      "/catalog/pet-care/purepet-chicken-vegetable-fresh-dog-food.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/purepet-chicken-vegetable-fresh-dog-food.png"
     ]
   },
   {
@@ -136,7 +136,7 @@
     "slug": "purina-supercoat-adult-1-years-dry-dog-food-with-chicken",
     "shelfOrder": 9,
     "images": [
-      "/catalog/pet-care/purina-supercoat-adult-1-years-dry-dog-food-with-chicken.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/purina-supercoat-adult-1-years-dry-dog-food-with-chicken.png"
     ]
   },
   {
@@ -150,7 +150,7 @@
     "slug": "drools-chicken-egg-adult-dry-dog-food",
     "shelfOrder": 10,
     "images": [
-      "/catalog/pet-care/drools-chicken-egg-adult-dry-dog-food.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/drools-chicken-egg-adult-dry-dog-food.png"
     ]
   },
   {
@@ -164,7 +164,7 @@
     "slug": "huft-sara-s-wholesome-fresh-dog-food-classic-chicken-brown-rice",
     "shelfOrder": 11,
     "images": [
-      "/catalog/pet-care/huft-sara-s-wholesome-fresh-dog-food-classic-chicken-brown-rice.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/huft-sara-s-wholesome-fresh-dog-food-classic-chicken-brown-rice.png"
     ]
   },
   {
@@ -178,7 +178,7 @@
     "slug": "drools-mackerel-dry-kitten-food-with-free-container",
     "shelfOrder": 0,
     "images": [
-      "/catalog/pet-care/drools-mackerel-dry-kitten-food-with-free-container.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/drools-mackerel-dry-kitten-food-with-free-container.png"
     ]
   },
   {
@@ -192,7 +192,7 @@
     "slug": "purepet-dry-cat-food-ocean-fish-adult",
     "shelfOrder": 1,
     "images": [
-      "/catalog/pet-care/purepet-dry-cat-food-ocean-fish-adult.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/purepet-dry-cat-food-ocean-fish-adult.png"
     ]
   },
   {
@@ -206,7 +206,7 @@
     "slug": "petoska-bentonite-lavender-cat-litter",
     "shelfOrder": 2,
     "images": [
-      "/catalog/pet-care/petoska-bentonite-lavender-cat-litter.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/petoska-bentonite-lavender-cat-litter.png"
     ]
   },
   {
@@ -220,7 +220,7 @@
     "slug": "grain-zero-ocean-fish-dry-kitten-food-with-free-box",
     "shelfOrder": 3,
     "images": [
-      "/catalog/pet-care/grain-zero-ocean-fish-dry-kitten-food-with-free-box.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/grain-zero-ocean-fish-dry-kitten-food-with-free-box.png"
     ]
   },
   {
@@ -234,7 +234,7 @@
     "slug": "hipkoo-pets-natural-cat-litter",
     "shelfOrder": 4,
     "images": [
-      "/catalog/pet-care/hipkoo-pets-natural-cat-litter.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/hipkoo-pets-natural-cat-litter.png"
     ]
   },
   {
@@ -248,7 +248,7 @@
     "slug": "purepet-odor-control-lavender-cat-litter",
     "shelfOrder": 5,
     "images": [
-      "/catalog/pet-care/purepet-odor-control-lavender-cat-litter.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/purepet-odor-control-lavender-cat-litter.png"
     ]
   },
   {
@@ -262,7 +262,7 @@
     "slug": "me-o-creamy-cat-treat-chicken-liver",
     "shelfOrder": 6,
     "images": [
-      "/catalog/pet-care/me-o-creamy-cat-treat-chicken-liver.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/me-o-creamy-cat-treat-chicken-liver.png"
     ]
   },
   {
@@ -276,7 +276,7 @@
     "slug": "me-o-creamy-cat-treat-crab",
     "shelfOrder": 7,
     "images": [
-      "/catalog/pet-care/me-o-creamy-cat-treat-crab.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/me-o-creamy-cat-treat-crab.png"
     ]
   },
   {
@@ -290,7 +290,7 @@
     "slug": "purina-friskies-surfin-favourites-adult-dry-cat-food",
     "shelfOrder": 8,
     "images": [
-      "/catalog/pet-care/purina-friskies-surfin-favourites-adult-dry-cat-food.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/purina-friskies-surfin-favourites-adult-dry-cat-food.png"
     ]
   },
   {
@@ -304,7 +304,7 @@
     "slug": "felix-tuna-with-jelly-adult-wet-cat-food-pack-of-12",
     "shelfOrder": 9,
     "images": [
-      "/catalog/pet-care/felix-tuna-with-jelly-adult-wet-cat-food-pack-of-12.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/felix-tuna-with-jelly-adult-wet-cat-food-pack-of-12.png"
     ]
   },
   {
@@ -318,7 +318,7 @@
     "slug": "royal-canin-persian-adult-dry-cat-food",
     "shelfOrder": 10,
     "images": [
-      "/catalog/pet-care/royal-canin-persian-adult-dry-cat-food.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/royal-canin-persian-adult-dry-cat-food.png"
     ]
   },
   {
@@ -332,7 +332,7 @@
     "slug": "sheba-rich-adult-wet-cat-food-skipjack-salmon",
     "shelfOrder": 11,
     "images": [
-      "/catalog/pet-care/sheba-rich-adult-wet-cat-food-skipjack-salmon.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/sheba-rich-adult-wet-cat-food-skipjack-salmon.png"
     ]
   },
   {
@@ -346,7 +346,7 @@
     "slug": "happy-wings-mix-seed-wild-bird-food",
     "shelfOrder": 0,
     "images": [
-      "/catalog/pet-care/happy-wings-mix-seed-wild-bird-food.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/happy-wings-mix-seed-wild-bird-food.png"
     ]
   },
   {
@@ -360,7 +360,7 @@
     "slug": "foodie-puppies-taiyo-pluss-discovery-turtle-food",
     "shelfOrder": 1,
     "images": [
-      "/catalog/pet-care/foodie-puppies-taiyo-pluss-discovery-turtle-food.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/foodie-puppies-taiyo-pluss-discovery-turtle-food.png"
     ]
   },
   {
@@ -374,7 +374,7 @@
     "slug": "happy-wings-mix-seed-parrot-bird-food",
     "shelfOrder": 2,
     "images": [
-      "/catalog/pet-care/happy-wings-mix-seed-parrot-bird-food.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/happy-wings-mix-seed-parrot-bird-food.png"
     ]
   },
   {
@@ -388,7 +388,7 @@
     "slug": "promeal-insect-mix-fish-food-for-arowana-oscars-flowerhorns",
     "shelfOrder": 3,
     "images": [
-      "/catalog/pet-care/promeal-insect-mix-fish-food-for-arowana-oscars-flowerhorns.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/promeal-insect-mix-fish-food-for-arowana-oscars-flowerhorns.png"
     ]
   },
   {
@@ -402,7 +402,7 @@
     "slug": "foodie-puppies-foxtail-millet-kangni-seeds",
     "shelfOrder": 4,
     "images": [
-      "/catalog/pet-care/foodie-puppies-foxtail-millet-kangni-seeds.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/foodie-puppies-foxtail-millet-kangni-seeds.png"
     ]
   },
   {
@@ -416,7 +416,7 @@
     "slug": "foodie-puppies-bird-food-for-lovebirds",
     "shelfOrder": 5,
     "images": [
-      "/catalog/pet-care/foodie-puppies-bird-food-for-lovebirds.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/foodie-puppies-bird-food-for-lovebirds.png"
     ]
   },
   {
@@ -430,7 +430,7 @@
     "slug": "taiyo-grow-pellet-fish-food",
     "shelfOrder": 6,
     "images": [
-      "/catalog/pet-care/taiyo-grow-pellet-fish-food.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/taiyo-grow-pellet-fish-food.png"
     ]
   },
   {
@@ -444,7 +444,7 @@
     "slug": "foodie-puppies-mini-pellet-fish-food-for-aquarium-fish",
     "shelfOrder": 7,
     "images": [
-      "/catalog/pet-care/foodie-puppies-mini-pellet-fish-food-for-aquarium-fish.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/foodie-puppies-mini-pellet-fish-food-for-aquarium-fish.png"
     ]
   },
   {
@@ -458,7 +458,7 @@
     "slug": "petcrux-premium-mixed-seeds-bird-food",
     "shelfOrder": 8,
     "images": [
-      "/catalog/pet-care/petcrux-premium-mixed-seeds-bird-food.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/petcrux-premium-mixed-seeds-bird-food.png"
     ]
   },
   {
@@ -472,7 +472,7 @@
     "slug": "foodie-puppies-bird-food-for-cockatiels",
     "shelfOrder": 9,
     "images": [
-      "/catalog/pet-care/foodie-puppies-bird-food-for-cockatiels.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/foodie-puppies-bird-food-for-cockatiels.png"
     ]
   },
   {
@@ -486,7 +486,7 @@
     "slug": "foodie-puppies-taiyo-discovery-holiday-fish-food",
     "shelfOrder": 10,
     "images": [
-      "/catalog/pet-care/foodie-puppies-taiyo-discovery-holiday-fish-food.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/foodie-puppies-taiyo-discovery-holiday-fish-food.png"
     ]
   },
   {
@@ -500,7 +500,7 @@
     "slug": "boltz-dried-blood-worms-fish-food",
     "shelfOrder": 11,
     "images": [
-      "/catalog/pet-care/boltz-dried-blood-worms-fish-food.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/boltz-dried-blood-worms-fish-food.png"
     ]
   },
   {
@@ -514,7 +514,7 @@
     "slug": "purepet-dog-biscuit-with-real-chicken",
     "shelfOrder": 0,
     "images": [
-      "/catalog/pet-care/purepet-dog-biscuit-with-real-chicken.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/purepet-dog-biscuit-with-real-chicken.png"
     ]
   },
   {
@@ -528,7 +528,7 @@
     "slug": "drools-chicken-liver-wet-puppy-food",
     "shelfOrder": 1,
     "images": [
-      "/catalog/pet-care/drools-chicken-liver-wet-puppy-food.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/drools-chicken-liver-wet-puppy-food.png"
     ]
   },
   {
@@ -542,7 +542,7 @@
     "slug": "royal-canin-mini-dog-dry-puppy-food",
     "shelfOrder": 2,
     "images": [
-      "/catalog/pet-care/royal-canin-mini-dog-dry-puppy-food.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/royal-canin-mini-dog-dry-puppy-food.png"
     ]
   },
   {
@@ -556,7 +556,7 @@
     "slug": "wilderness-chicken-and-vegetable-dog-biscuit",
     "shelfOrder": 3,
     "images": [
-      "/catalog/pet-care/wilderness-chicken-and-vegetable-dog-biscuit.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/wilderness-chicken-and-vegetable-dog-biscuit.png"
     ]
   },
   {
@@ -570,7 +570,7 @@
     "slug": "himalaya-erina-coat-cleanser-pet-shampoo-minty-fragrance",
     "shelfOrder": 0,
     "images": [
-      "/catalog/pet-care/himalaya-erina-coat-cleanser-pet-shampoo-minty-fragrance.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/himalaya-erina-coat-cleanser-pet-shampoo-minty-fragrance.png"
     ]
   },
   {
@@ -584,7 +584,7 @@
     "slug": "nootie-dirty-doggie-dog-pet-wipes-large",
     "shelfOrder": 1,
     "images": [
-      "/catalog/pet-care/nootie-dirty-doggie-dog-pet-wipes-large.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/nootie-dirty-doggie-dog-pet-wipes-large.png"
     ]
   },
   {
@@ -598,7 +598,7 @@
     "slug": "foodie-puppies-thin-slicker-brush-grey",
     "shelfOrder": 2,
     "images": [
-      "/catalog/pet-care/foodie-puppies-thin-slicker-brush-grey.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/foodie-puppies-thin-slicker-brush-grey.png"
     ]
   },
   {
@@ -612,7 +612,7 @@
     "slug": "huft-bubble-up-purr-pretty-cat-shampoo-chamomile-shea-butter",
     "shelfOrder": 3,
     "images": [
-      "/catalog/pet-care/huft-bubble-up-purr-pretty-cat-shampoo-chamomile-shea-butter.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/huft-bubble-up-purr-pretty-cat-shampoo-chamomile-shea-butter.png"
     ]
   },
   {
@@ -626,7 +626,7 @@
     "slug": "huft-barking-bloom-dog-perfume",
     "shelfOrder": 4,
     "images": [
-      "/catalog/pet-care/huft-barking-bloom-dog-perfume.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/huft-barking-bloom-dog-perfume.png"
     ]
   },
   {
@@ -640,7 +640,7 @@
     "slug": "himalaya-fresh-coat-no-rinse-pet-spray",
     "shelfOrder": 5,
     "images": [
-      "/catalog/pet-care/himalaya-fresh-coat-no-rinse-pet-spray.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/himalaya-fresh-coat-no-rinse-pet-spray.png"
     ]
   },
   {
@@ -654,7 +654,7 @@
     "slug": "cynvexa-pet-hair-lint-remover-glove",
     "shelfOrder": 6,
     "images": [
-      "/catalog/pet-care/cynvexa-pet-hair-lint-remover-glove.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/cynvexa-pet-hair-lint-remover-glove.png"
     ]
   },
   {
@@ -668,7 +668,7 @@
     "slug": "huft-itch-relief-oatmeal-dog-shampoo",
     "shelfOrder": 7,
     "images": [
-      "/catalog/pet-care/huft-itch-relief-oatmeal-dog-shampoo.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/huft-itch-relief-oatmeal-dog-shampoo.png"
     ]
   },
   {
@@ -682,7 +682,7 @@
     "slug": "himalaya-pet-erina-ep-tick-and-flea-control-pet-shampoo",
     "shelfOrder": 8,
     "images": [
-      "/catalog/pet-care/himalaya-pet-erina-ep-tick-and-flea-control-pet-shampoo.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/himalaya-pet-erina-ep-tick-and-flea-control-pet-shampoo.png"
     ]
   },
   {
@@ -696,7 +696,7 @@
     "slug": "nootie-tick-flea-pet-comb-white",
     "shelfOrder": 9,
     "images": [
-      "/catalog/pet-care/nootie-tick-flea-pet-comb-white.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/nootie-tick-flea-pet-comb-white.png"
     ]
   },
   {
@@ -710,7 +710,7 @@
     "slug": "purple-tails-plant-based-pet-wipes-unscented",
     "shelfOrder": 10,
     "images": [
-      "/catalog/pet-care/purple-tails-plant-based-pet-wipes-unscented.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/purple-tails-plant-based-pet-wipes-unscented.png"
     ]
   },
   {
@@ -724,7 +724,7 @@
     "slug": "vivaldis-vi-fi-forte-flea-tick-pet-spray-for-dogs-cats",
     "shelfOrder": 11,
     "images": [
-      "/catalog/pet-care/vivaldis-vi-fi-forte-flea-tick-pet-spray-for-dogs-cats.png"
+      "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/pet-care/vivaldis-vi-fi-forte-flea-tick-pet-spray-for-dogs-cats.png"
     ]
   }
 ]

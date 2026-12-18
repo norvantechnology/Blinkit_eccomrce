@@ -13,7 +13,7 @@
     "name": "Paan Masala",
     "slug": "paan-masala",
     "sortOrder": 1,
-    "imageUrl": "/catalog/subcategories/paan-masala.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/paan-masala.png"
   },
   {
     "parentSlug": "paan-corner",
@@ -45,7 +45,7 @@
     "name": "Smoking Cessation",
     "slug": "smoking-cessation",
     "sortOrder": 5,
-    "imageUrl": "/catalog/subcategories/smoking-cessation.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/smoking-cessation.png"
   },
   {
     "parentSlug": "dairy-bread-eggs",
@@ -53,7 +53,7 @@
     "name": "Milk",
     "slug": "milk",
     "sortOrder": 0,
-    "imageUrl": "/catalog/subcategories/milk.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/milk.png"
   },
   {
     "parentSlug": "dairy-bread-eggs",
@@ -61,7 +61,7 @@
     "name": "Bread & Pav",
     "slug": "bread-pav",
     "sortOrder": 1,
-    "imageUrl": "/catalog/subcategories/bread-pav.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/bread-pav.png"
   },
   {
     "parentSlug": "dairy-bread-eggs",
@@ -69,7 +69,7 @@
     "name": "Eggs",
     "slug": "eggs",
     "sortOrder": 2,
-    "imageUrl": "/catalog/subcategories/eggs.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/eggs.png"
   },
   {
     "parentSlug": "dairy-bread-eggs",
@@ -101,7 +101,7 @@
     "name": "Paneer & Tofu",
     "slug": "paneer-tofu",
     "sortOrder": 6,
-    "imageUrl": "/catalog/subcategories/paneer-tofu.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/paneer-tofu.png"
   },
   {
     "parentSlug": "dairy-bread-eggs",
@@ -109,7 +109,7 @@
     "name": "Soy Milk & More",
     "slug": "soy-milk-more",
     "sortOrder": 7,
-    "imageUrl": "/catalog/subcategories/soy-milk-more.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/soy-milk-more.png"
   },
   {
     "parentSlug": "dairy-bread-eggs",
@@ -157,7 +157,7 @@
     "name": "Exotics",
     "slug": "exotics",
     "sortOrder": 3,
-    "imageUrl": "/catalog/subcategories/exotics.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/exotics.png"
   },
   {
     "parentSlug": "fruits-vegetables",
@@ -173,7 +173,7 @@
     "name": "Freshly Cut & Sprouts",
     "slug": "freshly-cut-sprouts",
     "sortOrder": 5,
-    "imageUrl": "/catalog/subcategories/freshly-cut-sprouts.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/freshly-cut-sprouts.png"
   },
   {
     "parentSlug": "fruits-vegetables",
@@ -205,7 +205,7 @@
     "name": "Frozen Veg",
     "slug": "frozen-veg",
     "sortOrder": 9,
-    "imageUrl": "/catalog/subcategories/frozen-veg.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/frozen-veg.png"
   },
   {
     "parentSlug": "fruits-vegetables",
@@ -213,7 +213,7 @@
     "name": "Hydroponic",
     "slug": "hydroponic",
     "sortOrder": 10,
-    "imageUrl": "/catalog/subcategories/hydroponic.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/hydroponic.png"
   },
   {
     "parentSlug": "cold-drinks-juices",
@@ -221,7 +221,7 @@
     "name": "Soft Drinks",
     "slug": "soft-drinks",
     "sortOrder": 0,
-    "imageUrl": "/catalog/subcategories/soft-drinks.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/soft-drinks.png"
   },
   {
     "parentSlug": "cold-drinks-juices",
@@ -229,7 +229,7 @@
     "name": "Fruit Juices",
     "slug": "fruit-juices",
     "sortOrder": 1,
-    "imageUrl": "/catalog/subcategories/fruit-juices.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/fruit-juices.png"
   },
   {
     "parentSlug": "cold-drinks-juices",
@@ -245,7 +245,7 @@
     "name": "Caffeinated Drinks",
     "slug": "caffeinated-drinks",
     "sortOrder": 3,
-    "imageUrl": "/catalog/subcategories/caffeinated-drinks.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/caffeinated-drinks.png"
   },
   {
     "parentSlug": "cold-drinks-juices",
@@ -261,7 +261,7 @@
     "name": "Soda & Mixers",
     "slug": "soda-mixers",
     "sortOrder": 5,
-    "imageUrl": "/catalog/subcategories/soda-mixers.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/soda-mixers.png"
   },
   {
     "parentSlug": "cold-drinks-juices",
@@ -269,7 +269,7 @@
     "name": "Water & Ice Cubes",
     "slug": "water-ice-cubes",
     "sortOrder": 6,
-    "imageUrl": "/catalog/subcategories/water-ice-cubes.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/water-ice-cubes.png"
   },
   {
     "parentSlug": "cold-drinks-juices",
@@ -277,7 +277,7 @@
     "name": "Mango Drinks",
     "slug": "mango-drinks",
     "sortOrder": 7,
-    "imageUrl": "/catalog/subcategories/mango-drinks.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/mango-drinks.png"
   },
   {
     "parentSlug": "cold-drinks-juices",
@@ -285,7 +285,7 @@
     "name": "Soy Milk & More",
     "slug": "cold-drinks-juices--soy-milk-more",
     "sortOrder": 8,
-    "imageUrl": "/catalog/subcategories/cold-drinks-juices--soy-milk-more.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/cold-drinks-juices--soy-milk-more.png"
   },
   {
     "parentSlug": "cold-drinks-juices",
@@ -301,7 +301,7 @@
     "name": "Coconut Water",
     "slug": "coconut-water",
     "sortOrder": 10,
-    "imageUrl": "/catalog/subcategories/coconut-water.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/coconut-water.png"
   },
   {
     "parentSlug": "cold-drinks-juices",
@@ -325,7 +325,7 @@
     "name": "Beverages Gift Packs",
     "slug": "beverages-gift-packs",
     "sortOrder": 13,
-    "imageUrl": "/catalog/subcategories/beverages-gift-packs.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/beverages-gift-packs.png"
   },
   {
     "parentSlug": "snacks-munchies",
@@ -341,7 +341,7 @@
     "name": "Bhujia & Mixtures",
     "slug": "bhujia-mixtures",
     "sortOrder": 1,
-    "imageUrl": "/catalog/subcategories/bhujia-mixtures.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/bhujia-mixtures.png"
   },
   {
     "parentSlug": "snacks-munchies",
@@ -349,7 +349,7 @@
     "name": "Namkeen Snacks",
     "slug": "namkeen-snacks",
     "sortOrder": 2,
-    "imageUrl": "/catalog/subcategories/namkeen-snacks.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/namkeen-snacks.png"
   },
   {
     "parentSlug": "snacks-munchies",
@@ -357,7 +357,7 @@
     "name": "Nachos",
     "slug": "nachos",
     "sortOrder": 3,
-    "imageUrl": "/catalog/subcategories/nachos.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/nachos.png"
   },
   {
     "parentSlug": "snacks-munchies",
@@ -365,7 +365,7 @@
     "name": "Healthy Snacks",
     "slug": "healthy-snacks",
     "sortOrder": 4,
-    "imageUrl": "/catalog/subcategories/healthy-snacks.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/healthy-snacks.png"
   },
   {
     "parentSlug": "snacks-munchies",
@@ -381,7 +381,7 @@
     "name": "Papad & Fryums",
     "slug": "papad-fryums",
     "sortOrder": 6,
-    "imageUrl": "/catalog/subcategories/papad-fryums.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/papad-fryums.png"
   },
   {
     "parentSlug": "snacks-munchies",
@@ -397,7 +397,7 @@
     "name": "Gift Packs",
     "slug": "gift-packs",
     "sortOrder": 8,
-    "imageUrl": "/catalog/subcategories/gift-packs.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/gift-packs.png"
   },
   {
     "parentSlug": "breakfast-instant-food",
@@ -421,7 +421,7 @@
     "name": "Pasta",
     "slug": "pasta",
     "sortOrder": 2,
-    "imageUrl": "/catalog/subcategories/pasta.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/pasta.png"
   },
   {
     "parentSlug": "breakfast-instant-food",
@@ -429,7 +429,7 @@
     "name": "Frozen Non-Veg Snacks",
     "slug": "frozen-non-veg-snacks",
     "sortOrder": 3,
-    "imageUrl": "/catalog/subcategories/frozen-non-veg-snacks.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/frozen-non-veg-snacks.png"
   },
   {
     "parentSlug": "breakfast-instant-food",
@@ -437,7 +437,7 @@
     "name": "Soup",
     "slug": "soup",
     "sortOrder": 4,
-    "imageUrl": "/catalog/subcategories/soup.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/soup.png"
   },
   {
     "parentSlug": "breakfast-instant-food",
@@ -453,7 +453,7 @@
     "name": "Idli & Dosa Batter",
     "slug": "idli-dosa-batter",
     "sortOrder": 6,
-    "imageUrl": "/catalog/subcategories/idli-dosa-batter.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/idli-dosa-batter.png"
   },
   {
     "parentSlug": "breakfast-instant-food",
@@ -461,7 +461,7 @@
     "name": "Dessert & Cake Mixes",
     "slug": "dessert-cake-mixes",
     "sortOrder": 7,
-    "imageUrl": "/catalog/subcategories/dessert-cake-mixes.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/dessert-cake-mixes.png"
   },
   {
     "parentSlug": "breakfast-instant-food",
@@ -501,7 +501,7 @@
     "name": "Chocolate Gift Pack",
     "slug": "chocolate-gift-pack",
     "sortOrder": 2,
-    "imageUrl": "/catalog/subcategories/chocolate-gift-pack.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/chocolate-gift-pack.png"
   },
   {
     "parentSlug": "sweet-tooth",
@@ -509,7 +509,7 @@
     "name": "Indian Sweets",
     "slug": "indian-sweets",
     "sortOrder": 3,
-    "imageUrl": "/catalog/subcategories/indian-sweets.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/indian-sweets.png"
   },
   {
     "parentSlug": "sweet-tooth",
@@ -517,7 +517,7 @@
     "name": "Candies & Gum",
     "slug": "candies-gums",
     "sortOrder": 4,
-    "imageUrl": "/catalog/subcategories/candies-gums.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/candies-gums.png"
   },
   {
     "parentSlug": "sweet-tooth",
@@ -541,7 +541,7 @@
     "name": "Syrups",
     "slug": "syrups",
     "sortOrder": 7,
-    "imageUrl": "/catalog/subcategories/syrups.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/syrups.png"
   },
   {
     "parentSlug": "bakery-biscuits",
@@ -549,7 +549,7 @@
     "name": "Cookies",
     "slug": "cookies",
     "sortOrder": 0,
-    "imageUrl": "/catalog/subcategories/cookies.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/cookies.png"
   },
   {
     "parentSlug": "bakery-biscuits",
@@ -557,7 +557,7 @@
     "name": "Cream Biscuits",
     "slug": "cream-biscuits",
     "sortOrder": 1,
-    "imageUrl": "/catalog/subcategories/cream-biscuits.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/cream-biscuits.png"
   },
   {
     "parentSlug": "bakery-biscuits",
@@ -565,7 +565,7 @@
     "name": "Healthy & Digestive",
     "slug": "healthy-digestive",
     "sortOrder": 2,
-    "imageUrl": "/catalog/subcategories/healthy-digestive.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/healthy-digestive.png"
   },
   {
     "parentSlug": "bakery-biscuits",
@@ -573,7 +573,7 @@
     "name": "Sweet & Salty",
     "slug": "sweet-salty",
     "sortOrder": 3,
-    "imageUrl": "/catalog/subcategories/sweet-salty.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/sweet-salty.png"
   },
   {
     "parentSlug": "bakery-biscuits",
@@ -589,7 +589,7 @@
     "name": "Rusks & Wafers",
     "slug": "rusks-wafers",
     "sortOrder": 5,
-    "imageUrl": "/catalog/subcategories/rusks-wafers.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/rusks-wafers.png"
   },
   {
     "parentSlug": "bakery-biscuits",
@@ -605,7 +605,7 @@
     "name": "Baking Ingredients",
     "slug": "baking-ingredients",
     "sortOrder": 7,
-    "imageUrl": "/catalog/subcategories/baking-ingredients.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/baking-ingredients.png"
   },
   {
     "parentSlug": "bakery-biscuits",
@@ -613,7 +613,7 @@
     "name": "Gourmet Bakery",
     "slug": "gourmet-bakery",
     "sortOrder": 8,
-    "imageUrl": "/catalog/subcategories/gourmet-bakery.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/gourmet-bakery.png"
   },
   {
     "parentSlug": "bakery-biscuits",
@@ -621,7 +621,7 @@
     "name": "Biscuit Gift Pack",
     "slug": "biscuit-gift-pack",
     "sortOrder": 9,
-    "imageUrl": "/catalog/subcategories/biscuit-gift-pack.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/biscuit-gift-pack.png"
   },
   {
     "parentSlug": "tea-coffee-milk-drinks",
@@ -629,7 +629,7 @@
     "name": "Tea",
     "slug": "tea",
     "sortOrder": 0,
-    "imageUrl": "/catalog/subcategories/tea.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/tea.png"
   },
   {
     "parentSlug": "tea-coffee-milk-drinks",
@@ -645,7 +645,7 @@
     "name": "Hot Chocolate",
     "slug": "hot-chocolate",
     "sortOrder": 2,
-    "imageUrl": "/catalog/subcategories/hot-chocolate.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/hot-chocolate.png"
   },
   {
     "parentSlug": "tea-coffee-milk-drinks",
@@ -653,7 +653,7 @@
     "name": "Green Tea",
     "slug": "green-tea",
     "sortOrder": 3,
-    "imageUrl": "/catalog/subcategories/green-tea.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/green-tea.png"
   },
   {
     "parentSlug": "tea-coffee-milk-drinks",
@@ -661,7 +661,7 @@
     "name": "Milk Drinks",
     "slug": "milk-drinks",
     "sortOrder": 4,
-    "imageUrl": "/catalog/subcategories/milk-drinks.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/milk-drinks.png"
   },
   {
     "parentSlug": "tea-coffee-milk-drinks",
@@ -709,7 +709,7 @@
     "name": "Rice",
     "slug": "rice",
     "sortOrder": 1,
-    "imageUrl": "/catalog/subcategories/rice.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/rice.png"
   },
   {
     "parentSlug": "atta-rice-dal",
@@ -717,7 +717,7 @@
     "name": "Dal",
     "slug": "dal",
     "sortOrder": 2,
-    "imageUrl": "/catalog/subcategories/dal.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/dal.png"
   },
   {
     "parentSlug": "atta-rice-dal",
@@ -725,7 +725,7 @@
     "name": "Besan, Sooji & Maida",
     "slug": "besan-sooji-maida",
     "sortOrder": 3,
-    "imageUrl": "/catalog/subcategories/besan-sooji-maida.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/besan-sooji-maida.png"
   },
   {
     "parentSlug": "atta-rice-dal",
@@ -733,7 +733,7 @@
     "name": "Rajma, Chhole & Others",
     "slug": "rajma-chhole-others",
     "sortOrder": 4,
-    "imageUrl": "/catalog/subcategories/rajma-chhole-others.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/rajma-chhole-others.png"
   },
   {
     "parentSlug": "atta-rice-dal",
@@ -757,7 +757,7 @@
     "name": "Poha, Daliya & Other Grains",
     "slug": "poha-daliya-other-grains",
     "sortOrder": 7,
-    "imageUrl": "/catalog/subcategories/poha-daliya-other-grains.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/poha-daliya-other-grains.png"
   },
   {
     "parentSlug": "atta-rice-dal",
@@ -773,7 +773,7 @@
     "name": "Oil",
     "slug": "oil",
     "sortOrder": 0,
-    "imageUrl": "/catalog/subcategories/oil.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/oil.png"
   },
   {
     "parentSlug": "masala-oil-more",
@@ -797,7 +797,7 @@
     "name": "Powdered Spices",
     "slug": "powdered-spices",
     "sortOrder": 3,
-    "imageUrl": "/catalog/subcategories/powdered-spices.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/powdered-spices.png"
   },
   {
     "parentSlug": "masala-oil-more",
@@ -813,7 +813,7 @@
     "name": "Salt, Sugar & Jaggery",
     "slug": "salt-sugar-jaggery",
     "sortOrder": 5,
-    "imageUrl": "/catalog/subcategories/salt-sugar-jaggery.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/salt-sugar-jaggery.png"
   },
   {
     "parentSlug": "masala-oil-more",
@@ -821,7 +821,7 @@
     "name": "Whole Spices",
     "slug": "whole-spices",
     "sortOrder": 6,
-    "imageUrl": "/catalog/subcategories/whole-spices.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/whole-spices.png"
   },
   {
     "parentSlug": "masala-oil-more",
@@ -837,7 +837,7 @@
     "name": "Herbs & Seasoning",
     "slug": "herbs-seasoning",
     "sortOrder": 8,
-    "imageUrl": "/catalog/subcategories/herbs-seasoning.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/herbs-seasoning.png"
   },
   {
     "parentSlug": "masala-oil-more",
@@ -853,7 +853,7 @@
     "name": "Tomato Ketchup",
     "slug": "tomato-ketchup",
     "sortOrder": 0,
-    "imageUrl": "/catalog/subcategories/tomato-ketchup.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/tomato-ketchup.png"
   },
   {
     "parentSlug": "sauces-spreads",
@@ -861,7 +861,7 @@
     "name": "Jam & Spreads",
     "slug": "jam-spreads",
     "sortOrder": 1,
-    "imageUrl": "/catalog/subcategories/jam-spreads.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/jam-spreads.png"
   },
   {
     "parentSlug": "sauces-spreads",
@@ -869,7 +869,7 @@
     "name": "Mayonnaise",
     "slug": "mayonnaise",
     "sortOrder": 2,
-    "imageUrl": "/catalog/subcategories/mayonnaise.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/mayonnaise.png"
   },
   {
     "parentSlug": "sauces-spreads",
@@ -877,7 +877,7 @@
     "name": "Chutney & Pickle",
     "slug": "chutney-pickle",
     "sortOrder": 3,
-    "imageUrl": "/catalog/subcategories/chutney-pickle.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/chutney-pickle.png"
   },
   {
     "parentSlug": "sauces-spreads",
@@ -901,7 +901,7 @@
     "name": "Chyawanprash & Honey",
     "slug": "chyawanprash-honey",
     "sortOrder": 6,
-    "imageUrl": "/catalog/subcategories/chyawanprash-honey.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/chyawanprash-honey.png"
   },
   {
     "parentSlug": "sauces-spreads",
@@ -909,7 +909,7 @@
     "name": "Syrups",
     "slug": "sauces-spreads--syrups",
     "sortOrder": 7,
-    "imageUrl": "/catalog/subcategories/sauces-spreads--syrups.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/sauces-spreads--syrups.png"
   },
   {
     "parentSlug": "sauces-spreads",
@@ -917,7 +917,7 @@
     "name": "Dips & Salad Dressings",
     "slug": "dips-salad-dressings",
     "sortOrder": 8,
-    "imageUrl": "/catalog/subcategories/dips-salad-dressings.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/dips-salad-dressings.png"
   },
   {
     "parentSlug": "sauces-spreads",
@@ -949,7 +949,7 @@
     "name": "Fresh Meat",
     "slug": "fresh-meat",
     "sortOrder": 1,
-    "imageUrl": "/catalog/subcategories/fresh-meat.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/fresh-meat.png"
   },
   {
     "parentSlug": "chicken-meat-fish",
@@ -957,7 +957,7 @@
     "name": "Fish & Seafood",
     "slug": "fish-seafood",
     "sortOrder": 2,
-    "imageUrl": "/catalog/subcategories/fish-seafood.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/fish-seafood.png"
   },
   {
     "parentSlug": "chicken-meat-fish",
@@ -965,7 +965,7 @@
     "name": "Mutton",
     "slug": "mutton",
     "sortOrder": 3,
-    "imageUrl": "/catalog/subcategories/mutton.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/mutton.png"
   },
   {
     "parentSlug": "chicken-meat-fish",
@@ -973,7 +973,7 @@
     "name": "Frozen Non-Veg Snacks",
     "slug": "chicken-meat-fish--frozen-non-veg-snacks",
     "sortOrder": 4,
-    "imageUrl": "/catalog/subcategories/chicken-meat-fish--frozen-non-veg-snacks.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/chicken-meat-fish--frozen-non-veg-snacks.png"
   },
   {
     "parentSlug": "chicken-meat-fish",
@@ -997,7 +997,7 @@
     "name": "Eggs",
     "slug": "chicken-meat-fish--eggs",
     "sortOrder": 7,
-    "imageUrl": "/catalog/subcategories/chicken-meat-fish--eggs.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/chicken-meat-fish--eggs.png"
   },
   {
     "parentSlug": "organic-healthy-living",
@@ -1005,7 +1005,7 @@
     "name": "Oil & Ghee",
     "slug": "oil-ghee",
     "sortOrder": 0,
-    "imageUrl": "/catalog/subcategories/oil-ghee.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/oil-ghee.png"
   },
   {
     "parentSlug": "organic-healthy-living",
@@ -1013,7 +1013,7 @@
     "name": "Flour",
     "slug": "flour",
     "sortOrder": 1,
-    "imageUrl": "/catalog/subcategories/flour.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/flour.png"
   },
   {
     "parentSlug": "organic-healthy-living",
@@ -1021,7 +1021,7 @@
     "name": "Dry Fruits, Nuts & Seeds",
     "slug": "dry-fruits-nuts-seeds",
     "sortOrder": 2,
-    "imageUrl": "/catalog/subcategories/dry-fruits-nuts-seeds.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/dry-fruits-nuts-seeds.png"
   },
   {
     "parentSlug": "organic-healthy-living",
@@ -1029,7 +1029,7 @@
     "name": "Pulses & Millets",
     "slug": "pulses-millets",
     "sortOrder": 3,
-    "imageUrl": "/catalog/subcategories/pulses-millets.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/pulses-millets.png"
   },
   {
     "parentSlug": "organic-healthy-living",
@@ -1037,7 +1037,7 @@
     "name": "Premium Sauces & Spreads",
     "slug": "premium-sauces-spreads",
     "sortOrder": 4,
-    "imageUrl": "/catalog/subcategories/premium-sauces-spreads.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/premium-sauces-spreads.png"
   },
   {
     "parentSlug": "organic-healthy-living",
@@ -1045,7 +1045,7 @@
     "name": "Spices & Vinegar",
     "slug": "spices-vinegar",
     "sortOrder": 5,
-    "imageUrl": "/catalog/subcategories/spices-vinegar.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/spices-vinegar.png"
   },
   {
     "parentSlug": "organic-healthy-living",
@@ -1061,7 +1061,7 @@
     "name": "Chocolates & Candies",
     "slug": "chocolates-candies",
     "sortOrder": 7,
-    "imageUrl": "/catalog/subcategories/chocolates-candies.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/chocolates-candies.png"
   },
   {
     "parentSlug": "organic-healthy-living",
@@ -1069,7 +1069,7 @@
     "name": "Rice & Rice Products",
     "slug": "rice-rice-products",
     "sortOrder": 8,
-    "imageUrl": "/catalog/subcategories/rice-rice-products.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/rice-rice-products.png"
   },
   {
     "parentSlug": "organic-healthy-living",
@@ -1077,7 +1077,7 @@
     "name": "Cookies & Wafers",
     "slug": "cookies-wafers",
     "sortOrder": 9,
-    "imageUrl": "/catalog/subcategories/cookies-wafers.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/cookies-wafers.png"
   },
   {
     "parentSlug": "organic-healthy-living",
@@ -1085,7 +1085,7 @@
     "name": "Tea & Coffee",
     "slug": "tea-coffee",
     "sortOrder": 10,
-    "imageUrl": "/catalog/subcategories/tea-coffee.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/tea-coffee.png"
   },
   {
     "parentSlug": "organic-healthy-living",
@@ -1093,7 +1093,7 @@
     "name": "Breakfast Essentials",
     "slug": "breakfast-essentials",
     "sortOrder": 11,
-    "imageUrl": "/catalog/subcategories/breakfast-essentials.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/breakfast-essentials.png"
   },
   {
     "parentSlug": "organic-healthy-living",
@@ -1101,7 +1101,7 @@
     "name": "Beverages",
     "slug": "beverages",
     "sortOrder": 12,
-    "imageUrl": "/catalog/subcategories/beverages.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/beverages.png"
   },
   {
     "parentSlug": "organic-healthy-living",
@@ -1109,7 +1109,7 @@
     "name": "Snacks & Munchies",
     "slug": "organic-healthy-living--snacks-munchies",
     "sortOrder": 13,
-    "imageUrl": "/catalog/subcategories/snacks-munchies.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/snacks-munchies.png"
   },
   {
     "parentSlug": "organic-healthy-living",
@@ -1149,7 +1149,7 @@
     "name": "Baby Shampoo & Soaps",
     "slug": "baby-shampoo-soaps",
     "sortOrder": 2,
-    "imageUrl": "/catalog/subcategories/baby-shampoo-soaps.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/baby-shampoo-soaps.png"
   },
   {
     "parentSlug": "baby-care",
@@ -1157,7 +1157,7 @@
     "name": "Skin & Hair Care",
     "slug": "skin-hair-care",
     "sortOrder": 3,
-    "imageUrl": "/catalog/subcategories/skin-hair-care.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/skin-hair-care.png"
   },
   {
     "parentSlug": "baby-care",
@@ -1165,7 +1165,7 @@
     "name": "Feeding Essentials",
     "slug": "feeding-essentials",
     "sortOrder": 4,
-    "imageUrl": "/catalog/subcategories/feeding-essentials.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/feeding-essentials.png"
   },
   {
     "parentSlug": "baby-care",
@@ -1189,7 +1189,7 @@
     "name": "Baby Oral Care",
     "slug": "baby-oral-care",
     "sortOrder": 7,
-    "imageUrl": "/catalog/subcategories/baby-oral-care.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/baby-oral-care.png"
   },
   {
     "parentSlug": "baby-care",
@@ -1197,7 +1197,7 @@
     "name": "Baby Toys & Gifts",
     "slug": "baby-toys-gifts",
     "sortOrder": 8,
-    "imageUrl": "/catalog/subcategories/baby-toys-gifts.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/baby-toys-gifts.png"
   },
   {
     "parentSlug": "baby-care",
@@ -1213,7 +1213,7 @@
     "name": "Mom Care Needs",
     "slug": "mom-care-needs",
     "sortOrder": 10,
-    "imageUrl": "/catalog/subcategories/mom-care-needs.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/mom-care-needs.png"
   },
   {
     "parentSlug": "pharma-wellness",
@@ -1237,7 +1237,7 @@
     "name": "Masks & Sanitizers",
     "slug": "masks-sanitizers",
     "sortOrder": 2,
-    "imageUrl": "/catalog/subcategories/masks-sanitizers.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/masks-sanitizers.png"
   },
   {
     "parentSlug": "pharma-wellness",
@@ -1293,7 +1293,7 @@
     "name": "Adult Diapers",
     "slug": "adult-diapers",
     "sortOrder": 9,
-    "imageUrl": "/catalog/subcategories/adult-diapers.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/adult-diapers.png"
   },
   {
     "parentSlug": "pharma-wellness",
@@ -1373,7 +1373,7 @@
     "name": "Detergent Powder & Bars",
     "slug": "detergent-powder-bars",
     "sortOrder": 1,
-    "imageUrl": "/catalog/subcategories/detergent-powder-bars.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/detergent-powder-bars.png"
   },
   {
     "parentSlug": "cleaning-essentials",
@@ -1389,7 +1389,7 @@
     "name": "Laundry Additives",
     "slug": "laundry-additives",
     "sortOrder": 3,
-    "imageUrl": "/catalog/subcategories/laundry-additives.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/laundry-additives.png"
   },
   {
     "parentSlug": "cleaning-essentials",
@@ -1405,7 +1405,7 @@
     "name": "Dishwashing Accessories",
     "slug": "dishwashing-accessories",
     "sortOrder": 5,
-    "imageUrl": "/catalog/subcategories/dishwashing-accessories.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/dishwashing-accessories.png"
   },
   {
     "parentSlug": "cleaning-essentials",
@@ -1413,7 +1413,7 @@
     "name": "Toilet Cleaners",
     "slug": "toilet-cleaners",
     "sortOrder": 6,
-    "imageUrl": "/catalog/subcategories/toilet-cleaners.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/toilet-cleaners.png"
   },
   {
     "parentSlug": "cleaning-essentials",
@@ -1421,7 +1421,7 @@
     "name": "Floor Cleaners",
     "slug": "floor-cleaners",
     "sortOrder": 7,
-    "imageUrl": "/catalog/subcategories/floor-cleaners.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/floor-cleaners.png"
   },
   {
     "parentSlug": "cleaning-essentials",
@@ -1429,7 +1429,7 @@
     "name": "Cleaning Tools",
     "slug": "cleaning-tools",
     "sortOrder": 8,
-    "imageUrl": "/catalog/subcategories/cleaning-tools.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/cleaning-tools.png"
   },
   {
     "parentSlug": "cleaning-essentials",
@@ -1453,7 +1453,7 @@
     "name": "Shoe Care",
     "slug": "shoe-care",
     "sortOrder": 11,
-    "imageUrl": "/catalog/subcategories/shoe-care.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/shoe-care.png"
   },
   {
     "parentSlug": "cleaning-essentials",
@@ -1461,7 +1461,7 @@
     "name": "Machine & Car Care",
     "slug": "machine-car-care",
     "sortOrder": 12,
-    "imageUrl": "/catalog/subcategories/machine-car-care.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/machine-car-care.png"
   },
   {
     "parentSlug": "cleaning-essentials",
@@ -1477,7 +1477,7 @@
     "name": "Home Decor",
     "slug": "home-decor",
     "sortOrder": 0,
-    "imageUrl": "/catalog/subcategories/home-decor.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/home-decor.png"
   },
   {
     "parentSlug": "home-office",
@@ -1525,7 +1525,7 @@
     "name": "Tissues & Disposables",
     "slug": "tissues-disposables",
     "sortOrder": 6,
-    "imageUrl": "/catalog/subcategories/tissues-disposables.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/tissues-disposables.png"
   },
   {
     "parentSlug": "home-office",
@@ -1565,7 +1565,7 @@
     "name": "Socks & Handkerchiefs",
     "slug": "socks-handkerchiefs",
     "sortOrder": 11,
-    "imageUrl": "/catalog/subcategories/socks-handkerchiefs.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/socks-handkerchiefs.png"
   },
   {
     "parentSlug": "home-office",
@@ -1573,7 +1573,7 @@
     "name": "Fresheners",
     "slug": "fresheners",
     "sortOrder": 12,
-    "imageUrl": "/catalog/subcategories/fresheners.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/fresheners.png"
   },
   {
     "parentSlug": "home-office",
@@ -1581,7 +1581,7 @@
     "name": "Pooja Needs",
     "slug": "pooja-needs",
     "sortOrder": 13,
-    "imageUrl": "/catalog/subcategories/pooja-needs.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/pooja-needs.png"
   },
   {
     "parentSlug": "home-office",
@@ -1589,7 +1589,7 @@
     "name": "Bathroom Essentials",
     "slug": "bathroom-essentials",
     "sortOrder": 14,
-    "imageUrl": "/catalog/subcategories/bathroom-essentials.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/bathroom-essentials.png"
   },
   {
     "parentSlug": "home-office",
@@ -1605,7 +1605,7 @@
     "name": "Face & Body Moisturizers",
     "slug": "face-body-moisturizers",
     "sortOrder": 0,
-    "imageUrl": "/catalog/subcategories/face-body-moisturizers.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/face-body-moisturizers.png"
   },
   {
     "parentSlug": "personal-care",
@@ -1613,7 +1613,7 @@
     "name": "Bath & Beauty Gifts",
     "slug": "bath-beauty-gifts",
     "sortOrder": 1,
-    "imageUrl": "/catalog/subcategories/bath-beauty-gifts.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/bath-beauty-gifts.png"
   },
   {
     "parentSlug": "personal-care",
@@ -1621,7 +1621,7 @@
     "name": "Feminine Care",
     "slug": "feminine-care",
     "sortOrder": 2,
-    "imageUrl": "/catalog/subcategories/feminine-care.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/feminine-care.png"
   },
   {
     "parentSlug": "personal-care",
@@ -1629,7 +1629,7 @@
     "name": "Oral Care",
     "slug": "personal-care--oral-care",
     "sortOrder": 3,
-    "imageUrl": "/catalog/subcategories/personal-care--oral-care.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/personal-care--oral-care.png"
   },
   {
     "parentSlug": "personal-care",
@@ -1637,7 +1637,7 @@
     "name": "Handwash",
     "slug": "handwash",
     "sortOrder": 4,
-    "imageUrl": "/catalog/subcategories/handwash.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/handwash.png"
   },
   {
     "parentSlug": "personal-care",
@@ -1645,7 +1645,7 @@
     "name": "Face Cleaning",
     "slug": "face-cleaning",
     "sortOrder": 5,
-    "imageUrl": "/catalog/subcategories/face-cleaning.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/face-cleaning.png"
   },
   {
     "parentSlug": "personal-care",
@@ -1653,7 +1653,7 @@
     "name": "Men's Grooming",
     "slug": "men-s-grooming",
     "sortOrder": 6,
-    "imageUrl": "/catalog/subcategories/men-s-grooming.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/men-s-grooming.png"
   },
   {
     "parentSlug": "personal-care",
@@ -1661,7 +1661,7 @@
     "name": "Sunscreen",
     "slug": "sunscreen",
     "sortOrder": 7,
-    "imageUrl": "/catalog/subcategories/sunscreen.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/sunscreen.png"
   },
   {
     "parentSlug": "personal-care",
@@ -1669,7 +1669,7 @@
     "name": "Hair Care",
     "slug": "hair-care",
     "sortOrder": 8,
-    "imageUrl": "/catalog/subcategories/hair-care.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/hair-care.png"
   },
   {
     "parentSlug": "personal-care",
@@ -1677,7 +1677,7 @@
     "name": "Deodorant & Talc",
     "slug": "deodorant-talc",
     "sortOrder": 9,
-    "imageUrl": "/catalog/subcategories/deodorant-talc.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/deodorant-talc.png"
   },
   {
     "parentSlug": "personal-care",
@@ -1685,7 +1685,7 @@
     "name": "Women's Grooming",
     "slug": "women-s-grooming",
     "sortOrder": 10,
-    "imageUrl": "/catalog/subcategories/women-s-grooming.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/women-s-grooming.png"
   },
   {
     "parentSlug": "personal-care",
@@ -1693,7 +1693,7 @@
     "name": "Skin & Hair Care",
     "slug": "personal-care--skin-hair-care",
     "sortOrder": 11,
-    "imageUrl": "/catalog/subcategories/personal-care--skin-hair-care.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/personal-care--skin-hair-care.png"
   },
   {
     "parentSlug": "personal-care",
@@ -1701,7 +1701,7 @@
     "name": "Face Wash & Scrub",
     "slug": "face-wash-scrub",
     "sortOrder": 12,
-    "imageUrl": "/catalog/subcategories/face-wash-scrub.png"
+    "imageUrl": "https://tapi-grocery.s3.ap-south-1.amazonaws.com/catalog/subcategories/face-wash-scrub.png"
   },
   {
     "parentSlug": "personal-care",
