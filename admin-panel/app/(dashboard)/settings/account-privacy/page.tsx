@@ -5,9 +5,10 @@ import { Card } from '@/components/ui/Card';
 import { storeSettingsService } from '@/services/store-settings.service';
 
 export default function AccountPrivacyAdminPage() {
-  const [locale, setLocale] = useState<'en' | 'hi'>('en');
+  const [locale, setLocale] = useState<'en' | 'hi' | 'gu'>('en');
   const [markdownEn, setMarkdownEn] = useState('');
   const [markdownHi, setMarkdownHi] = useState('');
+  const [markdownGu, setMarkdownGu] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
@@ -19,6 +20,7 @@ export default function AccountPrivacyAdminPage() {
       const data = await storeSettingsService.getPrivacyPolicy();
       setMarkdownEn(data.en.markdown);
       setMarkdownHi(data.hi.markdown);
+      setMarkdownGu(data.gu?.markdown || data.en.markdown);
     } catch {
       setError('Could not load privacy policy');
     } finally {
@@ -35,6 +37,7 @@ export default function AccountPrivacyAdminPage() {
         setError('');
         setMarkdownEn(data.en.markdown);
         setMarkdownHi(data.hi.markdown);
+        setMarkdownGu(data.gu?.markdown || data.en.markdown);
       })
       .catch(() => {
         if (active) setError('Could not load privacy policy');
@@ -52,7 +55,7 @@ export default function AccountPrivacyAdminPage() {
     setMessage('');
     setError('');
     try {
-      const md = locale === 'en' ? markdownEn : markdownHi;
+      const md = locale === 'en' ? markdownEn : locale === 'hi' ? markdownHi : markdownGu;
       await storeSettingsService.updatePrivacyPolicy(locale, md);
       setMessage('Saved - live on user Account privacy page');
       await load();
@@ -63,8 +66,9 @@ export default function AccountPrivacyAdminPage() {
     }
   };
 
-  const markdown = locale === 'en' ? markdownEn : markdownHi;
-  const setMarkdown = locale === 'en' ? setMarkdownEn : setMarkdownHi;
+  const markdown = locale === 'en' ? markdownEn : locale === 'hi' ? markdownHi : markdownGu;
+  const setMarkdown = locale === 'en' ? setMarkdownEn : locale === 'hi' ? setMarkdownHi : setMarkdownGu;
+  const localeLabel = locale === 'en' ? 'English' : locale === 'hi' ? 'Hindi' : 'Gujarati';
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -77,7 +81,7 @@ export default function AccountPrivacyAdminPage() {
       </div>
 
       <div className="flex gap-2">
-        {(['en', 'hi'] as const).map((loc) => (
+        {(['en', 'hi', 'gu'] as const).map((loc) => (
           <button
             key={loc}
             type="button"
@@ -86,7 +90,7 @@ export default function AccountPrivacyAdminPage() {
               locale === loc ? 'bg-[var(--primary)] text-white' : 'bg-[var(--surface-muted)] text-[#666]'
             }`}
           >
-            {loc === 'en' ? 'English' : 'Hindi'}
+            {loc === 'en' ? 'English' : loc === 'hi' ? 'Hindi' : 'Gujarati'}
           </button>
         ))}
       </div>
@@ -114,7 +118,7 @@ export default function AccountPrivacyAdminPage() {
               onClick={() => void handleSave()}
               className="h-10 rounded-lg bg-[var(--primary)] px-5 text-sm font-semibold text-white disabled:opacity-60"
             >
-              {saving ? 'Saving…' : `Save ${locale === 'en' ? 'English' : 'Hindi'} policy`}
+              {saving ? 'Saving…' : `Save ${localeLabel} policy`}
             </button>
           </>
         )}

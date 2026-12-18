@@ -25,7 +25,7 @@ const QUICK_LINKS = [
 
 export default function DashboardPage() {
   const user = useAuthStore((s) => s.user);
-  const firstName = user?.name?.split(' ')[0] || 'there';
+  const displayName = user?.name || 'Admin';
   const [data, setData] = useState<DashboardResponse | null>(null);
 
   useEffect(() => {
@@ -53,7 +53,7 @@ export default function DashboardPage() {
         permission="dashboard.view"
         fallback={<PageHeader title="Dashboard" description="You do not have permission to view the dashboard." />}
       >
-        <PageHeader title={`Welcome back, ${firstName}`} description={`${today} · Blinkit-style store & catalog control center`} />
+        <PageHeader title={`Welcome back, ${displayName}`} description={`${today} · Blinkit-style store & catalog control center`} />
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((s) => {

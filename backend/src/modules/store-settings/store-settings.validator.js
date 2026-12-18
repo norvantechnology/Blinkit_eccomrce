@@ -1,7 +1,7 @@
 const Joi = require('joi');
 
 const updatePrivacyPolicySchema = Joi.object({
-  locale: Joi.string().valid('en', 'hi').default('en'),
+  locale: Joi.string().valid('en', 'hi', 'gu').default('en'),
   markdown: Joi.string().min(20).max(50000).required(),
 });
 

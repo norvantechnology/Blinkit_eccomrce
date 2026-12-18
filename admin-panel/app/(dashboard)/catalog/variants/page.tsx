@@ -18,6 +18,9 @@ interface FlatVariant extends AdminVariant {
 export default function VariantsPage() {
   const [products, setProducts] = useState<AdminProduct[]>([]);
   const [search, setSearch] = useState('');
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [drafts, setDrafts] = useState<
     Record<string, { mrp: string; sellingPrice: string; stock: string }>
@@ -27,15 +30,21 @@ export default function VariantsPage() {
   const [message, setMessage] = useState('');
 
   const load = useCallback(() => {
+    setLoading(true);
     productsService
-      .list({ limit: 100 })
-      .then((res) => setProducts(res.products))
+      .list({ q: search.trim() || undefined, page, limit: 50 })
+      .then((res) => {
+        setProducts(res.products);
+        setTotal(res.pagination.total);
+        setTotalPages(res.pagination.totalPages);
+      })
       .catch((err) => setError(apiErrorMessage(err, 'Could not load variants')))
       .finally(() => setLoading(false));
-  }, []);
+  }, [search, page]);
 
   useEffect(() => {
-    load();
+    const id = window.setTimeout(load, 150);
+    return () => window.clearTimeout(id);
   }, [load]);
 
   const flatRows = useMemo<FlatVariant[]>(() => {
@@ -135,7 +144,10 @@ export default function VariantsPage() {
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
               <input
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setPage(1);
+                }}
                 placeholder="Search SKU, pack size, or product..."
                 className="h-10 w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-soft)] pl-9 pr-3 text-sm outline-none focus:border-[var(--primary)] focus:bg-white"
               />
@@ -236,6 +248,32 @@ export default function VariantsPage() {
                 )}
               </tbody>
             </table>
+          </div>
+
+          <div className="flex items-center justify-between border-t border-[var(--divider)] px-4 py-3 text-xs text-[var(--muted)]">
+            <span>
+              Total {total} products ({flatRows.length} SKUs on Page {page} of {totalPages})
+            </span>
+            <div className="flex gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={page <= 1}
+                onClick={() => setPage((p) => p - 1)}
+              >
+                Previous
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={page >= totalPages}
+                onClick={() => setPage((p) => p + 1)}
+              >
+                Next
+              </Button>
+            </div>
           </div>
         </Card>
       </div>

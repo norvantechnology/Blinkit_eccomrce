@@ -38,7 +38,7 @@ const getDashboard = async () => {
     lowStockList,
     recentOrders,
   ] = await Promise.all([
-    prisma.user.count(),
+    prisma.user.count({ where: { deletedAt: null } }),
     prisma.product.count({ where: { storeId, deletedAt: null } }),
     prisma.product.count({ where: { storeId, deletedAt: null, isActive: true } }),
     prisma.order.count({ where: { storeId } }),
@@ -624,7 +624,7 @@ const getReports = async (query = {}) => {
       _sum: { amount: true },
       _count: { id: true },
     }),
-    prisma.user.count(),
+    prisma.user.count({ where: { deletedAt: null } }),
     prisma.inventory.findMany({
       where: { storeId },
       include: { variant: { include: { product: { include: { category: { select: { name: true } } } } } } },

@@ -67,7 +67,7 @@ export default function AuditLogsPage() {
                   setEntityFilter(e.target.value);
                   setPage(1);
                 }}
-                placeholder="Filter by entity (e.g. products, orders)..."
+                placeholder="Filter by entity (e.g. admin, products, orders)..."
                 className="h-10 w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface-soft)] pl-9 pr-3 text-sm outline-none focus:border-[var(--primary)] focus:bg-white"
               />
             </div>

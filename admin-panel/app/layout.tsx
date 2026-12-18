@@ -38,7 +38,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${geistMono.variable} h-full`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${jakarta.variable} ${geistMono.variable} h-full`}>
       <body className="min-h-full bg-[var(--background)] font-sans text-[var(--foreground)] antialiased">
         {children}
       </body>

@@ -23,10 +23,10 @@ export type FeeSettings = {
 export const storeSettingsService = {
   getPrivacyPolicy: async () => {
     const { data } = await apiClient.get('/admin/store-settings/privacy-policy');
-    return data.data as { en: PrivacyPolicyContent; hi: PrivacyPolicyContent };
+    return data.data as { en: PrivacyPolicyContent; hi: PrivacyPolicyContent; gu?: PrivacyPolicyContent };
   },
 
-  updatePrivacyPolicy: async (locale: 'en' | 'hi', markdown: string) => {
+  updatePrivacyPolicy: async (locale: 'en' | 'hi' | 'gu', markdown: string) => {
     const { data } = await apiClient.patch('/admin/store-settings/privacy-policy', {
       locale,
       markdown,

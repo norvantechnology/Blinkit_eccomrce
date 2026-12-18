@@ -98,8 +98,8 @@ export function OrdersView({
               )
             : res.orders;
         setOrders(rows);
-        setTotal(res.pagination.total);
-        setTotalPages(res.pagination.totalPages);
+        setTotal(mode === 'refunds' ? rows.length : res.pagination.total);
+        setTotalPages(mode === 'refunds' ? 1 : res.pagination.totalPages);
       })
       .catch((err) => setError(apiErrorMessage(err, 'Could not load orders')))
       .finally(() => setLoading(false));
