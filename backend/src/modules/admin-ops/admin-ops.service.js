@@ -3,7 +3,7 @@ const prisma = require('../../config/database');
 const env = require('../../config/env');
 const storeContext = require('../../config/store-context');
 const { AppError } = require('../../utils/errors');
-const { emitOrderUpdate } = require('../orders/orders.service');
+const { emitOrderUpdate, emitSupportMessage } = require('../orders/orders.service');
 const { getOrderReviewForAdmin } = require('../reviews/reviews.service');
 
 const requireStoreId = () => {
@@ -352,6 +352,7 @@ const listOrderIssues = async ({ status, type }) => {
     include: {
       order: { select: { id: true, orderNumber: true, totalAmount: true, status: true } },
       user: { select: { id: true, name: true, phone: true, email: true } },
+      messages: { orderBy: { createdAt: 'asc' } },
     },
     orderBy: { createdAt: 'desc' },
     take: 100,
@@ -372,6 +373,26 @@ const updateOrderIssue = async (id, { status }) => {
       resolvedAt: status === 'resolved' || status === 'rejected' ? new Date() : null,
     },
   });
+};
+
+const addOrderIssueMessage = async (id, adminUserId, message) => {
+  const text = String(message || '').trim();
+  if (!text) throw new AppError('Message is required', 400);
+  const existing = await prisma.orderIssue.findUnique({ where: { id } });
+  if (!existing) throw new AppError('Order issue not found', 404);
+  if (existing.status === 'resolved' || existing.status === 'rejected') {
+    throw new AppError('This support ticket is closed', 400);
+  }
+  const created = await prisma.supportMessage.create({
+    data: {
+      issueId: id,
+      senderType: 'admin',
+      senderId: adminUserId || null,
+      message: text.slice(0, 1000),
+    },
+  });
+  emitSupportMessage(existing.orderId, created);
+  return created;
 };
 
 const listCoupons = async () => {
@@ -593,16 +614,39 @@ const adjustWallet = async (userId, { type, amount, reason }) => {
   });
 };
 
+const RANGE_DAYS = {
+  '1d': 1,
+  '7d': 7,
+  '15d': 15,
+  '30d': 30,
+  '90d': 90,
+  '180d': 180,
+  '365d': 365,
+};
+
 const getReports = async (query = {}) => {
   const storeId = requireStoreId();
   const range = String(query.range || 'all');
-  const since =
-    range === '7d'
-      ? new Date(Date.now() - 7 * 86400_000)
-      : range === '30d'
-        ? new Date(Date.now() - 30 * 86400_000)
-        : null;
-  const orderWhere = { storeId, ...(since ? { createdAt: { gte: since } } : {}) };
+  const createdAtFilter = {};
+  if (query.startDate || query.endDate) {
+    if (query.startDate) {
+      const s = new Date(String(query.startDate));
+      if (!Number.isNaN(s.getTime())) createdAtFilter.gte = s;
+    }
+    if (query.endDate) {
+      const e = new Date(String(query.endDate));
+      if (!Number.isNaN(e.getTime())) {
+        e.setHours(23, 59, 59, 999);
+        createdAtFilter.lte = e;
+      }
+    }
+  } else if (RANGE_DAYS[range]) {
+    createdAtFilter.gte = new Date(Date.now() - RANGE_DAYS[range] * 86400_000);
+  }
+  const orderWhere = {
+    storeId,
+    ...(Object.keys(createdAtFilter).length ? { createdAt: createdAtFilter } : {}),
+  };
 
   const [
     orders,
@@ -1016,6 +1060,7 @@ module.exports = {
   refundOrder,
   listOrderIssues,
   updateOrderIssue,
+  addOrderIssueMessage,
   listCoupons,
   createCoupon,
   updateCoupon,

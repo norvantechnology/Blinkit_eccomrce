@@ -18,6 +18,7 @@ router.post('/orders/:id/refund', authorize('orders.refund'), adminOpsController
 
 router.get('/order-issues', authorize('orders.view', 'support.manage'), adminOpsController.listOrderIssues);
 router.patch('/order-issues/:id', authorize('orders.manage', 'support.manage'), adminOpsController.updateOrderIssue);
+router.post('/order-issues/:id/messages', authorize('orders.manage', 'support.manage'), adminOpsController.addOrderIssueMessage);
 
 router.get('/coupons', authorize('coupons.manage'), adminOpsController.listCoupons);
 router.post('/coupons', authorize('coupons.manage'), adminOpsController.createCoupon);

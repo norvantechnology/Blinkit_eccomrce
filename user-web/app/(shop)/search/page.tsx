@@ -6,6 +6,9 @@ import { searchService, type ProductCard } from '@/services/products.service';
 import { ProductCard as Card } from '@/components/product/ProductCard';
 import { useAuthStore } from '@/store/authStore';
 import { useI18n } from '@/lib/i18n/useI18n';
+import { useVoiceSearch } from '@/lib/use-voice-search';
+import { clearLocalRecent, readLocalRecent, saveLocalRecent } from '@/lib/recent-searches';
+import { VoiceSearchModal } from '@/components/layout/VoiceSearchModal';
 import '@/styles/blinkit-catalog.css';
 import '@/styles/blinkit-iconfont.css';
 
@@ -17,18 +20,42 @@ const SEARCH_SORT_OPTIONS = [
   { value: 'name', label: 'Name A–Z' },
 ];
 
+function renderSuggestionText(text: string, term: string) {
+  const clean = term.trim();
+  if (!clean) return text;
+  const idx = text.toLowerCase().indexOf(clean.toLowerCase());
+  if (idx === -1) return text;
+  const before = text.slice(0, idx);
+  const match = text.slice(idx, idx + clean.length);
+  const after = text.slice(idx + clean.length);
+  return (
+    <>
+      {before}
+      <span className="is-match">{match}</span>
+      {after}
+    </>
+  );
+}
+
 function SearchInner() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const router = useRouter();
   const params = useSearchParams();
   const user = useAuthStore((s) => s.user);
   const initial = params.get('q') || '';
+  const isLiveTyping = params.get('live') === '1';
   const [q, setQ] = useState(initial);
   const [sort, setSort] = useState('relevance');
   const [products, setProducts] = useState<ProductCard[]>([]);
   const [popular, setPopular] = useState<{ query: string; count: number }[]>([]);
   const [recent, setRecent] = useState<string[]>([]);
-  const [suggestions, setSuggestions] = useState<{ id: string; text: string; slug: string }[]>([]);
+
+  useEffect(() => {
+    setRecent(readLocalRecent());
+  }, []);
+  const [suggestions, setSuggestions] = useState<{ id: string; text: string; slug: string; image?: string | null }[]>([]);
+  const [querySuggestions, setQuerySuggestions] = useState<{ id: string; text: string; slug: string; image?: string | null }[]>([]);
+  const [correctedQuery, setCorrectedQuery] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -46,10 +73,17 @@ function SearchInner() {
     searchService
       .recent()
       .then((rows) => {
-        if (!cancelled) setRecent(rows.slice(0, 8));
+        if (cancelled) return;
+        const merged = [...readLocalRecent()];
+        for (const r of rows) {
+          if (!merged.some((item) => item.toLowerCase() === r.toLowerCase())) {
+            merged.push(r);
+          }
+        }
+        setRecent(merged.slice(-10));
       })
       .catch(() => {
-        if (!cancelled) setRecent([]);
+        if (!cancelled) setRecent(readLocalRecent());
       });
     return () => {
       cancelled = true;
@@ -61,7 +95,7 @@ function SearchInner() {
     if (query === initial.trim()) return;
     const timer = window.setTimeout(() => {
       if (query.length >= 2) {
-        router.replace(`/search?q=${encodeURIComponent(query)}`);
+        router.replace(`/search?q=${encodeURIComponent(query)}&live=1`);
       } else if (query.length === 0 && initial) {
         router.replace('/search');
       }
@@ -96,13 +130,32 @@ function SearchInner() {
     const id = window.setTimeout(() => {
       if (!cancelled) setLoading(true);
     }, 0);
+    if (!isLiveTyping) {
+      setRecent(saveLocalRecent(query));
+    }
     searchService
-      .search(query, 1, 48, sort)
+      .search(query, 1, 48, sort, !isLiveTyping)
       .then((res) => {
-        if (!cancelled) setProducts(res.products || []);
+        if (cancelled) return;
+        setProducts(res.products || []);
+        const nextCorrected = res.correctedQuery || null;
+        setCorrectedQuery(nextCorrected);
+        const suggestTerm = nextCorrected || query;
+        searchService
+          .suggestions(suggestTerm)
+          .then((rows) => {
+            if (!cancelled) setQuerySuggestions(rows.slice(0, 5));
+          })
+          .catch(() => {
+            if (!cancelled) setQuerySuggestions([]);
+          });
       })
       .catch(() => {
-        if (!cancelled) setProducts([]);
+        if (!cancelled) {
+          setProducts([]);
+          setCorrectedQuery(null);
+          setQuerySuggestions([]);
+        }
       })
       .finally(() => {
         window.clearTimeout(id);
@@ -112,16 +165,29 @@ function SearchInner() {
       cancelled = true;
       window.clearTimeout(id);
     };
-  }, [initial, sort]);
+  }, [initial, isLiveTyping, sort]);
 
-  const visibleRecent = user ? recent : [];
+  const visibleRecent = recent;
   const visibleSuggestions = !initial && q.trim().length >= 2 ? suggestions : [];
   const visibleProducts = initial.trim() ? products : [];
 
   const submit = (value: string) => {
     const next = value.trim();
+    if (next) setRecent(saveLocalRecent(next));
     router.push(next ? `/search?q=${encodeURIComponent(next)}` : '/search');
   };
+
+  const [voiceOpen, setVoiceOpen] = useState(false);
+
+  const voice = useVoiceSearch({
+    locale,
+    onInterim: (text) => setQ(text),
+    onResult: (text) => {
+      setQ(text);
+      setVoiceOpen(false);
+      submit(text);
+    },
+  });
 
   return (
     <div className="bk-search-page">
@@ -159,7 +225,36 @@ function SearchInner() {
             ×
           </button>
         ) : null}
+        <button
+          type="button"
+          className={`bk-search__mic${voice.listening ? ' is-listening' : ''}`}
+          aria-label={voice.listening ? 'Stop voice search' : 'Voice search'}
+          title={voice.listening ? 'Listening… click to stop' : 'Search by voice'}
+          onClick={() => {
+            setVoiceOpen(true);
+            voice.start();
+          }}
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" x2="12" y1="19" y2="22" />
+          </svg>
+        </button>
       </form>
+      <VoiceSearchModal
+        open={voiceOpen}
+        listening={voice.listening}
+        speaking={voice.speaking}
+        transcript={voice.transcript}
+        error={voice.error}
+        onRetry={() => voice.start()}
+        onClose={() => {
+          voice.stop();
+          voice.clearError();
+          setVoiceOpen(false);
+        }}
+      />
 
       {visibleSuggestions.length ? (
         <ul className="bk-search-page__suggest">
@@ -175,69 +270,98 @@ function SearchInner() {
 
       {!initial ? (
         <div className="bk-search-page__idle">
-          {visibleRecent.length ? (
-            <>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <p className="bk-search-page__heading">{t('search.recent')}</p>
-                <button
-                  type="button"
-                  className="bk-cart-item__link"
-                  onClick={() => {
-                    setRecent([]);
-                    void searchService.clearRecent().catch(() => {});
-                  }}
-                >
-                  {t('search.clear')}
-                </button>
-              </div>
-              <div className="bk-search-page__chips">
-                {visibleRecent.map((term) => (
+          <div className="bk-search-page__recent-box">
+            {visibleRecent.length ? (
+              <>
+                <div className="bk-search-page__recent-head">
+                  <p className="bk-search-page__recent-title">Recent searches</p>
                   <button
-                    key={term}
                     type="button"
-                    className="bk-search-page__chip"
-                    onClick={() => submit(term)}
+                    className="bk-search-page__recent-clear"
+                    onClick={() => {
+                      clearLocalRecent();
+                      setRecent([]);
+                      if (user) {
+                        void searchService.clearRecent().catch(() => {});
+                      }
+                    }}
                   >
-                    {term}
+                    clear
                   </button>
-                ))}
+                </div>
+                <div className="bk-search-page__recent-chips">
+                  {visibleRecent.map((term) => (
+                    <button
+                      key={term}
+                      type="button"
+                      className="bk-search-page__recent-chip"
+                      onClick={() => submit(term)}
+                    >
+                      {term}
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : null}
+
+            <div className="bk-search-page__popular-wrap">
+              <div className="bk-search-page__recent-head">
+                <p className="bk-search-page__recent-title">Popular searches</p>
               </div>
-            </>
-          ) : null}
-          <p className="bk-search-page__heading">{t('search.popular')}</p>
-          <div className="bk-search-page__chips">
-            {(popular.length
-              ? popular.map((p) => p.query)
-              : ['milk', 'bread', 'eggs', 'banana', 'chips', 'coke']
-            ).map((term) => (
-              <button
-                key={term}
-                type="button"
-                className="bk-search-page__chip"
-                onClick={() => submit(term)}
-              >
-                {term}
-              </button>
-            ))}
+              <div className="bk-search-page__recent-chips">
+                {(popular.length
+                  ? popular.map((p) => p.query)
+                  : ['milk', 'bread', 'eggs', 'banana', 'chips', 'coke']
+                )
+                  .slice(0, 8)
+                  .map((term) => (
+                    <button
+                      key={term}
+                      type="button"
+                      className="bk-search-page__recent-chip"
+                      onClick={() => submit(term)}
+                    >
+                      {term}
+                    </button>
+                  ))}
+              </div>
+            </div>
           </div>
         </div>
       ) : null}
 
+      {initial && querySuggestions.length > 0 ? (
+        <ul className="bk-search-page__inline-suggest" aria-label="Search suggestions">
+          {querySuggestions.map((s) => (
+            <li key={s.id}>
+              <button
+                type="button"
+                className="bk-search-page__inline-item"
+                onClick={() => submit(s.text)}
+              >
+                {s.image ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img className="bk-search-page__inline-thumb" src={s.image} alt="" />
+                ) : (
+                  <span className="bk-search-page__inline-thumb" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <circle cx="11" cy="11" r="8" />
+                      <path d="m21 21-4.3-4.3" />
+                    </svg>
+                  </span>
+                )}
+                <span className="bk-search-page__inline-text">
+                  {renderSuggestionText(s.text, correctedQuery || initial)}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
       {initial && visibleProducts.length > 0 ? (
-        <div className="bk-plp__header" style={{ marginTop: 12 }}>
-          <span className="bk-search-page__heading" style={{ margin: 0 }}>
-            {t('search.showing', { q: initial })}
-          </span>
-          <label className="bk-plp__sort">
-            <span>{t('search.sort')}</span>
-            <select value={sort} onChange={(e) => setSort(e.target.value)}>
-              {SEARCH_SORT_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </label>
+        <div className="bk-search-page__results-head">
+          Showing results for &quot;{correctedQuery || initial}&quot;
         </div>
       ) : null}
 

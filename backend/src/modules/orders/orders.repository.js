@@ -48,7 +48,34 @@ const updateOrder = (id, data) =>
     include: orderInclude,
   });
 
-const createIssue = (data) => prisma.orderIssue.create({ data });
+const createIssue = (data) =>
+  prisma.orderIssue.create({
+    data: {
+      ...data,
+      messages: {
+        create: {
+          senderType: 'customer',
+          senderId: data.userId,
+          message: data.description,
+        },
+      },
+    },
+    include: {
+      messages: { orderBy: { createdAt: 'asc' } },
+    },
+  });
+
+const findIssuesByOrderForUser = (orderId, userId) =>
+  prisma.orderIssue.findMany({
+    where: { orderId, userId },
+    include: { messages: { orderBy: { createdAt: 'asc' } } },
+    orderBy: { createdAt: 'desc' },
+  });
+
+const findIssueByIdForUser = (id, orderId, userId) =>
+  prisma.orderIssue.findFirst({ where: { id, orderId, userId } });
+
+const createSupportMessage = (data) => prisma.supportMessage.create({ data });
 
 module.exports = {
   orderInclude,
@@ -59,4 +86,7 @@ module.exports = {
   addHistory,
   updateOrder,
   createIssue,
+  findIssuesByOrderForUser,
+  findIssueByIdForUser,
+  createSupportMessage,
 };

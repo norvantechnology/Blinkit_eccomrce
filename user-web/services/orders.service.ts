@@ -259,4 +259,59 @@ export const ordersService = {
     const { data } = await apiClient.post(`/orders/${id}/reorder`);
     return (data.data || {}) as { cartId?: string };
   },
+
+  async reportIssue(
+    id: string,
+    payload: { type: 'missing' | 'damaged' | 'other'; description: string; itemId?: string | null },
+  ): Promise<{
+    id: string;
+    status: string;
+    type: string;
+    description: string;
+    messages?: Array<{ id: string; senderType: string; message: string; createdAt: string }>;
+  }> {
+    const { data } = await apiClient.post(`/orders/${id}/report-issue`, payload);
+    return (data.data?.issue || data.data) as {
+      id: string;
+      status: string;
+      type: string;
+      description: string;
+      messages?: Array<{ id: string; senderType: string; message: string; createdAt: string }>;
+    };
+  },
+
+  async listIssues(id: string): Promise<
+    Array<{
+      id: string;
+      status: string;
+      type: string;
+      description: string;
+      messages?: Array<{ id: string; senderType: string; message: string; createdAt: string }>;
+    }>
+  > {
+    const { data } = await apiClient.get(`/orders/${id}/issues`);
+    return (data.data?.issues || []) as Array<{
+      id: string;
+      status: string;
+      type: string;
+      description: string;
+      messages?: Array<{ id: string; senderType: string; message: string; createdAt: string }>;
+    }>;
+  },
+
+  async sendIssueMessage(
+    orderId: string,
+    issueId: string,
+    message: string,
+  ): Promise<{ id: string; senderType: string; message: string; createdAt: string }> {
+    const { data } = await apiClient.post(`/orders/${orderId}/issues/${issueId}/messages`, {
+      message,
+    });
+    return (data.data?.message || data.data) as {
+      id: string;
+      senderType: string;
+      message: string;
+      createdAt: string;
+    };
+  },
 };

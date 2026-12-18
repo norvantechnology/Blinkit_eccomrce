@@ -36,5 +36,14 @@ router.post(
   validateRequest(ordersValidator.reportIssueSchema),
   ordersController.reportIssue,
 );
+router.get(
+  '/:id/issues',
+  validateRequest(ordersValidator.idParamSchema, 'params'),
+  ordersController.listIssues,
+);
+router.post(
+  '/:id/issues/:issueId/messages',
+  ordersController.addIssueMessage,
+);
 
 module.exports = router;

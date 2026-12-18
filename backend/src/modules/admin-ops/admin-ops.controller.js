@@ -42,6 +42,17 @@ const updateOrderIssue = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
+const addOrderIssueMessage = async (req, res, next) => {
+  try {
+    const message = await adminOpsService.addOrderIssueMessage(
+      req.params.id,
+      req.user?.id,
+      req.body?.message,
+    );
+    return success(res, { message }, 'Reply sent', 201);
+  } catch (err) { next(err); }
+};
+
 const listCoupons = async (_req, res, next) => {
   try { return success(res, { coupons: await adminOpsService.listCoupons() }); }
   catch (err) { next(err); }
@@ -197,6 +208,7 @@ module.exports = {
   refundOrder,
   listOrderIssues,
   updateOrderIssue,
+  addOrderIssueMessage,
   listCoupons,
   createCoupon,
   updateCoupon,

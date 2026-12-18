@@ -733,12 +733,27 @@ model OrderIssue {
   resolvedAt  DateTime? @map("resolved_at")
   createdAt   DateTime @default(now()) @map("created_at")
 
-  order     Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  orderItem OrderItem? @relation(fields: [orderItemId], references: [id])
-  user      User       @relation(fields: [userId], references: [id])
+  order     Order            @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderItem OrderItem?       @relation(fields: [orderItemId], references: [id])
+  user      User             @relation(fields: [userId], references: [id])
+  messages  SupportMessage[]
 
   @@index([orderId])
   @@map("order_issues")
+}
+
+model SupportMessage {
+  id         String   @id @default(uuid()) @db.Uuid
+  issueId    String   @map("issue_id") @db.Uuid
+  senderType String   @map("sender_type") // customer | admin
+  senderId   String?  @map("sender_id") @db.Uuid
+  message    String
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  issue OrderIssue @relation(fields: [issueId], references: [id], onDelete: Cascade)
+
+  @@index([issueId, createdAt])
+  @@map("support_messages")
 }
 
 model Payment {
