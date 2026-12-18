@@ -13,6 +13,7 @@ import { ProductShelf } from '@/components/product/ProductShelf';
 import { useCartStore } from '@/store/cartStore';
 import { useLocationStore } from '@/store/locationStore';
 import { blinkitTokens } from '@/lib/design-tokens';
+import { useI18n } from '@/lib/i18n/useI18n';
 import '@/styles/blinkit-catalog.css';
 
 function formatInr(n: number | null | undefined) {
@@ -74,6 +75,7 @@ function DietaryBadge({ dietType, name }: { dietType?: string | null; name: stri
 }
 
 export default function ProductDetailPage() {
+  const { t } = useI18n();
   const params = useParams<{ slug: string }>();
   const slug = params?.slug || '';
   const [product, setProduct] = useState<ProductDetail | null>(null);
@@ -473,7 +475,7 @@ export default function ProductDetailPage() {
                   {showMoreDetails ? 'View less details' : 'View more details'}
                 </span>
                 <span className="bk-pdp__more-label--mobile">
-                  {showMoreDetails ? 'View less details' : 'View product details'}
+                  {showMoreDetails ? t('pdp.viewLess') : t('pdp.viewDetails')}
                 </span>
                 <span
                   className={`bk-pdp__more-tri icon-down-triangle-small${showMoreDetails ? ' is-open' : ''}`}
@@ -574,8 +576,8 @@ export default function ProductDetailPage() {
 
           {product.variants && product.variants.length > 1 ? (
             <div>
-              <div className="bk-pdp__unit-head">Select Unit</div>
-              <div className="bk-pdp__variants" aria-label="Select Unit">
+              <div className="bk-pdp__unit-head">{t('pdp.selectUnit')}</div>
+              <div className="bk-pdp__variants" aria-label={t('pdp.selectUnit')}>
                 {product.variants.map((v) => (
                   <button
                     key={v.id}
@@ -611,8 +613,8 @@ export default function ProductDetailPage() {
                 {discount > 0 ? <span className="bk-pdp__off">{discount}% OFF</span> : null}
               </div>
               <p className="bk-pdp__tax">
-                <span className="bk-pdp__tax--desktop">(Inclusive of all taxes)</span>
-                <span className="bk-pdp__tax--mobile">Inclusive of all taxes</span>
+                <span className="bk-pdp__tax--desktop">({t('pdp.inclusiveTaxes')})</span>
+                <span className="bk-pdp__tax--mobile">{t('pdp.inclusiveTaxes')}</span>
               </p>
             </div>
 
@@ -646,13 +648,13 @@ export default function ProductDetailPage() {
                 onClick={onAdd}
                 disabled={!variant?.id || mutating || outOfStock}
               >
-                {outOfStock ? 'Out of stock' : 'Add to cart'}
+                {outOfStock ? t('product.outOfStock') : t('pdp.addToCart')}
               </button>
             )}
           </div>
 
-          <section className="bk-pdp__promises" aria-label="Why shop with us">
-            <h2>Why shop from Tapi Grocery?</h2>
+          <section className="bk-pdp__promises" aria-label={t('pdp.whyShop')}>
+            <h2>{t('pdp.whyShop')}</h2>
             {PROMISES.map((p) => (
               <div key={p.title} className="bk-pdp__promise-row">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

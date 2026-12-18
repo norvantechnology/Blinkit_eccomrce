@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { searchService, type ProductCard } from '@/services/products.service';
 import { ProductCard as Card } from '@/components/product/ProductCard';
 import { useAuthStore } from '@/store/authStore';
+import { useI18n } from '@/lib/i18n/useI18n';
 import '@/styles/blinkit-catalog.css';
 import '@/styles/blinkit-iconfont.css';
 
@@ -17,6 +18,7 @@ const SEARCH_SORT_OPTIONS = [
 ];
 
 function SearchInner() {
+  const { t } = useI18n();
   const router = useRouter();
   const params = useSearchParams();
   const user = useAuthStore((s) => s.user);
@@ -141,7 +143,7 @@ function SearchInner() {
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search for atta dal and more"
+          placeholder={t('search.placeholder')}
           autoFocus
         />
         {q ? (
@@ -176,7 +178,7 @@ function SearchInner() {
           {visibleRecent.length ? (
             <>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <p className="bk-search-page__heading">Recent searches</p>
+                <p className="bk-search-page__heading">{t('search.recent')}</p>
                 <button
                   type="button"
                   className="bk-cart-item__link"
@@ -185,7 +187,7 @@ function SearchInner() {
                     void searchService.clearRecent().catch(() => {});
                   }}
                 >
-                  Clear
+                  {t('search.clear')}
                 </button>
               </div>
               <div className="bk-search-page__chips">
@@ -202,7 +204,7 @@ function SearchInner() {
               </div>
             </>
           ) : null}
-          <p className="bk-search-page__heading">Popular searches</p>
+          <p className="bk-search-page__heading">{t('search.popular')}</p>
           <div className="bk-search-page__chips">
             {(popular.length
               ? popular.map((p) => p.query)
@@ -224,10 +226,10 @@ function SearchInner() {
       {initial && visibleProducts.length > 0 ? (
         <div className="bk-plp__header" style={{ marginTop: 12 }}>
           <span className="bk-search-page__heading" style={{ margin: 0 }}>
-            Showing results for “{initial}”
+            {t('search.showing', { q: initial })}
           </span>
           <label className="bk-plp__sort">
-            <span>Sort</span>
+            <span>{t('search.sort')}</span>
             <select value={sort} onChange={(e) => setSort(e.target.value)}>
               {SEARCH_SORT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -239,7 +241,7 @@ function SearchInner() {
         </div>
       ) : null}
 
-      {loading ? <p className="bk-plp__loading">Searching…</p> : null}
+      {loading ? <p className="bk-plp__loading">{t('search.searching')}</p> : null}
 
       {!loading && initial && visibleProducts.length === 0 ? (
         <p className="bk-plp__empty">No results for “{initial}”</p>

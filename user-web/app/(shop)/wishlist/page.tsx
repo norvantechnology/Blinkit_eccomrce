@@ -7,6 +7,7 @@ import type { ProductCard } from '@/services/products.service';
 import { useAuthStore } from '@/store/authStore';
 import { useUiStore } from '@/store/uiStore';
 import { useCartStore } from '@/store/cartStore';
+import { useI18n } from '@/lib/i18n/useI18n';
 import '@/styles/blinkit-catalog.css';
 
 type WishRow = { id: string; product: ProductCard };
@@ -17,6 +18,7 @@ function formatInr(n: number | null | undefined) {
 }
 
 export default function WishlistPage() {
+  const { t } = useI18n();
   const user = useAuthStore((s) => s.user);
   const hydrated = useAuthStore((s) => s.hydrated);
   const setLoginOpen = useUiStore((s) => s.setLoginOpen);
@@ -77,21 +79,20 @@ export default function WishlistPage() {
 
   return (
     <div className="bk-wish">
-      <h1 className="bk-wish__title">Wishlist</h1>
+      <h1 className="bk-wish__title">{t('wishlist.title')}</h1>
       {!user ? (
         <div className="bk-cart-empty">
-          <h2>Login to see wishlist</h2>
+          <h2>{t('account.login')}</h2>
           <button type="button" className="bk-pdp__add" onClick={() => setLoginOpen(true)}>
-            Login
+            {t('account.login')}
           </button>
         </div>
       ) : loading ? (
-        <p className="bk-plp__loading">Loading…</p>
+        <p className="bk-plp__loading">{t('plp.loading')}</p>
       ) : items.length === 0 ? (
         <div className="bk-cart-empty">
-          <h2>No saved items</h2>
-          <p>Tap Wishlist on a product to save it here.</p>
-          <Link href="/">Browse products</Link>
+          <h2>{t('wishlist.empty')}</h2>
+          <Link href="/">{t('cart.browse')}</Link>
         </div>
       ) : (
         <div className="bk-wish__list">

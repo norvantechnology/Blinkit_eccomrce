@@ -10,9 +10,12 @@ import {
 } from '@/services/products.service';
 import { ProductCard as Card } from '@/components/product/ProductCard';
 import { CategoryGuideSection } from '@/components/product/CategoryGuideSection';
+import { useI18n } from '@/lib/i18n/useI18n';
+import type { MessageKey } from '@/lib/i18n/messages';
 import '@/styles/blinkit-catalog.css';
 
 export default function CategoryPage() {
+  const { t } = useI18n();
   const params = useParams<{ slug: string }>();
   const slug = params?.slug || '';
   const [categories, setCategories] = useState<Category[]>([]);
@@ -36,11 +39,14 @@ export default function CategoryPage() {
   );
 
   const headerTitle = useMemo(() => {
+    const catKey = `cat.${slug}` as MessageKey;
+    const translated = t(catKey);
+    if (translated !== catKey) return translated;
     if (parentCat) return parentCat.name;
     if (activeSubcat) return activeSubcat.name;
     const hit = categories.find((c) => c.slug === slug);
     return hit?.name || slug.replace(/-/g, ' ');
-  }, [activeSubcat, parentCat, categories, slug]);
+  }, [activeSubcat, parentCat, categories, slug, t]);
 
   const railItems = useMemo(
     () => subcats.map((s) => ({ ...s, label: s.name })),
@@ -205,10 +211,10 @@ export default function CategoryPage() {
         ) : null}
 
         <div className="bk-plp__main">
-          {loading ? <p className="bk-plp__loading">Loading…</p> : null}
+          {loading ? <p className="bk-plp__loading">{t('plp.loading')}</p> : null}
           {error ? <p className="bk-plp__empty">{error}</p> : null}
           {!loading && !error && products.length === 0 ? (
-            <p className="bk-plp__empty">No products in this category yet.</p>
+            <p className="bk-plp__empty">{t('plp.empty')}</p>
           ) : null}
           <div className="bk-plp__grid">
             {products.map((p) => (
@@ -224,7 +230,7 @@ export default function CategoryPage() {
                 onClick={() => void loadMore()}
                 disabled={loadingMore}
               >
-                {loadingMore ? 'Loading…' : 'Load more'}
+                {loadingMore ? t('plp.loading') : t('plp.loadMore')}
               </button>
             </div>
           ) : null}

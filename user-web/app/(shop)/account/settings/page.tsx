@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useAuthStore } from '@/store/authStore';
+import { useI18n } from '@/lib/i18n/useI18n';
 import { cn } from '@/lib/utils';
 import '@/styles/blinkit-delete-account.css';
 
@@ -13,6 +14,7 @@ const EXTENDED_TEXT =
   'This privacy policy explains how we collect, use, process and disclose information about you. By using our website/ app/ platform and affiliated services, you consent to the terms of our privacy policy (“Privacy Policy”) in addition to our ‘Terms of Use.’ We encourage you to read this privacy policy to understand the collection, use, and disclosure of your information from time to time, to keep yourself updated with the changes and updates that we make to this policy. This privacy policy describes our privacy practices for all websites, products and services that are linked to it. However this policy does not apply to those affiliates and partners that have their own privacy policy. In such situations, we recommend that you read the privacy policy on the applicable site. Should you have any clarifications regarding this privacy policy, please write to us at info@tapigrocery.com';
 
 export default function PrivacyPage() {
+  const { t } = useI18n();
   const user = useAuthStore((s) => s.user);
   const [expanded, setExpanded] = useState(false);
 
@@ -42,7 +44,7 @@ export default function PrivacyPage() {
                   color: 'rgb(31, 31, 31)',
                 }}
               >
-                Account privacy and policy
+                {t('settings.privacyTitle')}
               </div>
             </div>
           </div>
@@ -101,7 +103,7 @@ export default function PrivacyPage() {
                 cursor: 'pointer',
               }}
             >
-              <span>Read more</span>
+              <span>{t('settings.readMore')}</span>
               <span
                 style={{
                   display: 'inline-flex',
@@ -250,7 +252,7 @@ export default function PrivacyPage() {
                       color: 'rgb(31, 31, 31)',
                     }}
                   >
-                    Request to delete account
+                    {t('settings.deleteRequestTitle')}
                   </div>
                   <div
                     style={{
@@ -261,7 +263,7 @@ export default function PrivacyPage() {
                       color: 'rgb(79, 79, 79)',
                     }}
                   >
-                    Request to closure of your account
+                    {t('settings.deleteRequestSub')}
                   </div>
                 </div>
               </div>

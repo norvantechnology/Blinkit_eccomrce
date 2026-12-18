@@ -13,6 +13,7 @@ import { addressesService, type Address } from '@/services/addresses.service';
 import type { CartItem } from '@/services/cart.service';
 import { productsService, type ProductCard } from '@/services/products.service';
 import { AddressModal } from '@/components/account/AddressModal';
+import { useI18n } from '@/lib/i18n/useI18n';
 import '@/styles/blinkit-cart-drawer.css';
 
 /* Blinkit official tip chip icons (downloaded from Blinkit CDN) */
@@ -304,6 +305,7 @@ function padDummyAddresses(list: Address[]): Address[] {
 }
 
 export function CartDrawer() {
+  const { t } = useI18n();
   const router = useRouter();
   const open = useUiStore((s) => s.cartDrawerOpen);
   const setOpen = useUiStore((s) => s.setCartDrawerOpen);
@@ -583,7 +585,7 @@ export function CartDrawer() {
                 <span className="bk-cdraw__back-ico" aria-hidden>
                   {'\u0153'}
                 </span>
-                <span className="bk-cdraw__title">My Cart</span>
+                <span className="bk-cdraw__title">{t('header.cart')}</span>
               </button>
               <button
                 type="button"
@@ -709,7 +711,7 @@ export function CartDrawer() {
 
               {bill ? (
                 <section className="bk-cdraw__bill">
-                  <h2>Bill details</h2>
+                  <h2>{t('cart.billDetails')}</h2>
 
                   <div className="bk-cdraw__bill-row">
                     <span className="bk-cdraw__bill-label">
@@ -1081,7 +1083,7 @@ export function CartDrawer() {
                   <small>TOTAL</small>
                 </span>
                 <span className="bk-cdraw__proceed-cta">
-                  Proceed To Pay
+                  {t('cart.proceedToPay')}
                   <span className="bk-cdraw__proceed-ico" aria-hidden>
                     f
                   </span>
