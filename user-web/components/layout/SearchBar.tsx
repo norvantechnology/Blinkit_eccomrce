@@ -73,7 +73,17 @@ export function SearchBar({ className }: { className?: string }) {
   }, []);
 
   useEffect(() => {
-    if (!isSearchPage) return;
+    if (!isSearchPage) {
+      skipLiveSyncRef.current = true;
+      inputRef.current?.blur();
+      const id = window.setTimeout(() => {
+        setQ('');
+        setSuggestions([]);
+        setOpen(false);
+        setFocused(false);
+      }, 0);
+      return () => window.clearTimeout(id);
+    }
     const initialQ =
       typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('q') || '' : '';
     const id = window.setTimeout(() => {
@@ -240,8 +250,9 @@ export function SearchBar({ className }: { className?: string }) {
             className="bk-search__input"
             role="combobox"
             aria-autocomplete="list"
+            readOnly={!isSearchPage}
             placeholder={isSearchPage ? 'Search for atta dal and more' : undefined}
-            value={q}
+            value={isSearchPage ? q : ''}
             onChange={(e) => {
               const next = e.target.value;
               setQ(next);
