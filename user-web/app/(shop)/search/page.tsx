@@ -140,15 +140,19 @@ function SearchInner() {
         setProducts(res.products || []);
         const nextCorrected = res.correctedQuery || null;
         setCorrectedQuery(nextCorrected);
-        const suggestTerm = nextCorrected || query;
-        searchService
-          .suggestions(suggestTerm)
-          .then((rows) => {
-            if (!cancelled) setQuerySuggestions(rows.slice(0, 5));
-          })
-          .catch(() => {
-            if (!cancelled) setQuerySuggestions([]);
-          });
+        if (isLiveTyping) {
+          const suggestTerm = nextCorrected || query;
+          searchService
+            .suggestions(suggestTerm)
+            .then((rows) => {
+              if (!cancelled) setQuerySuggestions(rows.slice(0, 5));
+            })
+            .catch(() => {
+              if (!cancelled) setQuerySuggestions([]);
+            });
+        } else {
+          setQuerySuggestions([]);
+        }
       })
       .catch(() => {
         if (!cancelled) {
@@ -173,8 +177,13 @@ function SearchInner() {
 
   const submit = (value: string) => {
     const next = value.trim();
+    setQ(next);
+    setQuerySuggestions([]);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('bk-search-sync', { detail: next }));
+    }
     if (next) setRecent(saveLocalRecent(next));
-    router.push(next ? `/search?q=${encodeURIComponent(next)}` : '/search');
+    router.replace(next ? `/search?q=${encodeURIComponent(next)}` : '/search');
   };
 
   const [voiceOpen, setVoiceOpen] = useState(false);
@@ -202,7 +211,13 @@ function SearchInner() {
           type="button"
           className="bk-search-page__back"
           aria-label="Back"
-          onClick={() => router.back()}
+          onClick={() => {
+            if (typeof window !== 'undefined' && window.history.length > 1) {
+              router.back();
+            } else {
+              router.push('/');
+            }
+          }}
         >
           &amp;
         </button>
@@ -330,7 +345,7 @@ function SearchInner() {
         </div>
       ) : null}
 
-      {initial && querySuggestions.length > 0 ? (
+      {initial && isLiveTyping && querySuggestions.length > 0 ? (
         <ul className="bk-search-page__inline-suggest" aria-label="Search suggestions">
           {querySuggestions.map((s) => (
             <li key={s.id}>

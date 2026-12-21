@@ -46,15 +46,31 @@ export function SearchBar({ className }: { className?: string }) {
       setOpen(false);
       setVoiceOpen(false);
       saveLocalRecent(text);
-      router.push(`/search?q=${encodeURIComponent(text)}`);
+      const target = `/search?q=${encodeURIComponent(text)}`;
+      if (isSearchPage) router.replace(target);
+      else router.push(target);
     },
   });
   const [q, setQ] = useState('');
+  const skipLiveSyncRef = useRef(false);
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [popular, setPopular] = useState<string[]>([]);
   const [recent, setRecent] = useState<string[]>([]);
   const index = tick % PLACEHOLDER_KEYS.length;
   const prevIndex = (tick - 1 + PLACEHOLDER_KEYS.length) % PLACEHOLDER_KEYS.length;
+
+  useEffect(() => {
+    const onSync = (e: Event) => {
+      const next = (e as CustomEvent<string>).detail ?? '';
+      skipLiveSyncRef.current = true;
+      setQ(next);
+      setOpen(false);
+      setFocused(false);
+      inputRef.current?.blur();
+    };
+    window.addEventListener('bk-search-sync', onSync);
+    return () => window.removeEventListener('bk-search-sync', onSync);
+  }, []);
 
   useEffect(() => {
     if (!isSearchPage) return;
@@ -72,6 +88,10 @@ export function SearchBar({ className }: { className?: string }) {
 
   useEffect(() => {
     if (!isSearchPage || typeof window === 'undefined' || window.innerWidth < 1021) return;
+    if (skipLiveSyncRef.current) {
+      skipLiveSyncRef.current = false;
+      return;
+    }
     const trimmed = q.trim();
     const currentUrlQ = new URLSearchParams(window.location.search).get('q') || '';
     if (trimmed === currentUrlQ.trim()) return;
@@ -163,7 +183,9 @@ export function SearchBar({ className }: { className?: string }) {
     }
     setQ(query);
     saveLocalRecent(query);
-    router.push(`/search?q=${encodeURIComponent(query)}`);
+    const target = `/search?q=${encodeURIComponent(query)}`;
+    if (isSearchPage) router.replace(target);
+    else router.push(target);
   };
 
   const goProduct = (slug: string) => {
