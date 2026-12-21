@@ -1446,6 +1446,13 @@
     font-family: Okra, Helvetica;
     box-sizing: border-box;
     cursor: pointer;
+    transform: translateY(0);
+    transition: transform 300ms linear;
+  }
+
+  .bk-mobile-cartbar--hidden {
+    transform: translateY(calc(100% + 28px + env(safe-area-inset-bottom)));
+    pointer-events: none;
   }
 
   .bk-mobile-cartbar--above-pdp {

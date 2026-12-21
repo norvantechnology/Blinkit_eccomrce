@@ -39,6 +39,9 @@ const pickPrimaryVariant = (product) => {
  */
 const formatProductCard = (product) => {
   const variant = pickPrimaryVariant(product);
+  const variants = (product.variants || [])
+    .filter((v) => v.isActive !== false)
+    .map(formatVariant);
   return {
     id: product.id,
     name: product.name,
@@ -51,6 +54,7 @@ const formatProductCard = (product) => {
       ? { id: product.category.id, name: product.category.name, slug: product.category.slug }
       : null,
     variant: formatVariant(variant),
+    variants,
   };
 };
 

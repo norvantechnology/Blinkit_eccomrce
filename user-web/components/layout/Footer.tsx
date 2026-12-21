@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n/useI18n';
 import type { MessageKey } from '@/lib/i18n/messages';
@@ -69,12 +70,16 @@ function NestedColumns({ links }: { links: UsefulLinkItem[] }) {
 }
 
 export function Footer() {
+  const pathname = usePathname();
+  const isHome = pathname === '/';
+  const isSearch = pathname === '/search' || Boolean(pathname?.startsWith('/search/'));
   const [open, setOpen] = useState(false);
   const [categories, setCategories] = useState<Category[]>([]);
   const [usefulLinks, setUsefulLinks] = useState<UsefulLinkItem[]>(FALLBACK_USEFUL_LINKS);
   const { t } = useI18n();
 
   useEffect(() => {
+    if (isSearch) return;
     productsService
       .categories()
       .then(setCategories)
@@ -86,39 +91,45 @@ export function Footer() {
         if (Array.isArray(list) && list.length) setUsefulLinks(list);
       })
       .catch(() => {});
-  }, []);
+  }, [isSearch]);
+
+  if (isSearch) {
+    return null;
+  }
 
   return (
     <div className={cn('bk-footer', open && 'is-open')}>
-      <div className="bk-footer__brand">
-        <div className="bk-footer__brand-title">
-          <span>{t('footer.slogan')}</span>
-          <span className="bk-footer__brand-heart-wrap" aria-hidden>
+      {isHome ? (
+        <div className="bk-footer__brand">
+          <div className="bk-footer__brand-title">
+            <span>{t('footer.slogan')}</span>
+            <span className="bk-footer__brand-heart-wrap" aria-hidden>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/blinkit-parity/icons/footer/heart.svg"
+                alt=""
+                width={40}
+                height={40}
+                data-pf="reset"
+                className="spicy-tailwind tw-w-full tw-h-full tw-transition-opacity"
+                style={{ transform: 'scale(1)' }}
+              />
+            </span>
+          </div>
+          <div className="bk-footer__brand-rule" aria-hidden />
+          <div className="bk-footer__brand-mark" data-pf="reset">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/blinkit-parity/icons/footer/heart.svg"
-              alt=""
-              width={40}
-              height={40}
+              src={BRAND_ASSETS.wordmark}
+              alt="tapi grocery"
+              width={80}
+              height={20}
               data-pf="reset"
-              className="spicy-tailwind tw-w-full tw-h-full tw-transition-opacity"
-              style={{ transform: 'scale(1)' }}
+              className="bk-footer__brand-mark-img"
             />
-          </span>
+          </div>
         </div>
-        <div className="bk-footer__brand-rule" aria-hidden />
-        <div className="bk-footer__brand-mark" data-pf="reset">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={BRAND_ASSETS.wordmark}
-            alt="tapi grocery"
-            width={80}
-            height={20}
-            data-pf="reset"
-            className="bk-footer__brand-mark-img"
-          />
-        </div>
-      </div>
+      ) : null}
 
       <button
         type="button"

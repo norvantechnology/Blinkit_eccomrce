@@ -10,6 +10,7 @@ import {
   type ProductVariant,
 } from '@/services/products.service';
 import { ProductShelf } from '@/components/product/ProductShelf';
+import { ProductSeoSection } from '@/components/product/ProductSeoSection';
 import { useCartStore } from '@/store/cartStore';
 import { useLocationStore } from '@/store/locationStore';
 import { blinkitTokens } from '@/lib/design-tokens';
@@ -85,6 +86,7 @@ export default function ProductDetailPage() {
   const [activeImage, setActiveImage] = useState<string>('');
   const [variantId, setVariantId] = useState<string>('');
   const [showMoreDetails, setShowMoreDetails] = useState(false);
+  const [kfOpen, setKfOpen] = useState(false);
   const etaMinutes = useLocationStore((s) => s.location?.etaMinutes ?? blinkitTokens.deliveryEtaMinutes);
   const [error, setError] = useState<string | null>(null);
 
@@ -349,8 +351,17 @@ export default function ProductDetailPage() {
                   if (Math.abs(diff) > 36) stepGallery(diff > 0 ? 1 : -1);
                 }}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={displayedImage} alt={product.name} className="bk-pdp__stage-img" />
+                <div
+                  className="bk-pdp__track"
+                  style={{ transform: `translateX(-${Math.max(0, activeIndex) * 100}%)` }}
+                >
+                  {(gallery.length > 0 ? gallery : [displayedImage]).map((url, idx) => (
+                    <div key={`${url}-${idx}`} className="bk-pdp__slide">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={url} alt={product.name} className="bk-pdp__stage-img" />
+                    </div>
+                  ))}
+                </div>
                 <div className="bk-pdp__zoom-masks" aria-hidden="true">
                   <div
                     className="bk-pdp__zoom-shade"
@@ -408,6 +419,88 @@ export default function ProductDetailPage() {
                   ))}
                 </ul>
               ) : null}
+
+              {(() => {
+                const kfList: Array<{ label: string; value: string }> = [];
+                if (product.attributes && typeof product.attributes === 'object' && !Array.isArray(product.attributes)) {
+                  for (const [k, v] of Object.entries(product.attributes)) {
+                    if (v != null && String(v).trim()) {
+                      kfList.push({
+                        label: k.replace(/([A-Z])/g, ' $1').replace(/^./, (s) => s.toUpperCase()).trim(),
+                        value: String(v).trim(),
+                      });
+                    }
+                  }
+                }
+                if (product.shelfLife) {
+                  kfList.push({ label: 'Shelf Life', value: product.shelfLife });
+                }
+                const activeVar = product.variants?.find((v) => v.id === variantId) || product.variants?.[0];
+                if (activeVar?.weightOrSize) {
+                  kfList.push({ label: 'Unit', value: activeVar.weightOrSize });
+                }
+                if (product.brand?.name) {
+                  kfList.push({ label: 'Brand', value: product.brand.name });
+                }
+                const visibleKf = kfList.slice(0, 4);
+                if (visibleKf.length === 0) return null;
+
+                return (
+                  <div className="bk-pdp__kf-wrap">
+                    <button
+                      type="button"
+                      className={`bk-pdp__kf-open${kfOpen ? ' is-hidden' : ''}`}
+                      aria-label="Open key features"
+                      aria-expanded={kfOpen}
+                      onClick={() => setKfOpen(true)}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,metadata=none,w=180/assets/ui/expand_updated.png"
+                        alt=""
+                      />
+                    </button>
+
+                    <div
+                      className={`bk-pdp__kf-backdrop${kfOpen ? ' is-open' : ''}`}
+                      onClick={() => setKfOpen(false)}
+                      aria-hidden={!kfOpen}
+                    />
+
+                    <div
+                      className={`bk-pdp__kf-drawer${kfOpen ? ' is-open' : ''}`}
+                      aria-hidden={!kfOpen}
+                    >
+                      <div className="bk-pdp__kf-inner">
+                        <div className="bk-pdp__kf-scroll">
+                          <div className="bk-pdp__kf-head">Key features</div>
+                          {visibleKf.map((item) => (
+                            <div key={item.label}>
+                              <div className="bk-pdp__kf-divider" />
+                              <div className="bk-pdp__kf-row">
+                                <div className="bk-pdp__kf-key">{item.label}</div>
+                                <div className="bk-pdp__kf-val">{item.value}</div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                        <button
+                          type="button"
+                          className="bk-pdp__kf-close"
+                          aria-label="Close key features"
+                          onClick={() => setKfOpen(false)}
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src="https://cdn.grofers.com/cdn-cgi/image/f=auto,fit=scale-down,q=70,metadata=none,w=180/assets/ui/collapse_updated.png"
+                            alt=""
+                          />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
             </div>
             {gallery.length > 0 ? (
               <div className="bk-pdp__thumbs-wrap" role="region" aria-roledescription="carousel">
@@ -469,13 +562,19 @@ export default function ProductDetailPage() {
               <button
                 type="button"
                 className={`bk-pdp__more-btn${extraDetails.length === 0 ? ' bk-pdp__more-btn--mobile-only' : ''}`}
-                onClick={() => setShowMoreDetails((v) => !v)}
+                onClick={() => {
+                  const next = !showMoreDetails;
+                  setShowMoreDetails(next);
+                  if (next && typeof window !== 'undefined' && window.innerWidth >= 1021) {
+                    window.scrollTo({ top: 700, behavior: 'smooth' });
+                  }
+                }}
               >
                 <span className="bk-pdp__more-label--desktop">
                   {showMoreDetails ? 'View less details' : 'View more details'}
                 </span>
                 <span className="bk-pdp__more-label--mobile">
-                  {showMoreDetails ? t('pdp.viewLess') : t('pdp.viewDetails')}
+                  {t('pdp.viewDetails')}
                 </span>
                 <span
                   className={`bk-pdp__more-tri icon-down-triangle-small${showMoreDetails ? ' is-open' : ''}`}
@@ -682,6 +781,8 @@ export default function ProductDetailPage() {
           ) : null}
         </div>
       ) : null}
+
+      <ProductSeoSection product={product} etaMinutes={etaMinutes} />
     </div>
   );
 }

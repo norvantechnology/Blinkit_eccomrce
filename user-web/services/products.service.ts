@@ -21,6 +21,7 @@ export type ProductCard = {
   brand: ProductBrand | null;
   category: ProductCategory | null;
   variant: ProductVariant | null;
+  variants?: ProductVariant[];
 };
 
 export type ProductAttribute = {

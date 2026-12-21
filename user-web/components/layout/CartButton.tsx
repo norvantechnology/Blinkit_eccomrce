@@ -68,16 +68,24 @@ export function MobileCartBar() {
   const enabled = count > 0;
   const isPdp = pathname.startsWith('/pr/');
   const isAccountSubpage = pathname.startsWith('/account/');
-  const showMobileBar =
-    enabled && !cartDrawerOpen && pathname !== '/checkout' && pathname !== '/cart' && !isAccountSubpage;
+  const hideOnRoute = pathname === '/checkout' || pathname === '/cart' || isAccountSubpage;
+  const showMobileBar = enabled && !cartDrawerOpen && !hideOnRoute;
 
-  if (!showMobileBar) return null;
+  if (hideOnRoute) return null;
 
   return (
     <button
       type="button"
-      className={cn('bk-mobile-cartbar', isPdp && 'bk-mobile-cartbar--above-pdp')}
-      onClick={() => setCartDrawerOpen(true)}
+      className={cn(
+        'bk-mobile-cartbar',
+        isPdp && 'bk-mobile-cartbar--above-pdp',
+        !showMobileBar && 'bk-mobile-cartbar--hidden',
+      )}
+      aria-hidden={!showMobileBar}
+      tabIndex={showMobileBar ? 0 : -1}
+      onClick={() => {
+        if (showMobileBar) setCartDrawerOpen(true);
+      }}
       aria-label={
         enabled
           ? `View cart, ${count} items, ₹${Math.round(total)}`
