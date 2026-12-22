@@ -195,115 +195,6 @@ function SavingsBanner({
 
 const CHECKOUT_ADDRESS_KEY = 'bk_checkout_address';
 
-const DUMMY_DRAWER_ADDRESSES: Address[] = [
-  {
-    id: 'dummy-addr-1',
-    userId: 'dummy',
-    label: 'home',
-    fullAddress: 'B-402, Goyal Intercity, Drive In Rd, Thaltej, Ahmedabad, Gujarat 380054',
-    landmark: 'Near Drive In Cinema',
-    isDefault: false,
-    lat: 23.0487,
-    lng: 72.5293,
-  },
-  {
-    id: 'dummy-addr-2',
-    userId: 'dummy',
-    label: 'work',
-    fullAddress: '503, Westgate Business Bay, SG Highway, Makarba, Ahmedabad, Gujarat 380051',
-    landmark: 'Opposite YMCA Club',
-    isDefault: false,
-    lat: 23.0056,
-    lng: 72.5015,
-  },
-  {
-    id: 'dummy-addr-3',
-    userId: 'dummy',
-    label: 'home',
-    fullAddress: '12, Sunrise Park Society, Bodakdev, Ahmedabad, Gujarat 380054',
-    landmark: 'Near Judges Bungalow',
-    isDefault: false,
-    lat: 23.0385,
-    lng: 72.5172,
-  },
-  {
-    id: 'dummy-addr-4',
-    userId: 'dummy',
-    label: 'other',
-    fullAddress: 'A-704, Safal Profitaire, Corporate Rd, Prahlad Nagar, Ahmedabad, Gujarat 380015',
-    landmark: 'Near AUDA Garden',
-    isDefault: false,
-    lat: 23.0124,
-    lng: 72.5078,
-  },
-  {
-    id: 'dummy-addr-5',
-    userId: 'dummy',
-    label: 'home',
-    fullAddress: '302, Ratnakar Nine Square, Keshavbaug, Vastrapur, Ahmedabad, Gujarat 380015',
-    landmark: 'Near Vastrapur Lake',
-    isDefault: false,
-    lat: 23.0342,
-    lng: 72.5289,
-  },
-  {
-    id: 'dummy-addr-6',
-    userId: 'dummy',
-    label: 'work',
-    fullAddress: '801, Titanium City Centre, 100 Feet Anand Nagar Rd, Satellite, Ahmedabad, Gujarat 380015',
-    landmark: 'Near Sachin Tower',
-    isDefault: false,
-    lat: 23.0156,
-    lng: 72.5234,
-  },
-  {
-    id: 'dummy-addr-7',
-    userId: 'dummy',
-    label: 'home',
-    fullAddress: 'C-105, Shivalik Avenue, Bodakdev, Ahmedabad, Gujarat 380054',
-    landmark: 'Near Pakwan Cross Rd',
-    isDefault: false,
-    lat: 23.0398,
-    lng: 72.5098,
-  },
-  {
-    id: 'dummy-addr-8',
-    userId: 'dummy',
-    label: 'other',
-    fullAddress: '45, Gulmohar Greens, Science City Rd, Sola, Ahmedabad, Gujarat 380060',
-    landmark: 'Near CIMS Hospital',
-    isDefault: false,
-    lat: 23.0762,
-    lng: 72.5112,
-  },
-  {
-    id: 'dummy-addr-9',
-    userId: 'dummy',
-    label: 'home',
-    fullAddress: '902, Sun Embark, Navrangpura, Ahmedabad, Gujarat 380009',
-    landmark: 'Near Commerce Six Rd',
-    isDefault: false,
-    lat: 23.0378,
-    lng: 72.5562,
-  },
-  {
-    id: 'dummy-addr-10',
-    userId: 'dummy',
-    label: 'work',
-    fullAddress: '1104, Pinnacle Business Park, Prahlad Nagar, Ahmedabad, Gujarat 380015',
-    landmark: 'Near Corporate Rd',
-    isDefault: false,
-    lat: 23.0119,
-    lng: 72.5091,
-  },
-];
-
-function padDummyAddresses(list: Address[]): Address[] {
-  if (list.length >= 10) return list;
-  const needed = 10 - list.length;
-  return [...list, ...DUMMY_DRAWER_ADDRESSES.slice(0, needed)];
-}
-
 export function CartDrawer() {
   const { t } = useI18n();
   const router = useRouter();
@@ -337,15 +228,18 @@ export function CartDrawer() {
   const [cartBusy, setCartBusy] = useState(false);
   const busyTimerRef = useRef<number | null>(null);
   const [removingOos, setRemovingOos] = useState(false);
-  const [addresses, setAddresses] = useState<Address[]>(() => padDummyAddresses([]));
-  const [addressesLoading] = useState(false);
+  const [addresses, setAddresses] = useState<Address[]>([]);
+  const [addressesLoading, setAddressesLoading] = useState(false);
   const [selectedAddress, setSelectedAddress] = useState<Address | null>(() => {
     if (typeof window === 'undefined') return null;
     try {
       const raw = window.localStorage.getItem(CHECKOUT_ADDRESS_KEY);
       if (!raw) return null;
       const parsed = JSON.parse(raw) as Address;
-      return parsed && parsed.id && parsed.fullAddress ? parsed : null;
+      if (!parsed || !parsed.id || !parsed.fullAddress || parsed.id.startsWith('dummy-')) {
+        return null;
+      }
+      return parsed;
     } catch {
       return null;
     }
@@ -356,12 +250,16 @@ export function CartDrawer() {
   useEffect(() => {
     if (!open || !user) return;
     let active = true;
+    setAddressesLoading(true);
     addressesService
       .list()
       .then((list) => {
-        if (active) setAddresses(padDummyAddresses(list));
+        if (active) setAddresses(list);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        if (active) setAddressesLoading(false);
+      });
     return () => {
       active = false;
     };
