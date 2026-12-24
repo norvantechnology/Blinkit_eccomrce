@@ -42,11 +42,12 @@ export function SearchBar({ className }: { className?: string }) {
     locale,
     onInterim: (text) => setQ(text),
     onResult: (text) => {
-      setQ(text);
-      setOpen(false);
       setVoiceOpen(false);
-      saveLocalRecent(text);
-      const target = `/search?q=${encodeURIComponent(text)}`;
+      const clean = text.trim();
+      if (!clean) return;
+      setQ(clean);
+      setOpen(false);
+      const target = `/search?q=${encodeURIComponent(clean)}&live=1`;
       if (isSearchPage) router.replace(target);
       else router.push(target);
     },
